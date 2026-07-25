@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yash Agrawal — Data Scientist & ML Engineer</title>
+
+  <meta name="description"
+    content="Yash Agrawal — Data Scientist & ML Engineer. I architect distributed data platforms, autonomous ML pipelines and AI-powered systems. Built NexusScrape (14 microservices) and Auto ML Agent (21 microservices).">
+  <meta name="keywords"
+    content="Yash Agrawal, Data Scientist, ML Engineer, Data Engineering, Machine Learning, Python, Kafka, FastAPI, PostgreSQL, Portfolio, Noida, India">
+  <meta name="author" content="Yash Agrawal">
+  <meta property="og:title" content="Yash Agrawal — Data Scientist & ML Engineer">
+  <meta property="og:description"
+    content="I architect distributed data platforms and autonomous ML pipelines. 21+ microservices in production.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23a78bfa'/><stop offset='1' stop-color='%2322d3ee'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23070714'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='url(%23g)' text-anchor='middle'>Y.</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== Preloader ===== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-name">YASH<span class="grad-text">.</span>AGRAWAL</div>
+      <div class="preloader-status">
+        <span class="preloader-label mono">initializing neural interface</span>
+        <span class="preloader-count mono" id="preloader-count">00</span>
+      </div>
+      <div class="preloader-bar"><span id="preloader-bar-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- ===== Ambient background: aurora + particles + grain ===== -->
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+    <div class="aurora-blob b3"></div>
+    <div class="aurora-blob b4"></div>
+  </div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===== Custom cursor ===== -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav-logo" data-cursor="hover">Y<span class="grad-text">.</span>A</a>
+    <nav class="nav-links glass-pill" id="nav-links">
+      <a href="#work" data-cursor="hover">Work</a>
+      <a href="#about" data-cursor="hover">About</a>
+      <a href="#experience" data-cursor="hover">Experience</a>
+      <a href="#skills" data-cursor="hover">Skills</a>
+      <a href="#contact" data-cursor="hover">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="Yash_Agrawal_Resume.pdf" target="_blank" rel="noopener" class="nav-resume glass-pill" data-cursor="hover">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Resume
+      </a>
+      <a href="mailto:yashagrawal13032004@gmail.com" class="nav-cta magnetic" data-cursor="hover">
+        <span class="nav-cta-dot"></span>Hire Me
+      </a>
+    </div>
+    <button class="nav-burger" id="nav-burger" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ===== Mobile menu ===== -->
+  <div class="mobile-menu" id="mobile-menu">
+    <nav>
+      <a href="#work"><span class="mono">01</span> Work</a>
+      <a href="#about"><span class="mono">02</span> About</a>
+      <a href="#experience"><span class="mono">03</span> Experience</a>
+      <a href="#skills"><span class="mono">04</span> Skills</a>
+      <a href="#contact"><span class="mono">05</span> Contact</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a class="mobile-menu-resume glass-pill" href="Yash_Agrawal_Resume.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download Resume
+      </a>
+      <a class="mobile-menu-mail mono" href="mailto:yashagrawal13032004@gmail.com">yashagrawal13032004@gmail.com</a>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="hero-badge-row reveal">
+        <span class="hero-badge glass-pill"><span class="pulse"></span>Open to opportunities</span>
+        <span class="mono hero-loc">Noida, India · <span id="local-time">--:--</span> IST</span>
+      </div>
+
+      <h1 class="hero-name" aria-label="Yash Agrawal">
+        <span class="hero-line"><span class="hero-word w1">YASH</span></span>
+        <span class="hero-line hero-line-2"><span class="hero-word w2 grad-text-animated">AGRAWAL</span></span>
+      </h1>
+
+      <div class="hero-sub reveal">
+        <p class="hero-role-line">
+          Data Scientist &amp; ML Engineer — building
+          <span class="hero-rotator" id="hero-rotator">
+            <span class="active">autonomous ML pipelines</span>
+            <span>distributed data platforms</span>
+            <span>web-scale scraping engines</span>
+            <span>LLM-powered systems</span>
+          </span>
+        </p>
+        <p class="hero-desc">
+          I turn messy, hostile, large-scale data into systems that think for themselves —
+          <strong>21+ microservices</strong> running in production right now.
+        </p>
+      </div>
+
+      <div class="hero-actions reveal">
+        <a href="#work" class="btn-grad magnetic" data-cursor="hover">
+          <span>Explore my work</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="hero-socials">
+          <a href="https://github.com/Yash13Agrawal" target="_blank" rel="noopener noreferrer" class="glass-icon" data-cursor="hover" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.11-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.15c0 .3.21.66.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/yash4grawal" target="_blank" rel="noopener noreferrer" class="glass-icon" data-cursor="hover" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-metrics reveal">
+        <div class="metric glass-card spotlight">
+          <span class="metric-num grad-text mono" data-count="21" data-suffix="+">0</span>
+          <span class="metric-label">Microservices in production</span>
+        </div>
+        <div class="metric glass-card spotlight">
+          <span class="metric-num grad-text mono" data-count="100" data-suffix="K+">0</span>
+          <span class="metric-label">Records under management</span>
+        </div>
+        <div class="metric glass-card spotlight">
+          <span class="metric-num grad-text mono" data-count="97.8" data-suffix="%" data-decimal="1">0</span>
+          <span class="metric-label">Best model accuracy</span>
+        </div>
+        <div class="metric glass-card spotlight">
+          <span class="metric-num grad-text mono" data-count="5" data-suffix="">0</span>
+          <span class="metric-label">Industry certifications</span>
+        </div>
+      </div>
+
+      <div class="hero-scroll mono" aria-hidden="true">scroll<span class="hero-scroll-line"></span></div>
+    </section>
+
+    <!-- ===== Marquee ===== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Machine Learning ✦ Data Engineering ✦ Distributed Systems ✦ Kafka ✦ FastAPI ✦ PostgreSQL ✦ Deep Learning ✦ LLM Integration ✦ Web-Scale Scraping ✦&nbsp;</span>
+        <span>Machine Learning ✦ Data Engineering ✦ Distributed Systems ✦ Kafka ✦ FastAPI ✦ PostgreSQL ✦ Deep Learning ✦ LLM Integration ✦ Web-Scale Scraping ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ===== Work ===== -->
+    <section class="section" id="work">
+      <div class="section-head reveal">
+        <span class="section-tag mono">01 — selected work</span>
+        <h2 class="section-title">Systems that <span class="grad-text-animated">ship &amp; scale</span></h2>
+      </div>
+
+      <div class="work-grid">
+
+        <article class="work-card glass-card spotlight tilt feature reveal" style="--card-grad: linear-gradient(135deg, #a78bfa, #22d3ee);">
+          <div class="work-card-top">
+            <span class="work-glyph">⛁</span>
+            <span class="work-year mono glass-pill">2026 · Nervesparks</span>
+          </div>
+          <h3 class="work-title">NexusScrape</h3>
+          <p class="work-desc">
+            A production-grade distributed scraping platform I architected and led at Nervesparks —
+            <strong>14 microservices</strong> behind an Nginx gateway, wired together with Kafka and Redis.
+            Jobs escalate through a <strong>3-tier fetch ladder</strong> (stealth HTTP → anti-bot evasion →
+            headless browser fleet) with weighted proxy rotation and TLS fingerprint spoofing to defeat
+            <strong>DataDome, Imperva &amp; Cloudflare</strong>. An optional <strong>Google Gemini</strong> AutoParse
+            layer extracts goal-templated JSON (company, article, product, general) — with a JSON-LD fast-path that
+            skips the model when a page is already structured. Live pages delivered over REST, WebSocket or SSE in
+            <strong>~1.2&nbsp;s</strong>.
+          </p>
+          <div class="work-tags mono">
+            <span>Kafka</span><span>Redis</span><span>Nginx</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span><span>Gemini AI</span>
+          </div>
+          <div class="work-arch mono">
+            <span class="arch-node">api</span><span class="arch-line"></span>
+            <span class="arch-node">kafka + redis</span><span class="arch-line"></span>
+            <span class="arch-node">3-tier fetch</span><span class="arch-line"></span>
+            <span class="arch-node">gemini (opt-in)</span><span class="arch-line"></span>
+            <span class="arch-node grad-text">structured data</span>
+          </div>
+        </article>
+
+        <article class="work-card glass-card spotlight tilt feature reveal" style="--card-grad: linear-gradient(135deg, #f472b6, #a78bfa);">
+          <div class="work-card-top">
+            <span class="work-glyph">◉</span>
+            <span class="work-year mono glass-pill">2026 · Nervesparks</span>
+          </div>
+          <h3 class="work-title">Auto ML Agent</h3>
+          <p class="work-desc">
+            A <strong>6-layer autonomous ML pipeline</strong> that turns a raw file into trained models and a chat
+            interface. LLM-assisted profiling &amp; type-aware cleaning (with human-in-the-loop schema approval), a
+            scoring engine (anomaly detection, RFM, drift, weighted scoring with delta tracking), then multi-model
+            training — <strong>XGBoost, CatBoost, Prophet/SARIMA, KMeans</strong> with silhouette-driven selection.
+            Deployed across <strong>21 microservices</strong> with per-tenant isolation and
+            <strong>sub-200 ms</strong> analytics chat.
+          </p>
+          <div class="work-tags mono">
+            <span>scikit-learn</span><span>XGBoost</span><span>CatBoost</span><span>Prophet</span><span>PostgreSQL</span><span>LLM Routing</span>
+          </div>
+          <div class="work-arch mono">
+            <span class="arch-node">raw file</span><span class="arch-line"></span>
+            <span class="arch-node">profile → clean</span><span class="arch-line"></span>
+            <span class="arch-node">score</span><span class="arch-line"></span>
+            <span class="arch-node">train</span><span class="arch-line"></span>
+            <span class="arch-node grad-text">chat insights</span>
+          </div>
+        </article>
+
+        <article class="work-card glass-card spotlight tilt reveal" data-link="https://github.com/Yash13Agrawal"
+          style="--card-grad: linear-gradient(135deg, #22d3ee, #34d399);">
+          <div class="work-card-top">
+            <span class="work-glyph">⌬</span>
+            <span class="work-year mono glass-pill">2024</span>
+          </div>
+          <h3 class="work-title">Lung Cancer Detection</h3>
+          <p class="work-desc">
+            NASNet deep learning model reading <strong>10,000+ CT scans</strong> at <strong>95%+ accuracy</strong>,
+            deployed with a real-time diagnosis UI.
+          </p>
+          <div class="work-tags mono"><span>NASNet</span><span>TensorFlow</span><span>Keras</span><span>Medical AI</span></div>
+          <span class="work-link mono">github ↗</span>
+        </article>
+
+        <article class="work-card glass-card spotlight tilt reveal" data-link="https://github.com/Yash13Agrawal/Phishing-Website-Detection-Using-Machine-Learning"
+          style="--card-grad: linear-gradient(135deg, #f87171, #f472b6);">
+          <div class="work-card-top">
+            <span class="work-glyph">⛨</span>
+            <span class="work-year mono glass-pill">2024</span>
+          </div>
+          <h3 class="work-title">Phishing Detection</h3>
+          <p class="work-desc">
+            ML pipeline flagging phishing sites from 30 URL features — XGBoost + GridSearchCV at
+            <strong>97.8% accuracy</strong>, shipped with Flask &amp; Docker.
+          </p>
+          <div class="work-tags mono"><span>XGBoost</span><span>MongoDB</span><span>Flask</span><span>Docker</span></div>
+          <span class="work-link mono">github ↗</span>
+        </article>
+
+        <article class="work-card glass-card spotlight tilt reveal" data-link="https://github.com/Yash13Agrawal/Myntra-Review-Scraper"
+          style="--card-grad: linear-gradient(135deg, #fbbf24, #f87171);">
+          <div class="work-card-top">
+            <span class="work-glyph">⌘</span>
+            <span class="work-year mono glass-pill">2024</span>
+          </div>
+          <h3 class="work-title">Myntra Review Scraper</h3>
+          <p class="work-desc">
+            Full-stack review extraction + sentiment analysis — Selenium scrapes live reviews into MongoDB Atlas,
+            Plotly dashboards tell the sentiment story.
+          </p>
+          <div class="work-tags mono"><span>Selenium</span><span>MongoDB</span><span>Plotly</span><span>Streamlit</span></div>
+          <span class="work-link mono">github ↗</span>
+        </article>
+
+        <article class="work-card glass-card spotlight tilt reveal"
+          style="--card-grad: linear-gradient(135deg, #34d399, #22d3ee);">
+          <div class="work-card-top">
+            <span class="work-glyph">✦</span>
+            <span class="work-year mono glass-pill">2024</span>
+          </div>
+          <h3 class="work-title">Admission Predictor</h3>
+          <p class="work-desc">
+            Regression model predicting admission probability at <strong>88% accuracy</strong>, with an interactive
+            trends dashboard.
+          </p>
+          <div class="work-tags mono"><span>Python</span><span>scikit-learn</span><span>Regression</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <span class="section-tag mono">02 — about</span>
+        <h2 class="section-title">Data is messy. <span class="grad-text-animated">I make it think.</span></h2>
+      </div>
+
+      <div class="bento">
+        <div class="bento-card glass-card spotlight big reveal">
+          <p class="about-lede">
+            Most people clean data. I build the <span class="grad-text">machines</span> that clean, understand and
+            act on it — end to end, in production.
+          </p>
+          <p class="about-body">
+            At <strong>Nervesparks</strong> I own multi-tenant PostgreSQL infrastructure with 100,000+ records and have
+            shipped two platform-scale systems: a 14-microservice distributed scraping engine and a 21-microservice
+            autonomous ML pipeline. Before that, I trained deep learning models that read CT scans and caught phishing
+            sites.
+          </p>
+          <p class="about-body">
+            My sweet spot: the unglamorous, hard middle between <em>"we have data"</em> and
+            <em>"the model runs itself."</em>
+          </p>
+        </div>
+
+        <div class="bento-card glass-card spotlight reveal">
+          <span class="bento-icon">🎓</span>
+          <h3>MCA · Data Science</h3>
+          <p>Bennett University<br><span class="mono bento-dim">2024 — 2026</span></p>
+        </div>
+
+        <div class="bento-card glass-card spotlight reveal">
+          <span class="bento-icon">☁️</span>
+          <h3>Oracle Certified</h3>
+          <p>OCI 2025 Data Science Professional<br><span class="mono bento-dim">valid through 2027</span></p>
+        </div>
+
+        <div class="bento-card glass-card spotlight reveal">
+          <span class="bento-icon">⚡</span>
+          <h3>Currently</h3>
+          <p>Data Administrator @ Nervesparks — scaling data platforms &amp; AI agents<br>
+            <span class="mono bento-dim">Delhi · since Jan 2026</span></p>
+        </div>
+
+        <div class="bento-card glass-card spotlight reveal">
+          <span class="bento-icon">📍</span>
+          <h3>Noida, India</h3>
+          <p>Open to on-site, hybrid &amp; remote<br><span class="mono bento-dim"><span id="local-time-2">--:--</span> IST right now</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section class="section" id="experience">
+      <div class="section-head reveal">
+        <span class="section-tag mono">03 — experience</span>
+        <h2 class="section-title">Where I've <span class="grad-text-animated">been building</span></h2>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-marker"><span class="tl-dot"></span></div>
+          <div class="tl-card glass-card spotlight">
+            <span class="tl-when mono glass-pill">Jan 2026 — Present</span>
+            <h3>Data Administrator <span class="tl-org">@ Nervesparks, Delhi</span></h3>
+            <ul>
+              <li>Own multi-tenant PostgreSQL infrastructure — 100K+ records, tuned for integrity, security and query speed.</li>
+              <li>Architected &amp; led <strong>NexusScrape</strong>: a 14-microservice distributed scraping platform (FastAPI, Kafka, Redis, Nginx) with a 3-tier fetch ladder, weighted proxy rotation, DataDome / Imperva / Cloudflare bypass, and an optional Gemini AutoParse layer (goal-templated JSON with a JSON-LD fast-path) — live pages in ~1.2s.</li>
+              <li>Built the <strong>Auto ML Agent</strong>: 21-microservice, 6-layer autonomous ML pipeline — LLM-assisted profiling → type-aware cleaning → anomaly/RFM/drift scoring → multi-model training (XGBoost, CatBoost, Prophet, KMeans) — fronted by LLM query routing with sub-200ms analytics chat.</li>
+              <li>Designed the event-driven backbone (Kafka + Redis) that keeps both platforms fast and fault-tolerant under load.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-marker"><span class="tl-dot"></span></div>
+          <div class="tl-card glass-card spotlight">
+            <span class="tl-when mono glass-pill">Oct 2024 — Apr 2026</span>
+            <h3>MCA, Data Science <span class="tl-org">@ Bennett University</span></h3>
+            <ul>
+              <li>Advanced ML, predictive modelling, big-data tooling and statistical analysis.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-marker"><span class="tl-dot"></span></div>
+          <div class="tl-card glass-card spotlight">
+            <span class="tl-when mono glass-pill">2021 — 2024</span>
+            <h3>BCA, Computer Science <span class="tl-org">@ RMPS State University, Aligarh</span></h3>
+            <ul>
+              <li>Foundations: software development, databases, algorithms.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="certs reveal">
+        <h3 class="certs-title mono">// certifications</h3>
+        <div class="certs-list">
+          <div class="cert glass-card spotlight"><span>Oracle Cloud Infrastructure 2025 — Data Science Professional</span><span class="mono grad-text">2025–27</span></div>
+          <div class="cert glass-card spotlight"><span>Data Science with Generative AI</span><span class="mono grad-text">2025</span></div>
+          <div class="cert glass-card spotlight"><span>AI Dashboards with Power BI — Microsoft</span><span class="mono grad-text">✓</span></div>
+          <div class="cert glass-card spotlight"><span>Data Visualisation for Business — Tata Group</span><span class="mono grad-text">✓</span></div>
+          <div class="cert glass-card spotlight"><span>Data Analytics Job Simulation — Deloitte Australia</span><span class="mono grad-text">✓</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section" id="skills">
+      <div class="section-head reveal">
+        <span class="section-tag mono">04 — arsenal</span>
+        <h2 class="section-title">Tools I reach <span class="grad-text-animated">for daily</span></h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card glass-card spotlight reveal">
+          <h3 class="skill-cat"><span class="skill-cat-icon">⌨</span> Languages</h3>
+          <div class="skill-chips"><span>Python</span><span>SQL</span><span>Java</span></div>
+        </div>
+        <div class="skill-card glass-card spotlight reveal">
+          <h3 class="skill-cat"><span class="skill-cat-icon">🧠</span> ML / Deep Learning</h3>
+          <div class="skill-chips"><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span><span>XGBoost</span><span>CatBoost</span><span>Prophet</span><span>NASNet</span><span>Pandas</span><span>NumPy</span></div>
+        </div>
+        <div class="skill-card glass-card spotlight reveal">
+          <h3 class="skill-cat"><span class="skill-cat-icon">⛁</span> Backend / Data Infra</h3>
+          <div class="skill-chips"><span>FastAPI</span><span>PostgreSQL</span><span>MongoDB</span><span>MySQL</span><span>Redis</span><span>Kafka</span><span>REST APIs</span><span>ETL / ELT</span><span>Databricks</span></div>
+        </div>
+        <div class="skill-card glass-card spotlight reveal">
+          <h3 class="skill-cat"><span class="skill-cat-icon">🕸</span> Scraping / BI</h3>
+          <div class="skill-chips"><span>Selenium</span><span>BeautifulSoup</span><span>Scrapling</span><span>Power BI</span><span>Tableau</span><span>Plotly</span></div>
+        </div>
+        <div class="skill-card glass-card spotlight reveal wide">
+          <h3 class="skill-cat"><span class="skill-cat-icon">🚀</span> DevOps / Cloud</h3>
+          <div class="skill-chips"><span>Docker</span><span>Docker Compose</span><span>Nginx</span><span>Git / GitHub</span><span>Oracle Cloud Infrastructure</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="contact" id="contact">
+      <span class="section-tag mono reveal">05 — contact</span>
+      <h2 class="contact-big reveal">
+        <span>LET'S</span>
+        <span class="grad-text-animated">TALK.</span>
+      </h2>
+      <p class="contact-sub reveal">
+        Have a data problem that needs to think for itself?<br>
+        I'm one email away.
+      </p>
+      <a href="mailto:yashagrawal13032004@gmail.com" class="contact-mail btn-grad magnetic reveal" data-cursor="hover">
+        yashagrawal13032004@gmail.com
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <div class="contact-meta reveal">
+        <div>
+          <span class="mono contact-meta-label">socials</span>
+          <a href="https://github.com/Yash13Agrawal" target="_blank" rel="noopener noreferrer" data-cursor="hover">GitHub ↗</a>
+          <a href="https://linkedin.com/in/yash4grawal" target="_blank" rel="noopener noreferrer" data-cursor="hover">LinkedIn ↗</a>
+        </div>
+        <div>
+          <span class="mono contact-meta-label">resume</span>
+          <a href="Yash_Agrawal_Resume.pdf" target="_blank" rel="noopener" data-cursor="hover">View ↗</a>
+          <a href="Yash_Agrawal_Resume.pdf" download="Yash_Agrawal_Resume.pdf" data-cursor="hover">Download ↓</a>
+        </div>
+        <div>
+          <span class="mono contact-meta-label">phone</span>
+          <a href="tel:+919193065160" data-cursor="hover">+91 91930 65160</a>
+        </div>
+        <div>
+          <span class="mono contact-meta-label">location</span>
+          <span>Noida, India · <span id="local-time-3">--:--</span> IST</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="mono">© 2026 Yash Agrawal</span>
+      <span class="mono">designed &amp; built with intent</span>
+      <a href="#top" class="mono" data-cursor="hover">back to top ↑</a>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
