@@ -130,19 +130,20 @@ router.post('/contact', async (req, res) => {
 router.post('/auth/login', async (req, res) => {
   try {
     const { username, password } = req.body;
-    if (!username || !password) {
-      return res.status(400).json({ error: 'Username and password required.' });
+    const targetUsername = username || process.env.ADMIN_USERNAME || 'Yash_Agrawal';
+    if (!password) {
+      return res.status(400).json({ error: 'Password is required.' });
     }
 
-    const userRes = await pool.query('SELECT * FROM users WHERE username = $1', [username]);
+    const userRes = await pool.query('SELECT * FROM users WHERE username = $1', [targetUsername]);
     if (userRes.rows.length === 0) {
-      return res.status(401).json({ error: 'Invalid username or password.' });
+      return res.status(401).json({ error: 'Invalid password.' });
     }
 
     const user = userRes.rows[0];
     const isMatch = await bcrypt.compare(password, user.password_hash);
     if (!isMatch) {
-      return res.status(401).json({ error: 'Invalid username or password.' });
+      return res.status(401).json({ error: 'Invalid password.' });
     }
 
     const token = jwt.sign({ id: user.id, username: user.username }, JWT_SECRET, { expiresIn: '7d' });

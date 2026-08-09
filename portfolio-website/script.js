@@ -496,8 +496,14 @@
           const el = document.getElementById(id);
           if (el) el.href = pdfPath;
         });
-        document.querySelectorAll('a.nav-resume, a.mobile-menu-resume, a.btn-grad[href*="Resume"]').forEach(a => {
+        document.querySelectorAll('a.nav-resume, a.mobile-menu-resume').forEach(a => {
           a.href = pdfPath;
+          a.setAttribute('download', 'Yash_Agrawal_Resume.pdf');
+        });
+        document.querySelectorAll('a.btn-grad[href*="Resume"]').forEach(a => {
+          a.href = pdfPath;
+          a.removeAttribute('download');
+          a.target = '_blank';
         });
       }
 

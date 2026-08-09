@@ -664,17 +664,21 @@ async function initDb() {
       console.log('🌱 Seeded default certs in PostgreSQL.');
     }
 
-    // 7. Seed resume
-    const resumeCount = await client.query('SELECT COUNT(*) FROM resume');
-    if (parseInt(resumeCount.rows[0].count) === 0) {
+    // 7. Seed / Check resume
+    const resumeRes = await client.query('SELECT pdf_url FROM resume WHERE id = 1');
+    if (resumeRes.rows.length === 0) {
       const r = memoryStore.resume;
       await client.query(`
         INSERT INTO resume (id, pdf_url, summary, sections)
-        VALUES (1, $1, $2, $3)
-      `, [
-        r.pdf_url, r.summary, JSON.stringify(r.sections || null)
-      ]);
+        VALUES (1, '/uploads/Yash_Agrawal_Resume.pdf', $1, $2)
+      `, [r.summary, JSON.stringify(r.sections || null)]);
       console.log('🌱 Seeded default resume in PostgreSQL.');
+    } else {
+      const currentUrl = resumeRes.rows[0].pdf_url;
+      if (currentUrl.includes('resume_1786') || currentUrl === 'Yash_Agrawal_Resume.pdf') {
+        await client.query("UPDATE resume SET pdf_url = '/uploads/Yash_Agrawal_Resume.pdf' WHERE id = 1");
+        console.log('📄 Reset resume pdf_url to default Git-backed PDF /uploads/Yash_Agrawal_Resume.pdf');
+      }
     }
 
     // Reset all serial sequences to avoid duplicate key errors on next INSERT
