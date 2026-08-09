@@ -208,7 +208,7 @@
         <h2 class="section-title">Systems that <span class="grad-text-animated">ship &amp; scale</span></h2>
       </div>
 
-      <div class="work-grid">
+      <div class="work-grid" id="work-grid">
 
         <article class="work-card glass-card spotlight tilt feature reveal"
           style="--card-grad: linear-gradient(135deg, #a78bfa, #22d3ee);">
@@ -452,7 +452,7 @@
         <h2 class="section-title">Where I've <span class="grad-text-animated">been building</span></h2>
       </div>
 
-      <div class="timeline">
+      <div class="timeline" id="timeline-container">
         <div class="tl-item reveal">
           <div class="tl-marker"><span class="tl-dot"></span></div>
           <div class="tl-card glass-card spotlight">
@@ -499,7 +499,7 @@
 
       <div class="certs reveal">
         <h3 class="certs-title mono">// certifications</h3>
-        <div class="certs-list">
+        <div class="certs-list" id="certs-container">
           <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=89B26F75DB9228965A43281901898EF402DF6627B403C11EA70BFD5FBB831B7B" target="_blank" rel="noopener noreferrer" class="cert glass-card spotlight">
             <span>Oracle Cloud Infrastructure 2025 — Data Science Professional</span>
             <span class="mono grad-text">Verify ↗</span>
@@ -531,7 +531,7 @@
         <h2 class="section-title">Tools I reach <span class="grad-text-animated">for daily</span></h2>
       </div>
 
-      <div class="skills-grid">
+      <div class="skills-grid" id="skills-container">
         <div class="skill-card glass-card spotlight reveal">
           <h3 class="skill-cat"><span class="skill-cat-icon">⌨</span> Languages</h3>
           <div class="skill-chips"><span>Python</span><span>SQL</span><span>Java</span></div>
@@ -573,34 +573,41 @@
         Have a data problem that needs to think for itself?<br>
         I'm one email away.
       </p>
-      <a href="mailto:yashagrawal13032004@gmail.com" class="contact-mail btn-grad magnetic reveal" data-cursor="hover">
-        yashagrawal13032004@gmail.com
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" />
-        </svg>
-      </a>
+      <div class="contact-box glass-card reveal" style="max-width: 680px; margin: 32px auto; padding: 32px; border-radius: 24px;">
+        <h3 class="mono" style="margin-top: 0; margin-bottom: 20px; font-size: 1.2rem; color: #a78bfa;">// Send Direct Message</h3>
+        <form id="contact-form" style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+            <input type="text" id="cf-name" placeholder="Your Name" class="glass-input" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 12px 16px; border-radius: 10px;" required>
+            <input type="email" id="cf-email" placeholder="Your Email" class="glass-input" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 12px 16px; border-radius: 10px;" required>
+          </div>
+          <input type="text" id="cf-subject" placeholder="Subject" class="glass-input" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 12px 16px; border-radius: 10px;" required>
+          <textarea id="cf-message" rows="4" placeholder="How can I help you?" class="glass-input" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 12px 16px; border-radius: 10px;" required></textarea>
+          <button type="submit" class="btn-grad magnetic" style="align-self: flex-start;">
+            <span>Send Message</span>
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="cf-status" class="mono" style="font-size: 0.88rem; min-height: 20px;"></div>
+        </form>
+      </div>
 
       <div class="contact-meta reveal">
         <div>
           <span class="mono contact-meta-label">socials</span>
-          <a href="https://github.com/Yash13Agrawal" target="_blank" rel="noopener noreferrer"
-            data-cursor="hover">GitHub ↗</a>
-          <a href="https://linkedin.com/in/yash4grawal" target="_blank" rel="noopener noreferrer"
-            data-cursor="hover">LinkedIn ↗</a>
+          <a href="https://github.com/Yash13Agrawal" target="_blank" rel="noopener noreferrer" id="link-github" data-cursor="hover">GitHub ↗</a>
+          <a href="https://linkedin.com/in/yash4grawal" target="_blank" rel="noopener noreferrer" id="link-linkedin" data-cursor="hover">LinkedIn ↗</a>
         </div>
         <div>
           <span class="mono contact-meta-label">resume</span>
-          <a href="Yash_Agrawal_Resume.pdf" target="_blank" rel="noopener" data-cursor="hover">View ↗</a>
-          <a href="Yash_Agrawal_Resume.pdf" download="Yash_Agrawal_Resume.pdf" data-cursor="hover">Download ↓</a>
+          <a href="Yash_Agrawal_Resume.pdf" target="_blank" rel="noopener" id="resume-link-view" data-cursor="hover">View ↗</a>
+          <a href="Yash_Agrawal_Resume.pdf" download="Yash_Agrawal_Resume.pdf" id="resume-link-download" data-cursor="hover">Download ↓</a>
         </div>
         <div>
           <span class="mono contact-meta-label">phone</span>
-          <a href="tel:+919193065160" data-cursor="hover">+91 91930 65160</a>
+          <a href="tel:+919193065160" id="link-phone" data-cursor="hover">+91 91930 65160</a>
         </div>
         <div>
           <span class="mono contact-meta-label">location</span>
-          <span>Noida, India · <span id="local-time-3">--:--</span> IST</span>
+          <span id="text-location">Noida, India · <span id="local-time-3">--:--</span> IST</span>
         </div>
       </div>
     </section>
@@ -608,6 +615,7 @@
     <footer class="footer">
       <span class="mono">© 2026 Yash Agrawal</span>
       <span class="mono">designed &amp; built with intent</span>
+      <a href="admin.html" class="mono" style="color: #a78bfa; text-decoration: none;">🔒 Admin Panel</a>
       <a href="#top" class="mono" data-cursor="hover">back to top ↑</a>
     </footer>
 
@@ -615,5 +623,4 @@
 
   <script src="script.js"></script>
 </body>
-
 </html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Yash Agrawal Portfolio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- Ambient background -->
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+    <div class="aurora-blob b3"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <div class="admin-login-wrapper" id="login-view">
+    <div class="glass-card login-card spotlight">
+      <div class="login-header">
+        <div class="admin-logo">Y<span class="grad-text">.</span>A</div>
+        <h2>Admin Authentication</h2>
+        <p class="mono text-dim">Enter your credentials to access the portfolio engine</p>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="mono">Username</label>
+          <input type="text" id="login-username" class="glass-input" placeholder="admin" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="mono">Password</label>
+          <div style="position: relative;">
+            <input type="password" id="login-password" class="glass-input" placeholder="••••••••" required autocomplete="current-password" style="padding-right: 44px;">
+            <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('login-password', this)" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+        <div class="login-error" id="login-error"></div>
+        <button type="submit" class="btn-grad w-full">
+          <span>Log In to Dashboard</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+
+      <div class="login-foot mono text-dim">
+        <span>Default credentials: <code>admin</code> / <code>admin123</code></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN DASHBOARD VIEW ==================== -->
+  <div class="admin-dashboard-wrapper hidden" id="dashboard-view">
+    
+    <!-- Top Navbar -->
+    <header class="admin-nav glass-card">
+      <div class="admin-nav-left">
+        <span class="admin-logo">Y<span class="grad-text">.</span>A</span>
+        <span class="admin-title mono">System Control Center</span>
+      </div>
+      <div class="admin-nav-right">
+        <a href="/" target="_blank" class="btn-sm glass-pill">
+          <span>View Live Site ↗</span>
+        </a>
+        <span class="admin-user-tag mono" id="admin-user-display">Admin</span>
+        <button class="btn-sm btn-danger glass-pill" id="logout-btn">Log Out</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      
+      <!-- Sidebar Navigation -->
+      <aside class="admin-sidebar glass-card">
+        <nav class="sidebar-menu">
+          <button class="menu-item active" data-tab="tab-overview">
+            <span class="icon">📊</span> Overview
+          </button>
+          <button class="menu-item" data-tab="tab-profile">
+            <span class="icon">👤</span> Hero & Profile
+          </button>
+          <button class="menu-item" data-tab="tab-projects">
+            <span class="icon">🚀</span> Projects
+          </button>
+          <button class="menu-item" data-tab="tab-experience">
+            <span class="icon">💼</span> Experience & Edu
+          </button>
+          <button class="menu-item" data-tab="tab-skills">
+            <span class="icon">🧠</span> Skills & Arsenal
+          </button>
+          <button class="menu-item" data-tab="tab-certs">
+            <span class="icon">📜</span> Certifications
+          </button>
+          <button class="menu-item" data-tab="tab-resume">
+            <span class="icon">📄</span> Resume Manager
+          </button>
+          <button class="menu-item" data-tab="tab-messages">
+            <span class="icon">📬</span> Messages <span class="badge hidden" id="unread-count-badge">0</span>
+          </button>
+          <button class="menu-item" data-tab="tab-settings">
+            <span class="icon">🔐</span> Security Settings
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="admin-main">
+
+        <!-- TAB 1: OVERVIEW -->
+        <section class="tab-pane active" id="tab-overview">
+          <div class="pane-header">
+            <h2>System Overview</h2>
+            <p class="mono text-dim">PostgreSQL database stats & quick actions</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="glass-card stat-card">
+              <span class="stat-icon">🚀</span>
+              <div class="stat-val grad-text mono" id="stat-projects-count">0</div>
+              <div class="stat-lbl mono">Projects Published</div>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-icon">💼</span>
+              <div class="stat-val grad-text mono" id="stat-exp-count">0</div>
+              <div class="stat-lbl mono">Timeline Entries</div>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-icon">📜</span>
+              <div class="stat-val grad-text mono" id="stat-certs-count">0</div>
+              <div class="stat-lbl mono">Certifications</div>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-icon">📬</span>
+              <div class="stat-val grad-text mono" id="stat-msgs-count">0</div>
+              <div class="stat-lbl mono">Contact Messages</div>
+            </div>
+          </div>
+
+          <div class="glass-card quick-actions-card">
+            <h3>Quick Actions</h3>
+            <div class="action-buttons">
+              <button class="btn-grad btn-sm" onclick="switchTab('tab-projects'); openProjectModal();">
+                <span>+ Add New Project</span>
+              </button>
+              <button class="btn-grad btn-sm" onclick="switchTab('tab-experience'); openExpModal();">
+                <span>+ Add Experience</span>
+              </button>
+              <button class="btn-grad btn-sm" onclick="switchTab('tab-certs'); openCertModal();">
+                <span>+ Add Certification</span>
+              </button>
+              <button class="btn-grad btn-sm" onclick="switchTab('tab-resume');">
+                <span>📄 Upload Resume PDF</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: PROFILE & HERO -->
+        <section class="tab-pane" id="tab-profile">
+          <div class="pane-header">
+            <h2>Hero & Profile Settings</h2>
+            <p class="mono text-dim">Update homepage bio, rotator text, contact details, and hero stats</p>
+          </div>
+
+          <form id="profile-form" class="glass-card form-card">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="mono">Full Name</label>
+                <input type="text" id="prof-name" class="glass-input" required>
+              </div>
+              <div class="form-group">
+                <label class="mono">Professional Role / Title</label>
+                <input type="text" id="prof-role" class="glass-input" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="mono">Hero Rotator Items (Comma separated)</label>
+              <input type="text" id="prof-rotator" class="glass-input" placeholder="autonomous ML pipelines, distributed data platforms">
+            </div>
+
+            <div class="form-group">
+              <label class="mono">Hero Description Bio</label>
+              <textarea id="prof-hero-desc" class="glass-input" rows="3"></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="mono">Location</label>
+                <input type="text" id="prof-location" class="glass-input">
+              </div>
+              <div class="form-group">
+                <label class="mono">Email Address</label>
+                <input type="email" id="prof-email" class="glass-input">
+              </div>
+              <div class="form-group">
+                <label class="mono">Phone Number</label>
+                <input type="text" id="prof-phone" class="glass-input">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="mono">GitHub URL</label>
+                <input type="url" id="prof-github" class="glass-input">
+              </div>
+              <div class="form-group">
+                <label class="mono">LinkedIn URL</label>
+                <input type="url" id="prof-linkedin" class="glass-input">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="mono">About Section — Lede Statement</label>
+              <textarea id="prof-about-lede" class="glass-input" rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="mono">About Section — Main Paragraph</label>
+              <textarea id="prof-about-body" class="glass-input" rows="4"></textarea>
+            </div>
+
+            <button type="submit" class="btn-grad">
+              <span>Save Profile Changes</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- TAB 3: PROJECTS -->
+        <section class="tab-pane" id="tab-projects">
+          <div class="pane-header flex-between">
+            <div>
+              <h2>Projects Engine</h2>
+              <p class="mono text-dim">Create, edit, reorder, and remove portfolio projects</p>
+            </div>
+            <button class="btn-grad btn-sm" onclick="openProjectModal()">
+              <span>+ Add Project</span>
+            </button>
+          </div>
+
+          <div class="projects-list-container" id="admin-projects-list">
+            <!-- Project Cards Rendered Here -->
+          </div>
+        </section>
+
+        <!-- TAB 4: EXPERIENCE & EDU -->
+        <section class="tab-pane" id="tab-experience">
+          <div class="pane-header flex-between">
+            <div>
+              <h2>Experience & Education Timeline</h2>
+              <p class="mono text-dim">Manage work history, positions, and academic degrees</p>
+            </div>
+            <button class="btn-grad btn-sm" onclick="openExpModal()">
+              <span>+ Add Entry</span>
+            </button>
+          </div>
+
+          <div class="exp-list-container" id="admin-exp-list">
+            <!-- Experience Cards Rendered Here -->
+          </div>
+        </section>
+
+        <!-- TAB 5: SKILLS -->
+        <section class="tab-pane" id="tab-skills">
+          <div class="pane-header flex-between">
+            <div>
+              <h2>Skills & Arsenal</h2>
+              <p class="mono text-dim">Categorized technical skills & tooling groups</p>
+            </div>
+            <button class="btn-grad btn-sm" onclick="openSkillModal()">
+              <span>+ Add Skill Group</span>
+            </button>
+          </div>
+
+          <div class="skills-list-container" id="admin-skills-list">
+            <!-- Skills Rendered Here -->
+          </div>
+        </section>
+
+        <!-- TAB 6: CERTIFICATIONS -->
+        <section class="tab-pane" id="tab-certs">
+          <div class="pane-header flex-between">
+            <div>
+              <h2>Certifications & Verification Badges</h2>
+              <p class="mono text-dim">Manage certifications and external credential links</p>
+            </div>
+            <button class="btn-grad btn-sm" onclick="openCertModal()">
+              <span>+ Add Certification</span>
+            </button>
+          </div>
+
+          <div class="certs-list-container" id="admin-certs-list">
+            <!-- Certifications Rendered Here -->
+          </div>
+        </section>
+
+        <!-- TAB 7: RESUME MANAGER -->
+        <section class="tab-pane" id="tab-resume">
+          <div class="pane-header">
+            <h2>Resume Manager & PDF Upload</h2>
+            <p class="mono text-dim">Upload new PDF resume files and update online resume text</p>
+          </div>
+
+          <!-- PDF Upload Box -->
+          <div class="glass-card form-card mb-6">
+            <h3>Upload PDF Resume File</h3>
+            <p class="mono text-dim mb-4">Select a new PDF file to replace the current downloadable resume on the website.</p>
+            
+            <form id="resume-upload-form" class="flex-gap align-center">
+              <input type="file" id="resume-file-input" accept=".pdf" class="glass-input file-input" required>
+              <button type="submit" class="btn-grad btn-sm">
+                <span>Upload PDF Resume</span>
+              </button>
+            </form>
+            <div id="current-pdf-display" class="mono text-dim mt-3">Current PDF: <span>Yash_Agrawal_Resume.pdf</span></div>
+          </div>
+
+          <!-- Resume Text Form -->
+          <form id="resume-text-form" class="glass-card form-card">
+            <h3>Structured Resume Summary</h3>
+            <div class="form-group">
+              <label class="mono">Executive Summary</label>
+              <textarea id="resume-summary" class="glass-input" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn-grad">
+              <span>Save Resume Details</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- TAB 8: MESSAGES INBOX -->
+        <section class="tab-pane" id="tab-messages">
+          <div class="pane-header">
+            <h2>Contact Messages Inbox</h2>
+            <p class="mono text-dim">Messages submitted by website visitors</p>
+          </div>
+
+          <div class="messages-list-container" id="admin-messages-list">
+            <!-- Messages Rendered Here -->
+          </div>
+        </section>
+
+        <!-- TAB 9: SECURITY & SETTINGS -->
+        <section class="tab-pane" id="tab-settings">
+          <div class="pane-header">
+            <h2>Security & Password</h2>
+            <p class="mono text-dim">Change admin login credentials</p>
+          </div>
+
+          <form id="password-form" class="glass-card form-card max-w-md">
+            <div class="form-group">
+              <label class="mono">Current Password</label>
+              <div style="position: relative;">
+                <input type="password" id="pass-current" class="glass-input" required autocomplete="current-password" style="padding-right: 44px;">
+                <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('pass-current', this)" aria-label="Show password">👁️</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="mono">New Password</label>
+              <div style="position: relative;">
+                <input type="password" id="pass-new" class="glass-input" required autocomplete="new-password" style="padding-right: 44px;">
+                <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('pass-new', this)" aria-label="Show password">👁️</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="mono">Confirm New Password</label>
+              <div style="position: relative;">
+                <input type="password" id="pass-confirm" class="glass-input" required autocomplete="new-password" style="padding-right: 44px;">
+                <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('pass-confirm', this)" aria-label="Show password">👁️</button>
+              </div>
+            </div>
+            <button type="submit" class="btn-grad">
+              <span>Update Password</span>
+            </button>
+          </form>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Project Modal -->
+  <div class="modal-overlay hidden" id="project-modal">
+    <div class="modal-card glass-card spotlight">
+      <div class="modal-header">
+        <h3 id="project-modal-title">Add Project</h3>
+        <button class="modal-close" onclick="closeProjectModal()">✕</button>
+      </div>
+      <form id="project-form">
+        <input type="hidden" id="proj-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="mono">Project Title</label>
+            <input type="text" id="proj-title" class="glass-input" required>
+          </div>
+          <div class="form-group">
+            <label class="mono">Year / Org (e.g. 2026 · Nervesparks)</label>
+            <input type="text" id="proj-year-org" class="glass-input" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="mono">Description</label>
+          <textarea id="proj-desc" class="glass-input" rows="4" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="mono">Tech Tags (Comma separated)</label>
+          <input type="text" id="proj-tags" class="glass-input" placeholder="Kafka, Redis, FastAPI, PostgreSQL">
+        </div>
+
+        <div class="form-group">
+          <label class="mono">Architecture Flow Nodes (Comma separated)</label>
+          <input type="text" id="proj-arch-nodes" class="glass-input" placeholder="api, kafka + redis, 3-tier fetch, gemini, structured data">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="mono">Link URL (GitHub / Demo)</label>
+            <input type="url" id="proj-link-url" class="glass-input">
+          </div>
+          <div class="form-group">
+            <label class="mono">Link Button Label</label>
+            <input type="text" id="proj-link-label" class="glass-input" placeholder="github ↗">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="mono">Card Gradient CSS</label>
+            <input type="text" id="proj-gradient" class="glass-input" value="linear-gradient(135deg, #a78bfa, #22d3ee)">
+          </div>
+          <div class="form-group">
+            <label class="mono">Icon Glyph</label>
+            <input type="text" id="proj-glyph" class="glass-input" value="⛁">
+          </div>
+        </div>
+
+        <div class="form-row align-center">
+          <label class="checkbox-label mono">
+            <input type="checkbox" id="proj-is-feature"> Feature Card (Full Width)
+          </label>
+          <div class="form-group">
+            <label class="mono">Sort Order Index</label>
+            <input type="number" id="proj-sort" class="glass-input" value="0">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-sm glass-pill" onclick="closeProjectModal()">Cancel</button>
+          <button type="submit" class="btn-grad btn-sm"><span>Save Project</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Experience Modal -->
+  <div class="modal-overlay hidden" id="exp-modal">
+    <div class="modal-card glass-card spotlight">
+      <div class="modal-header">
+        <h3 id="exp-modal-title">Add Experience Entry</h3>
+        <button class="modal-close" onclick="closeExpModal()">✕</button>
+      </div>
+      <form id="exp-form">
+        <input type="hidden" id="exp-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="mono">Title / Role</label>
+            <input type="text" id="exp-title" class="glass-input" required>
+          </div>
+          <div class="form-group">
+            <label class="mono">Organization / Institution</label>
+            <input type="text" id="exp-org" class="glass-input" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="mono">Date Period (e.g. Jan 2026 — Present)</label>
+            <input type="text" id="exp-period" class="glass-input" required>
+          </div>
+          <div class="form-group">
+            <label class="mono">Category Type</label>
+            <select id="exp-type" class="glass-input">
+              <option value="work">Work Experience</option>
+              <option value="education">Education</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="mono">Bullet Points (One bullet per line)</label>
+          <textarea id="exp-bullets" class="glass-input" rows="5" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="mono">Sort Order</label>
+          <input type="number" id="exp-sort" class="glass-input" value="0">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-sm glass-pill" onclick="closeExpModal()">Cancel</button>
+          <button type="submit" class="btn-grad btn-sm"><span>Save Entry</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cert Modal -->
+  <div class="modal-overlay hidden" id="cert-modal">
+    <div class="modal-card glass-card spotlight">
+      <div class="modal-header">
+        <h3 id="cert-modal-title">Add Certification</h3>
+        <button class="modal-close" onclick="closeCertModal()">✕</button>
+      </div>
+      <form id="cert-form">
+        <input type="hidden" id="cert-id">
+        <div class="form-group">
+          <label class="mono">Certification Name</label>
+          <input type="text" id="cert-title" class="glass-input" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="mono">Badge / Year Text (e.g. Verify ↗)</label>
+            <input type="text" id="cert-badge" class="glass-input" value="Verify ↗">
+          </div>
+          <div class="form-group">
+            <label class="mono">Verification URL</label>
+            <input type="url" id="cert-url" class="glass-input" placeholder="https://...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="mono">Sort Order</label>
+          <input type="number" id="cert-sort" class="glass-input" value="0">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-sm glass-pill" onclick="closeCertModal()">Cancel</button>
+          <button type="submit" class="btn-grad btn-sm"><span>Save Cert</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Skill Modal -->
+  <div class="modal-overlay hidden" id="skill-modal">
+    <div class="modal-card glass-card spotlight">
+      <div class="modal-header">
+        <h3 id="skill-modal-title">Add Skill Group</h3>
+        <button class="modal-close" onclick="closeSkillModal()">✕</button>
+      </div>
+      <form id="skill-form">
+        <input type="hidden" id="skill-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="mono">Category Title</label>
+            <input type="text" id="skill-category" class="glass-input" required placeholder="Backend / Data Infra">
+          </div>
+          <div class="form-group">
+            <label class="mono">Category Icon Glyph</label>
+            <input type="text" id="skill-icon" class="glass-input" value="⚡">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="mono">Skill Items (Comma separated)</label>
+          <input type="text" id="skill-items" class="glass-input" required placeholder="FastAPI, PostgreSQL, Kafka">
+        </div>
+        <div class="form-row align-center">
+          <label class="checkbox-label mono">
+            <input type="checkbox" id="skill-is-wide"> Wide Card (Full Row)
+          </label>
+          <div class="form-group">
+            <label class="mono">Sort Order</label>
+            <input type="number" id="skill-sort" class="glass-input" value="0">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-sm glass-pill" onclick="closeSkillModal()">Cancel</button>
+          <button type="submit" class="btn-grad btn-sm"><span>Save Skill Group</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -234,6 +234,14 @@
   );
   document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
+  // Helper: observe any newly-injected .reveal elements
+  function observeNewRevealElements(container) {
+    if (!container) return;
+    container.querySelectorAll('.reveal').forEach((el) => {
+      if (!el.classList.contains('in')) revealObserver.observe(el);
+    });
+  }
+
   /* ---------- Animated counters ---------- */
   const counterObserver = new IntersectionObserver(
     (entries) => {
@@ -332,4 +340,210 @@
   }
   updateClock();
   setInterval(updateClock, 30000);
+
+  /* ---------- Dynamic PostgreSQL Backend Integration ---------- */
+  async function loadBackendContent() {
+    try {
+      const res = await fetch('/api/content');
+      if (!res.ok) return; // Fallback to static HTML if offline
+      const data = await res.json();
+
+      if (data.profile) {
+        const p = data.profile;
+        if (p.hero_desc) {
+          const heroDescEl = document.querySelector('.hero-desc');
+          if (heroDescEl) heroDescEl.innerHTML = p.hero_desc;
+        }
+
+        if (p.email) {
+          document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
+            a.href = `mailto:${p.email}`;
+            if (a.classList.contains('contact-mail')) {
+              a.innerHTML = `${p.email} <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
+            }
+          });
+        }
+
+        if (p.github) {
+          const ghLink = document.getElementById('link-github');
+          if (ghLink) ghLink.href = p.github;
+        }
+
+        if (p.linkedin) {
+          const liLink = document.getElementById('link-linkedin');
+          if (liLink) liLink.href = p.linkedin;
+        }
+
+        if (p.phone) {
+          const phoneLink = document.getElementById('link-phone');
+          if (phoneLink) {
+            phoneLink.href = `tel:${p.phone.replace(/\s+/g, '')}`;
+            phoneLink.textContent = p.phone;
+          }
+        }
+      }
+
+      // Render Projects
+      if (Array.isArray(data.projects) && data.projects.length > 0) {
+        const grid = document.getElementById('work-grid');
+        if (grid) {
+          grid.innerHTML = '';
+          data.projects.forEach(proj => {
+            const card = document.createElement('article');
+            card.className = `work-card glass-card spotlight tilt ${proj.is_feature ? 'feature' : ''} reveal`;
+            card.style.setProperty('--card-grad', proj.card_gradient || 'linear-gradient(135deg, #a78bfa, #22d3ee)');
+            if (proj.link_url) card.setAttribute('data-link', proj.link_url);
+
+            const tagsHtml = (proj.tags || []).map(t => `<span>${t}</span>`).join('');
+            const archHtml = (proj.arch_nodes || []).map((node, idx, arr) => 
+              `<span class="arch-node ${idx === arr.length - 1 ? 'grad-text' : ''}">${node}</span>${idx < arr.length - 1 ? '<span class="arch-line"></span>' : ''}`
+            ).join('');
+
+            card.innerHTML = `
+              <div class="work-card-top">
+                <span class="work-glyph">${proj.glyph || '⛁'}</span>
+                <span class="work-year mono glass-pill">${proj.year_org || ''}</span>
+              </div>
+              <h3 class="work-title">${proj.title}</h3>
+              <p class="work-desc">${proj.description}</p>
+              ${tagsHtml ? `<div class="work-tags mono">${tagsHtml}</div>` : ''}
+              ${archHtml ? `<div class="work-arch mono">${archHtml}</div>` : ''}
+              ${proj.link_url ? `<span class="work-link mono">${proj.link_label || 'github ↗'}</span>` : ''}
+            `;
+
+            // Card click listener if link present
+            if (proj.link_url) {
+              card.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'A') {
+                  window.open(proj.link_url, '_blank', 'noopener,noreferrer');
+                }
+              });
+            }
+              grid.appendChild(card);
+          });
+          observeNewRevealElements(grid);
+        }
+      }
+
+      // Render Experience
+      if (Array.isArray(data.experience) && data.experience.length > 0) {
+        const timeline = document.getElementById('timeline-container');
+        if (timeline) {
+          timeline.innerHTML = '';
+          data.experience.forEach(exp => {
+            const item = document.createElement('div');
+            item.className = 'tl-item reveal';
+            const bulletsHtml = (exp.bullets || []).map(b => `<li>${b}</li>`).join('');
+
+            item.innerHTML = `
+              <div class="tl-marker"><span class="tl-dot"></span></div>
+              <div class="tl-card glass-card spotlight">
+                <span class="tl-when mono glass-pill">${exp.period}</span>
+                <h3>${exp.title} <span class="tl-org">${exp.org}</span></h3>
+                <ul>${bulletsHtml}</ul>
+              </div>
+            `;
+            timeline.appendChild(item);
+          });
+          observeNewRevealElements(timeline);
+        }
+      }
+
+      // Render Certifications
+      if (Array.isArray(data.certs) && data.certs.length > 0) {
+        const certsList = document.getElementById('certs-container');
+        if (certsList) {
+          certsList.innerHTML = '';
+          data.certs.forEach(c => {
+            const certEl = document.createElement('a');
+            certEl.className = 'cert glass-card spotlight';
+            certEl.target = '_blank';
+            certEl.rel = 'noopener noreferrer';
+            certEl.href = c.verify_url || '#';
+            certEl.innerHTML = `
+              <span>${c.title}</span>
+              <span class="mono grad-text">${c.period_badge || 'Verify ↗'}</span>
+            `;
+            certsList.appendChild(certEl);
+          });
+          observeNewRevealElements(certsList);
+        }
+      }
+
+      // Render Skills
+      if (Array.isArray(data.skills) && data.skills.length > 0) {
+        const skillsGrid = document.getElementById('skills-container');
+        if (skillsGrid) {
+          skillsGrid.innerHTML = '';
+          data.skills.forEach(s => {
+            const card = document.createElement('div');
+            card.className = `skill-card glass-card spotlight reveal ${s.is_wide ? 'wide' : ''}`;
+            const chipsHtml = (s.skills || []).map(chip => `<span>${chip}</span>`).join('');
+            card.innerHTML = `
+              <h3 class="skill-cat"><span class="skill-cat-icon">${s.icon || '⚡'}</span> ${s.category}</h3>
+              <div class="skill-chips">${chipsHtml}</div>
+            `;
+            skillsGrid.appendChild(card);
+          });
+          observeNewRevealElements(skillsGrid);
+        }
+      }
+
+      // Update Resume Links
+      if (data.resume && data.resume.pdf_url) {
+        const pdfPath = data.resume.pdf_url;
+        ['resume-link-view', 'resume-link-download'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.href = pdfPath;
+        });
+        document.querySelectorAll('a.nav-resume, a.mobile-menu-resume, a.btn-grad[href*="Resume"]').forEach(a => {
+          a.href = pdfPath;
+        });
+      }
+
+    } catch (err) {
+      console.warn('PostgreSQL Backend offline or unreachable. Rendering local static cache.');
+    }
+  }
+
+  loadBackendContent();
+
+  /* ---------- Visitor Contact Form Submission ---------- */
+  const contactForm = document.getElementById('contact-form');
+  const cfStatus = document.getElementById('cf-status');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      cfStatus.style.color = '#a78bfa';
+      cfStatus.textContent = 'Sending message...';
+
+      const payload = {
+        name: document.getElementById('cf-name').value.trim(),
+        email: document.getElementById('cf-email').value.trim(),
+        subject: document.getElementById('cf-subject').value.trim(),
+        message: document.getElementById('cf-message').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Submission failed');
+
+        cfStatus.style.color = '#34d399';
+        cfStatus.textContent = '✓ Message sent successfully! Yash will get back to you shortly.';
+        contactForm.reset();
+      } catch (err) {
+        cfStatus.style.color = '#f87171';
+        cfStatus.textContent = `❌ ${err.message}`;
+      }
+    });
+  }
+
 })();
+
