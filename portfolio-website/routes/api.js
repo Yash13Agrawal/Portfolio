@@ -6,6 +6,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const { pool } = require('../db');
+const { sendContactNotification } = require('../mailer');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'yash_portfolio_super_secret_jwt_key_2026';
 
@@ -101,6 +102,14 @@ router.post('/contact', async (req, res) => {
        VALUES ($1, $2, $3, $4) RETURNING id, created_at`,
       [name || 'Anonymous Visitor', email, subject || 'Portfolio Contact Form', message]
     );
+
+    // Asynchronously trigger email notification to yashagrawal13032004@gmail.com
+    sendContactNotification({
+      name: name || 'Anonymous Visitor',
+      email,
+      subject: subject || 'Portfolio Contact Form',
+      message
+    }).catch(err => console.warn('Background email notification error:', err.message));
 
     res.status(201).json({
       success: true,
@@ -488,6 +497,28 @@ router.delete('/messages/:id', authenticateAdmin, async (req, res) => {
     res.json({ success: true, message: 'Message deleted.' });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete message.' });
+  }
+});
+
+// GET /api/analytics — Visitor Analytics summary & recent traffic logs for Admin Panel
+router.get('/analytics', authenticateAdmin, async (req, res) => {
+  try {
+    const totalVisitsRes = await pool.query('SELECT COUNT(*) FROM page_views');
+    const uniqueVisitorsRes = await pool.query('SELECT COUNT(DISTINCT ip_address) FROM page_views');
+    const recentVisitsRes = await pool.query('SELECT * FROM page_views ORDER BY created_at DESC LIMIT 50');
+    const topPagesRes = await pool.query(
+      'SELECT page_path, COUNT(*) as visit_count FROM page_views GROUP BY page_path ORDER BY visit_count DESC LIMIT 5'
+    );
+
+    res.json({
+      totalVisits: parseInt(totalVisitsRes.rows[0].count) || 0,
+      uniqueVisitors: parseInt(uniqueVisitorsRes.rows[0].count) || 0,
+      topPages: topPagesRes.rows || [],
+      recentVisits: recentVisitsRes.rows || []
+    });
+  } catch (err) {
+    console.error('Error fetching analytics:', err);
+    res.status(500).json({ error: 'Failed to fetch analytics data.' });
   }
 });
 

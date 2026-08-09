@@ -37,7 +37,7 @@
       <form id="login-form">
         <div class="form-group">
           <label class="mono">Username</label>
-          <input type="text" id="login-username" class="glass-input" placeholder="admin" required autocomplete="username">
+          <input type="text" id="login-username" class="glass-input" placeholder="Yash_Agrawal" required autocomplete="username">
         </div>
         <div class="form-group">
           <label class="mono">Password</label>
@@ -54,7 +54,7 @@
       </form>
 
       <div class="login-foot mono text-dim">
-        <span>Default credentials: <code>admin</code> / <code>admin123</code></span>
+        <span>Default credentials: <code>Yash_Agrawal</code> / <code>admin123</code></span>
       </div>
     </div>
   </div>
@@ -105,6 +105,9 @@
           </button>
           <button class="menu-item" data-tab="tab-messages">
             <span class="icon">📬</span> Messages <span class="badge hidden" id="unread-count-badge">0</span>
+          </button>
+          <button class="menu-item" data-tab="tab-analytics">
+            <span class="icon">📈</span> Visitor Traffic
           </button>
           <button class="menu-item" data-tab="tab-settings">
             <span class="icon">🔐</span> Security Settings
@@ -382,6 +385,51 @@
               <span>Update Password</span>
             </button>
           </form>
+        </section>
+
+        <!-- TAB 10: VISITOR ANALYTICS -->
+        <section class="tab-pane" id="tab-analytics">
+          <div class="pane-header">
+            <h2>Visitor Traffic & Analytics</h2>
+            <p class="mono text-dim">Real-time public user visit logs and traffic insights</p>
+          </div>
+
+          <div class="overview-grid" style="margin-bottom: 24px;">
+            <div class="stat-card glass-card">
+              <span class="stat-icon">👁️</span>
+              <div class="stat-info">
+                <span class="stat-num grad-text" id="stat-visits-count">0</span>
+                <span class="stat-label mono">Total Page Views</span>
+              </div>
+            </div>
+            <div class="stat-card glass-card">
+              <span class="stat-icon">🌐</span>
+              <div class="stat-info">
+                <span class="stat-num grad-text" id="stat-unique-count">0</span>
+                <span class="stat-label mono">Unique Visitor IPs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding: 24px; border-radius: 16px;">
+            <h3 class="mono" style="margin-top:0; color:#a78bfa; font-size:1.1rem; margin-bottom:16px;">// Recent Public Visitors Log</h3>
+            <div style="overflow-x: auto;">
+              <table class="admin-table" style="width:100%; border-collapse:collapse; font-size:0.88rem; text-align:left;">
+                <thead>
+                  <tr style="border-bottom:1px solid rgba(255,255,255,0.1); color:#94a3b8;" class="mono">
+                    <th style="padding:12px;">IP Address</th>
+                    <th style="padding:12px;">User Agent / Browser</th>
+                    <th style="padding:12px;">Visited Path</th>
+                    <th style="padding:12px;">Referrer</th>
+                    <th style="padding:12px;">Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-analytics-list">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
         </section>
 
       </main>

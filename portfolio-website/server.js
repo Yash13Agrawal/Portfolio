@@ -3,7 +3,7 @@ const cors = require('cors');
 const path = require('path');
 require('dotenv').config();
 
-const { initDb } = require('./db');
+const { initDb, pool } = require('./db');
 const apiRoutes = require('./routes/api');
 
 const app = express();
@@ -13,6 +13,29 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Visitor Tracking Middleware for Public Portfolio Page Visits
+app.use((req, res, next) => {
+  if (req.method === 'GET') {
+    const p = req.path.toLowerCase();
+    const isAsset = p.endsWith('.css') || p.endsWith('.js') || p.endsWith('.png') || p.endsWith('.jpg') || p.endsWith('.svg') || p.endsWith('.ico') || p.endsWith('.pdf') || p.startsWith('/uploads');
+    const isAdminOrApi = p.startsWith('/api') || p.startsWith('/admin') || p === '/admin.html';
+
+    if (!isAsset && !isAdminOrApi) {
+      const rawIp = req.headers['x-forwarded-for']?.split(',')[0].trim() || req.socket.remoteAddress || req.ip || '127.0.0.1';
+      // Clean IPv6 mapped IPv4 address prefix if present (e.g. ::ffff:127.0.0.1 -> 127.0.0.1)
+      const ip = rawIp.replace(/^::ffff:/, '');
+      const userAgent = req.headers['user-agent'] || 'Unknown Browser';
+      const referrer = req.headers['referer'] || req.headers['referrer'] || 'Direct Visit';
+
+      pool.query(
+        `INSERT INTO page_views (ip_address, user_agent, page_path, referrer) VALUES ($1, $2, $3, $4)`,
+        [ip, userAgent, req.path, referrer]
+      ).catch(err => console.warn('Visitor tracking error:', err.message));
+    }
+  }
+  next();
+});
 
 // Serve static frontend files
 app.use(express.static(path.join(__dirname)));

@@ -35,12 +35,13 @@ const memoryStore = {
   skills: [],
   certs: [],
   resume: {},
-  messages: []
+  messages: [],
+  page_views: []
 };
 
 // Seed default fallback memory data
 async function seedMemoryData() {
-  const defaultUser = process.env.ADMIN_USERNAME || 'admin';
+  const defaultUser = process.env.ADMIN_USERNAME || 'Yash_Agrawal';
   const defaultPass = process.env.ADMIN_PASSWORD || 'admin123';
   const hash = await bcrypt.hash(defaultPass, 10);
 
@@ -450,6 +451,17 @@ async function query(text, params = []) {
     return { rows: [] };
   }
 
+  if (sql.startsWith('INSERT INTO page_views')) {
+    const [ip_address, user_agent, page_path, referrer] = params;
+    const nextId = memoryStore.page_views.length > 0 ? Math.max(...memoryStore.page_views.map(v => v.id)) + 1 : 1;
+    const newItem = { id: nextId, ip_address, user_agent, page_path, referrer, created_at: new Date() };
+    memoryStore.page_views.unshift(newItem);
+    return { rows: [newItem] };
+  }
+  if (sql.startsWith('SELECT * FROM page_views')) {
+    return { rows: memoryStore.page_views };
+  }
+
   return { rows: [] };
 }
 
@@ -556,18 +568,31 @@ async function initDb() {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
     `);
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS page_views (
+        id SERIAL PRIMARY KEY,
+        ip_address VARCHAR(100),
+        user_agent TEXT,
+        page_path VARCHAR(255),
+        referrer TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
 
     // Auto Seeding if tables are empty
     console.log('🌱 Checking if database seeding is required...');
 
-    // 1. Seed users
+    // 1. Seed / Sync users
+    const defaultUser = process.env.ADMIN_USERNAME || 'Yash_Agrawal';
+    const defaultPass = process.env.ADMIN_PASSWORD || 'admin123';
     const usersCount = await client.query('SELECT COUNT(*) FROM users');
     if (parseInt(usersCount.rows[0].count) === 0) {
-      const defaultUser = process.env.ADMIN_USERNAME || 'admin';
-      const defaultPass = process.env.ADMIN_PASSWORD || 'admin123';
       const hash = await bcrypt.hash(defaultPass, 10);
       await client.query('INSERT INTO users (username, password_hash) VALUES ($1, $2)', [defaultUser, hash]);
-      console.log('🌱 Seeded default user in PostgreSQL.');
+      console.log(`🌱 Seeded default user "${defaultUser}" in PostgreSQL.`);
+    } else {
+      await client.query('UPDATE users SET username = $1 WHERE id = (SELECT min(id) FROM users)', [defaultUser]);
+      console.log(`👤 Synchronized admin username to "${defaultUser}" in PostgreSQL.`);
     }
 
     // 2. Seed profile
@@ -653,7 +678,7 @@ async function initDb() {
     }
 
     // Reset all serial sequences to avoid duplicate key errors on next INSERT
-    const serialTables = ['projects', 'experience', 'skills', 'certs', 'messages', 'users'];
+    const serialTables = ['projects', 'experience', 'skills', 'certs', 'messages', 'users', 'page_views'];
     for (const table of serialTables) {
       await client.query(`SELECT setval(pg_get_serial_sequence('${table}', 'id'), COALESCE((SELECT MAX(id) FROM ${table}), 1))`);
     }

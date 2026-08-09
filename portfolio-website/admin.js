@@ -155,6 +155,7 @@
       renderCertsList();
       populateResumeForm();
       loadMessagesInbox();
+      loadAnalyticsData();
     } catch (err) {
       showToast('Failed to load portfolio content from database', 'error');
     }
@@ -846,6 +847,48 @@
       showToast(err.message, 'error');
     }
   });
+
+  /* ---------- Tab 10: Visitor Analytics ---------- */
+  async function loadAnalyticsData() {
+    try {
+      const res = await fetch('/api/analytics', {
+        headers: { 'Authorization': `Bearer ${authToken}` }
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+
+      const visitsCountEl = document.getElementById('stat-visits-count');
+      const uniqueCountEl = document.getElementById('stat-unique-count');
+      if (visitsCountEl) visitsCountEl.textContent = data.totalVisits || 0;
+      if (uniqueCountEl) uniqueCountEl.textContent = data.uniqueVisitors || 0;
+
+      const container = document.getElementById('admin-analytics-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (!data.recentVisits || data.recentVisits.length === 0) {
+        container.innerHTML = '<tr><td colspan="5" class="mono text-dim" style="padding:16px;">No public visitor activity recorded yet.</td></tr>';
+        return;
+      }
+
+      data.recentVisits.forEach(v => {
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+        const dateStr = new Date(v.created_at).toLocaleString('en-IN');
+        
+        tr.innerHTML = `
+          <td style="padding:12px;" class="mono"><span class="badge" style="background:rgba(56, 189, 248, 0.15); color:#38bdf8">${v.ip_address}</span></td>
+          <td style="padding:12px; color:#cbd5e1; max-width:250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${v.user_agent}">${v.user_agent}</td>
+          <td style="padding:12px;" class="mono">${v.page_path}</td>
+          <td style="padding:12px; color:#94a3b8;" class="mono">${v.referrer || 'Direct'}</td>
+          <td style="padding:12px; color:#64748b;" class="mono">${dateStr}</td>
+        `;
+        container.appendChild(tr);
+      });
+    } catch (err) {
+      console.error('Error loading analytics data:', err);
+    }
+  }
 
   /* ---------- Password Visibility Toggle ---------- */
   window.togglePasswordVisibility = function(inputId, btn) {
