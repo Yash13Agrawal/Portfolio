@@ -13,7 +13,7 @@ A state-of-the-art, high-performance full-stack developer portfolio featuring a 
   - Secured with **Bcrypt.js** password hashing & 7-day **JSON Web Tokens (JWT)**.
   - Interactive **Show/Hide Password** toggles (`👁️` / `🙈`).
 - 📈 **Public Visitor Traffic Analytics**: Automatically logs visitor IP addresses, User-Agent (browser/device), visited paths, referrer sources, and timestamps.
-- 📩 **Automated Contact Form Notifications**: Instant email notification delivered to `yashagrawal13032004@gmail.com` on contact inquiry submission using **Resend HTTPS API (Port 443)** or **Nodemailer SMTP**.
+- 📩 **Automated Contact Form Notifications**: Instant email notification delivered on contact inquiry submission using **Resend HTTPS API (Port 443)** or **Nodemailer SMTP**.
 - 📄 **PDF Resume Manager**: Downloadable PDF resume support with automatic cloud fallback to Git-backed resume PDF (`/uploads/Yash_Agrawal_Resume.pdf`).
 - 🔄 **Automatic Database Seeding & Sequence Sync**: On startup, PostgreSQL automatically initializes missing tables, seeds default data, and aligns primary key serial sequences (`setval`) to prevent duplicate key constraint collisions.
 
@@ -64,15 +64,15 @@ Create a `.env` file in the project root directory using the template below:
 PORT=3000
 
 # Supabase PostgreSQL IPv4 Pooler Connection String
-DATABASE_URL=postgresql://postgres.ussskapkvhhzriqroeos:C3bjFdVWRteXeYU9@aws-0-ap-south-1.pooler.supabase.com:5432/postgres
+DATABASE_URL=postgresql://postgres.[project-ref]:[your-db-password]@aws-0-[region].pooler.supabase.com:5432/postgres
 
 # Security & Admin Authentication
-JWT_SECRET=yash_portfolio_super_secret_jwt_key_2026
-ADMIN_USERNAME=Yash_Agrawal
-ADMIN_PASSWORD=admin123
+JWT_SECRET=your_jwt_secret_key
+ADMIN_USERNAME=Admin_Username
+ADMIN_PASSWORD=your_admin_password
 
 # Target Recipient Email
-ADMIN_EMAIL=yashagrawal13032004@gmail.com
+ADMIN_EMAIL=your_email@gmail.com
 
 # Recommended HTTPS Email API (Bypasses Render outbound SMTP blocks)
 RESEND_API_KEY=re_your_resend_api_key
@@ -80,7 +80,7 @@ RESEND_API_KEY=re_your_resend_api_key
 # Standard SMTP Options (Fallback for Local Host)
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
-SMTP_USER=yashagrawal13032004@gmail.com
+SMTP_USER=your_email@gmail.com
 SMTP_PASS=your_gmail_app_password
 ```
 
