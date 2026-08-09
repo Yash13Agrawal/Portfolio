@@ -551,7 +551,8 @@ async function initDb() {
     await client.query(`
       CREATE TABLE IF NOT EXISTS resume (
         id INT PRIMARY KEY DEFAULT 1,
-        pdf_url TEXT DEFAULT '/uploads/Yash_Agrawal_Resume.pdf',
+        pdf_url TEXT DEFAULT '/api/resume/file',
+        pdf_data TEXT,
         summary TEXT,
         sections JSONB,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -665,19 +666,19 @@ async function initDb() {
     }
 
     // 7. Seed / Check resume
-    const resumeRes = await client.query('SELECT pdf_url FROM resume WHERE id = 1');
+    const resumeRes = await client.query('SELECT pdf_url, pdf_data FROM resume WHERE id = 1');
     if (resumeRes.rows.length === 0) {
       const r = memoryStore.resume;
       await client.query(`
         INSERT INTO resume (id, pdf_url, summary, sections)
-        VALUES (1, '/uploads/Yash_Agrawal_Resume.pdf', $1, $2)
+        VALUES (1, '/api/resume/file', $1, $2)
       `, [r.summary, JSON.stringify(r.sections || null)]);
       console.log('🌱 Seeded default resume in PostgreSQL.');
     } else {
-      const currentUrl = resumeRes.rows[0].pdf_url;
-      if (currentUrl.includes('resume_1786') || currentUrl === 'Yash_Agrawal_Resume.pdf') {
-        await client.query("UPDATE resume SET pdf_url = '/uploads/Yash_Agrawal_Resume.pdf' WHERE id = 1");
-        console.log('📄 Reset resume pdf_url to default Git-backed PDF /uploads/Yash_Agrawal_Resume.pdf');
+      const row = resumeRes.rows[0];
+      if (!row.pdf_data && (row.pdf_url.includes('resume_1786') || row.pdf_url.includes('uploads'))) {
+        await client.query("UPDATE resume SET pdf_url = '/api/resume/file' WHERE id = 1");
+        console.log('📄 Pointed resume pdf_url to persistent streaming endpoint /api/resume/file');
       }
     }
 

@@ -10,21 +10,8 @@ const { sendContactNotification } = require('../mailer');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'yash_portfolio_super_secret_jwt_key_2026';
 
-// File Upload Configuration (Multer)
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    const uploadDir = path.join(__dirname, '..', 'uploads');
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
-    cb(null, uploadDir);
-  },
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname) || '.pdf';
-    const filename = `resume_${Date.now()}${ext}`;
-    cb(null, filename);
-  }
-});
+// File Upload Configuration (Multer) using Memory Storage
+const storage = multer.memoryStorage();
 const upload = multer({
   storage: storage,
   limits: { fileSize: 10 * 1024 * 1024 } // 10MB limit
@@ -448,20 +435,42 @@ router.put('/resume', authenticateAdmin, async (req, res) => {
   }
 });
 
-// POST /api/resume/upload — Upload new Resume PDF file
+// GET /api/resume/file — Stream uploaded PDF directly from Supabase database
+router.get('/resume/file', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT pdf_data FROM resume WHERE id = 1');
+    if (result.rows.length > 0 && result.rows[0].pdf_data) {
+      const pdfBuffer = Buffer.from(result.rows[0].pdf_data, 'base64');
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', 'inline; filename="Yash_Agrawal_Resume.pdf"');
+      return res.send(pdfBuffer);
+    }
+    res.sendFile(path.join(__dirname, '..', 'uploads', 'Yash_Agrawal_Resume.pdf'));
+  } catch (err) {
+    res.sendFile(path.join(__dirname, '..', 'uploads', 'Yash_Agrawal_Resume.pdf'));
+  }
+});
+
+// POST /api/resume/upload — Upload new Resume PDF file and persist into Supabase DB
 router.post('/resume/upload', authenticateAdmin, upload.single('resume_file'), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ error: 'No PDF file uploaded.' });
     }
 
-    const uploadedPath = `/uploads/${req.file.filename}`;
-    await pool.query('UPDATE resume SET pdf_url = $1, updated_at = CURRENT_TIMESTAMP WHERE id = 1', [uploadedPath]);
+    const base64Pdf = req.file.buffer.toString('base64');
+    const publicUrl = '/api/resume/file';
+
+    await pool.query(`
+      UPDATE resume
+      SET pdf_url = $1, pdf_data = $2, updated_at = CURRENT_TIMESTAMP
+      WHERE id = 1
+    `, [publicUrl, base64Pdf]);
 
     res.json({
       success: true,
-      message: 'Resume PDF uploaded successfully!',
-      pdf_url: uploadedPath
+      message: 'Resume PDF uploaded and saved in database successfully!',
+      pdf_url: publicUrl
     });
   } catch (err) {
     console.error('File upload error:', err);
