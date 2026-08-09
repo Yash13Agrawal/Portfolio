@@ -5,7 +5,7 @@ const TARGET_EMAIL = process.env.ADMIN_EMAIL || 'yashagrawal13032004@gmail.com';
 
 function createTransporter() {
   const host = process.env.SMTP_HOST || 'smtp.gmail.com';
-  const port = parseInt(process.env.SMTP_PORT) || 465;
+  const port = parseInt(process.env.SMTP_PORT) || 587;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS ? process.env.SMTP_PASS.replace(/\s+/g, '') : '';
 
@@ -17,6 +17,7 @@ function createTransporter() {
     host: host,
     port: port,
     secure: port === 465,
+    family: 4, // Force IPv4 to prevent ENETUNREACH on Render/cloud instances
     auth: { user, pass },
     tls: { rejectUnauthorized: false }
   });
