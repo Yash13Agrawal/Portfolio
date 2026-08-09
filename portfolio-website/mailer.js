@@ -61,12 +61,12 @@ async function sendContactNotification({ name, email, subject, message }) {
     replyTo: `"${name}" <${email}>`,
     subject: `📩 New Portfolio Message: ${subject || 'Inquiry'} (from ${name})`,
     text: `You received a new message from your portfolio contact form!\n\n` +
-          `Name: ${name}\n` +
-          `Email: ${email}\n` +
-          `Subject: ${subject}\n` +
-          `Date: ${timeStr} IST\n\n` +
-          `Message:\n${message}\n\n` +
-          `---\nReply directly to this email to respond to ${name} (${email}).`,
+      `Name: ${name}\n` +
+      `Email: ${email}\n` +
+      `Subject: ${subject}\n` +
+      `Date: ${timeStr} IST\n\n` +
+      `Message:\n${message}\n\n` +
+      `---\nReply directly to this email to respond to ${name} (${email}).`,
     html: `
       <div style="background-color: #070714; color: #f1f5f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 24px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(167, 139, 250, 0.2);">
         <div style="border-bottom: 2px solid #a78bfa; padding-bottom: 12px; margin-bottom: 20px;">
