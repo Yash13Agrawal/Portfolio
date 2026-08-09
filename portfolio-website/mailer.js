@@ -1,5 +1,14 @@
 const nodemailer = require('nodemailer');
+const dns = require('dns');
 require('dotenv').config();
+
+if (dns.setDefaultResultOrder) {
+  dns.setDefaultResultOrder('ipv4first');
+}
+
+function customIpv4Lookup(hostname, options, callback) {
+  return dns.lookup(hostname, { family: 4 }, callback);
+}
 
 const TARGET_EMAIL = process.env.ADMIN_EMAIL || 'yashagrawal13032004@gmail.com';
 
@@ -17,7 +26,7 @@ function createTransporter() {
     host: host,
     port: port,
     secure: port === 465,
-    family: 4, // Force IPv4 to prevent ENETUNREACH on Render/cloud instances
+    lookup: customIpv4Lookup, // Force Nodemailer socket to resolve IPv4 addresses
     auth: { user, pass },
     tls: { rejectUnauthorized: false }
   });
