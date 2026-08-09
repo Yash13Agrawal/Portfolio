@@ -22,13 +22,29 @@ function createTransporter() {
     return null;
   }
 
+  // Use built-in Gmail service driver when host is Gmail for optimal cloud transport on Render
+  if (host.includes('gmail') || process.env.SMTP_SERVICE === 'gmail') {
+    return nodemailer.createTransport({
+      service: 'gmail',
+      auth: { user, pass },
+      lookup: customIpv4Lookup,
+      tls: { rejectUnauthorized: false },
+      connectionTimeout: 20000,
+      greetingTimeout: 20000,
+      socketTimeout: 20000
+    });
+  }
+
   return nodemailer.createTransport({
     host: host,
     port: port,
     secure: port === 465,
     lookup: customIpv4Lookup, // Force Nodemailer socket to resolve IPv4 addresses
     auth: { user, pass },
-    tls: { rejectUnauthorized: false }
+    tls: { rejectUnauthorized: false },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 10000
   });
 }
 
