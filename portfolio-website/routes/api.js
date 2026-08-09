@@ -199,21 +199,22 @@ router.put('/content/profile', authenticateAdmin, async (req, res) => {
     } = req.body;
 
     await pool.query(`
-      UPDATE profile SET
-        name = COALESCE($1, name),
-        role = COALESCE($2, role),
-        hero_desc = COALESCE($3, hero_desc),
-        rotator = COALESCE($4, rotator),
-        location = COALESCE($5, location),
-        email = COALESCE($6, email),
-        phone = COALESCE($7, phone),
-        github = COALESCE($8, github),
-        linkedin = COALESCE($9, linkedin),
-        metrics = COALESCE($10, metrics),
-        about_lede = COALESCE($11, about_lede),
-        about_body = COALESCE($12, about_body),
+      INSERT INTO profile (id, name, role, hero_desc, rotator, location, email, phone, github, linkedin, metrics, about_lede, about_body)
+      VALUES (1, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+      ON CONFLICT (id) DO UPDATE SET
+        name = COALESCE(EXCLUDED.name, profile.name),
+        role = COALESCE(EXCLUDED.role, profile.role),
+        hero_desc = COALESCE(EXCLUDED.hero_desc, profile.hero_desc),
+        rotator = COALESCE(EXCLUDED.rotator, profile.rotator),
+        location = COALESCE(EXCLUDED.location, profile.location),
+        email = COALESCE(EXCLUDED.email, profile.email),
+        phone = COALESCE(EXCLUDED.phone, profile.phone),
+        github = COALESCE(EXCLUDED.github, profile.github),
+        linkedin = COALESCE(EXCLUDED.linkedin, profile.linkedin),
+        metrics = COALESCE(EXCLUDED.metrics, profile.metrics),
+        about_lede = COALESCE(EXCLUDED.about_lede, profile.about_lede),
+        about_body = COALESCE(EXCLUDED.about_body, profile.about_body),
         updated_at = CURRENT_TIMESTAMP
-      WHERE id = 1
     `, [
       name, role, hero_desc,
       rotator ? JSON.stringify(rotator) : null,
@@ -430,16 +431,18 @@ router.put('/resume', authenticateAdmin, async (req, res) => {
   try {
     const { summary, sections, pdf_url } = req.body;
     await pool.query(`
-      UPDATE resume SET
-        summary = COALESCE($1, summary),
-        sections = COALESCE($2, sections),
-        pdf_url = COALESCE($3, pdf_url),
+      INSERT INTO resume (id, summary, sections, pdf_url)
+      VALUES (1, $1, $2, $3)
+      ON CONFLICT (id) DO UPDATE SET
+        summary = COALESCE(EXCLUDED.summary, resume.summary),
+        sections = COALESCE(EXCLUDED.sections, resume.sections),
+        pdf_url = COALESCE(EXCLUDED.pdf_url, resume.pdf_url),
         updated_at = CURRENT_TIMESTAMP
-      WHERE id = 1
     `, [summary, sections ? JSON.stringify(sections) : null, pdf_url]);
 
     res.json({ success: true, message: 'Resume details updated successfully.' });
   } catch (err) {
+    console.error('Error updating resume:', err);
     res.status(500).json({ error: 'Failed to update resume details.' });
   }
 });
