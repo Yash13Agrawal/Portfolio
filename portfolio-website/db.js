@@ -551,7 +551,7 @@ async function initDb() {
     await client.query(`
       CREATE TABLE IF NOT EXISTS resume (
         id INT PRIMARY KEY DEFAULT 1,
-        pdf_url TEXT DEFAULT 'Yash_Agrawal_Resume.pdf',
+        pdf_url TEXT DEFAULT '/uploads/Yash_Agrawal_Resume.pdf',
         summary TEXT,
         sections JSONB,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP

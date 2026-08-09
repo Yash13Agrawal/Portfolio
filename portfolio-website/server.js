@@ -37,9 +37,21 @@ app.use((req, res, next) => {
   next();
 });
 
+// Serve static uploads with fallback to default resume PDF if missing on ephemeral cloud disk
+app.use('/uploads/:filename', (req, res) => {
+  const filePath = path.join(__dirname, 'uploads', req.params.filename);
+  if (fs.existsSync(filePath)) {
+    return res.sendFile(filePath);
+  }
+  const defaultResume = path.join(__dirname, 'uploads', 'Yash_Agrawal_Resume.pdf');
+  if (fs.existsSync(defaultResume)) {
+    return res.sendFile(defaultResume);
+  }
+  res.status(404).send('Resume file not found');
+});
+
 // Serve static frontend files
 app.use(express.static(path.join(__dirname)));
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Mount API Routes
 app.use('/api', apiRoutes);
@@ -50,8 +62,7 @@ app.get('/admin', (req, res) => {
 });
 
 app.get('*', (req, res, next) => {
-  // If request starts with /api, pass to error handler
-  if (req.path.startsWith('/api')) {
+  if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
     return next();
   }
   res.sendFile(path.join(__dirname, 'index.html'));
