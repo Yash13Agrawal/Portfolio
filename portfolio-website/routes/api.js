@@ -90,18 +90,26 @@ router.post('/contact', async (req, res) => {
       [name || 'Anonymous Visitor', email, subject || 'Portfolio Contact Form', message]
     );
 
-    // Asynchronously trigger email notification to yashagrawal13032004@gmail.com
-    sendContactNotification({
-      name: name || 'Anonymous Visitor',
-      email,
-      subject: subject || 'Portfolio Contact Form',
-      message
-    }).catch(err => console.warn('Background email notification error:', err.message));
+    // Await email notification before responding so serverless runtimes (Vercel) do not freeze mid-send
+    let emailResult = { success: false };
+    try {
+      emailResult = await sendContactNotification({
+        name: name || 'Anonymous Visitor',
+        email,
+        subject: subject || 'Portfolio Contact Form',
+        message
+      });
+    } catch (err) {
+      console.warn('Email notification error:', err.message);
+      emailResult = { success: false, error: err.message };
+    }
 
     res.status(201).json({
       success: true,
       message: 'Your message has been sent successfully!',
-      id: result.rows[0].id
+      id: result.rows[0].id,
+      emailSent: Boolean(emailResult && emailResult.success),
+      ...(emailResult && !emailResult.success ? { emailDetail: emailResult.error || emailResult.message } : {})
     });
   } catch (err) {
     console.error('Error saving contact message:', err);
