@@ -168,32 +168,37 @@
     });
   }
 
-  /* ---------- Spotlight cards: track cursor position ---------- */
-  if (!isTouch) {
-    document.querySelectorAll('.spotlight').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+  /* ---------- Spotlight cards & 3D tilt helpers ---------- */
+  function bindInteractiveCards(root = document) {
+    if (!isTouch) {
+      root.querySelectorAll('.spotlight').forEach((card) => {
+        if (card.dataset.spotlightBound) return;
+        card.dataset.spotlightBound = '1';
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
       });
-    });
+    }
+    if (!isTouch && !prefersReducedMotion) {
+      root.querySelectorAll('.tilt').forEach((card) => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = '1';
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform =
+            `perspective(900px) rotateY(${px * 5}deg) rotateX(${-py * 5}deg) translateY(-2px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+        });
+      });
+    }
   }
-
-  /* ---------- 3D tilt on work cards ---------- */
-  if (!isTouch && !prefersReducedMotion) {
-    document.querySelectorAll('.tilt').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width - 0.5;
-        const py = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform =
-          `perspective(900px) rotateY(${px * 5}deg) rotateX(${-py * 5}deg) translateY(-2px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
-      });
-    });
-  }
+  bindInteractiveCards(document);
 
   /* ---------- Nav hide on scroll down ---------- */
   const nav = document.getElementById('nav');
@@ -285,10 +290,125 @@
     }, 2600);
   }
 
-  /* ---------- Work cards: open GitHub link on click ---------- */
-  document.querySelectorAll('.work-card[data-link]').forEach((card) => {
-    card.addEventListener('click', () => {
-      window.open(card.dataset.link, '_blank', 'noopener');
+  /* ---------- Project Case Study Modal & Category Filter ---------- */
+  const projModalOverlay = document.getElementById('proj-modal-overlay');
+  const pmClose = document.getElementById('pm-close');
+  let activeFilter = 'all';
+
+  function inferProjectCategory(proj) {
+    const text = `${proj.year_org || ''} ${proj.title || ''} ${(proj.tags || []).join(' ')}`.toLowerCase();
+    if (text.includes('full-stack') || text.includes('express') || text.includes('node.js') || text.includes('cms')) {
+      return 'fullstack';
+    }
+    if (text.includes('scraper') || text.includes('selenium') || text.includes('plotly') || text.includes('scraping')) {
+      return 'data';
+    }
+    return 'ai';
+  }
+
+  function applyProjectFilter(filter) {
+    activeFilter = filter;
+    document.querySelectorAll('#project-filters .filter-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.filter === filter);
+    });
+    document.querySelectorAll('#work-grid .work-card').forEach(card => {
+      const cat = card.dataset.category || 'ai';
+      card.classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
+    });
+  }
+
+  document.querySelectorAll('#project-filters .filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => applyProjectFilter(btn.dataset.filter || 'all'));
+  });
+
+  function openProjectCaseStudy(proj) {
+    if (!projModalOverlay) return;
+    const glyphEl = document.getElementById('pm-glyph');
+    const yearEl = document.getElementById('pm-year');
+    const titleEl = document.getElementById('pm-title');
+    const descEl = document.getElementById('pm-desc');
+    const tagsEl = document.getElementById('pm-tags');
+    const archEl = document.getElementById('pm-arch');
+    const footEl = document.getElementById('pm-foot');
+    const linkEl = document.getElementById('pm-link');
+    const linkLblEl = document.getElementById('pm-link-label');
+
+    if (glyphEl) {
+      glyphEl.textContent = proj.glyph || '⚡';
+      glyphEl.style.background = proj.card_gradient || 'var(--grad)';
+    }
+    if (yearEl) yearEl.textContent = proj.year_org || 'Personal Project';
+    if (titleEl) {
+      titleEl.textContent = proj.title || '';
+      titleEl.style.background = proj.card_gradient || 'var(--grad)';
+      titleEl.style.webkitBackgroundClip = 'text';
+      titleEl.style.backgroundClip = 'text';
+    }
+    if (descEl) descEl.innerHTML = proj.description || '';
+    if (tagsEl) tagsEl.innerHTML = (proj.tags || []).map(t => `<span>${t}</span>`).join('');
+
+    if (archEl) {
+      const nodes = proj.arch_nodes || [];
+      if (nodes.length > 0) {
+        archEl.style.display = 'flex';
+        archEl.innerHTML = nodes.map((node, idx, arr) =>
+          `<span class="arch-node ${idx === arr.length - 1 ? 'grad-text' : ''}">${node}</span>${idx < arr.length - 1 ? '<span class="arch-line"></span>' : ''}`
+        ).join('');
+      } else {
+        archEl.style.display = 'none';
+        archEl.innerHTML = '';
+      }
+    }
+
+    if (footEl && linkEl) {
+      if (proj.link_url) {
+        footEl.style.display = 'flex';
+        linkEl.href = proj.link_url;
+        if (linkLblEl) linkLblEl.textContent = (proj.link_label || 'View on GitHub').replace(/\s*↗$/, '');
+      } else {
+        footEl.style.display = 'none';
+      }
+    }
+
+    projModalOverlay.classList.add('open');
+    projModalOverlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProjectCaseStudy() {
+    if (!projModalOverlay) return;
+    projModalOverlay.classList.remove('open');
+    projModalOverlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (pmClose) pmClose.addEventListener('click', closeProjectCaseStudy);
+  if (projModalOverlay) {
+    projModalOverlay.addEventListener('click', (e) => {
+      if (e.target === projModalOverlay) closeProjectCaseStudy();
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeProjectCaseStudy();
+  });
+
+  // Bind click on static fallback cards before API responds
+  document.querySelectorAll('#work-grid .work-card').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') return;
+      const tags = [...card.querySelectorAll('.work-tags span')].map(s => s.textContent);
+      const archNodes = [...card.querySelectorAll('.work-arch .arch-node')].map(s => s.textContent);
+      openProjectCaseStudy({
+        title: card.querySelector('.work-title')?.textContent || '',
+        year_org: card.querySelector('.work-year')?.textContent || '',
+        description: card.querySelector('.work-desc')?.innerHTML || '',
+        glyph: card.querySelector('.work-glyph')?.textContent || '⚡',
+        card_gradient: card.style.getPropertyValue('--card-grad'),
+        tags,
+        arch_nodes: archNodes,
+        link_url: card.dataset.link || '',
+        link_label: card.querySelector('.work-link')?.textContent || 'View on GitHub'
+      });
     });
   });
 
@@ -350,8 +470,12 @@
 
       if (data.profile) {
         const p = data.profile;
+        if (p.role) {
+          const roleBadge = document.getElementById('hero-role-badge');
+          if (roleBadge) roleBadge.textContent = p.role;
+        }
         if (p.hero_desc) {
-          const heroDescEl = document.querySelector('.hero-desc');
+          const heroDescEl = document.getElementById('hero-desc') || document.querySelector('.hero-desc');
           if (heroDescEl) heroDescEl.innerHTML = p.hero_desc;
         }
 
@@ -383,69 +507,134 @@
         }
       }
 
-      // Render Projects
+      // Render Projects (Personal & Open Source)
       if (Array.isArray(data.projects) && data.projects.length > 0) {
         const grid = document.getElementById('work-grid');
         if (grid) {
           grid.innerHTML = '';
           data.projects.forEach(proj => {
+            const cat = inferProjectCategory(proj);
             const card = document.createElement('article');
             card.className = `work-card glass-card spotlight tilt ${proj.is_feature ? 'feature' : ''} reveal`;
             card.style.setProperty('--card-grad', proj.card_gradient || 'linear-gradient(135deg, #a78bfa, #22d3ee)');
+            card.dataset.category = cat;
             if (proj.link_url) card.setAttribute('data-link', proj.link_url);
 
             const tagsHtml = (proj.tags || []).map(t => `<span>${t}</span>`).join('');
-            const archHtml = (proj.arch_nodes || []).map((node, idx, arr) => 
+            const archHtml = (proj.arch_nodes || []).map((node, idx, arr) =>
               `<span class="arch-node ${idx === arr.length - 1 ? 'grad-text' : ''}">${node}</span>${idx < arr.length - 1 ? '<span class="arch-line"></span>' : ''}`
             ).join('');
 
             card.innerHTML = `
               <div class="work-card-top">
-                <span class="work-glyph">${proj.glyph || '⛁'}</span>
+                <span class="work-glyph">${proj.glyph || '⚡'}</span>
                 <span class="work-year mono glass-pill">${proj.year_org || ''}</span>
               </div>
               <h3 class="work-title">${proj.title}</h3>
               <p class="work-desc">${proj.description}</p>
               ${tagsHtml ? `<div class="work-tags mono">${tagsHtml}</div>` : ''}
               ${archHtml ? `<div class="work-arch mono">${archHtml}</div>` : ''}
-              ${proj.link_url ? `<span class="work-link mono">${proj.link_label || 'github ↗'}</span>` : ''}
+              ${proj.link_url ? `<span class="work-link mono">${proj.link_label || 'case study / github ↗'}</span>` : ''}
             `;
 
-            // Card click listener if link present
-            if (proj.link_url) {
-              card.addEventListener('click', (e) => {
-                if (e.target.tagName !== 'A') {
-                  window.open(proj.link_url, '_blank', 'noopener,noreferrer');
-                }
-              });
-            }
-              grid.appendChild(card);
+            card.addEventListener('click', (e) => {
+              if (e.target.tagName !== 'A') {
+                openProjectCaseStudy(proj);
+              }
+            });
+            grid.appendChild(card);
           });
+          applyProjectFilter(activeFilter);
           observeNewRevealElements(grid);
+          bindInteractiveCards(grid);
         }
       }
 
-      // Render Experience
+      // Render Experience (work entries) and Education (education entries)
       if (Array.isArray(data.experience) && data.experience.length > 0) {
+        const workItems = data.experience.filter(item => (item.type || 'work') !== 'education');
+        const eduItems = data.experience.filter(item => item.type === 'education');
+
         const timeline = document.getElementById('timeline-container');
-        if (timeline) {
+        if (timeline && workItems.length > 0) {
           timeline.innerHTML = '';
-          data.experience.forEach(exp => {
+          workItems.forEach(exp => {
             const item = document.createElement('div');
             item.className = 'tl-item reveal';
-            const bulletsHtml = (exp.bullets || []).map(b => `<li>${b}</li>`).join('');
+
+            const bullets = Array.isArray(exp.bullets) ? exp.bullets : [];
+            const systemCards = [];
+            const plainBullets = [];
+
+            bullets.forEach((b) => {
+              if (typeof b === 'string' && b.includes(' :: ')) {
+                const parts = b.split(' :: ');
+                systemCards.push({
+                  title: parts[0]?.trim() || '',
+                  desc: parts[1]?.trim() || '',
+                  tags: (parts[2] || '').split(',').map(t => t.trim()).filter(Boolean)
+                });
+              } else {
+                plainBullets.push(b);
+              }
+            });
+
+            const systemsHtml = systemCards.length > 0 ? `
+              <div class="exp-systems">
+                ${systemCards.map((sys, idx) => `
+                  <div class="exp-sys-card">
+                    <div class="exp-sys-head">
+                      <span class="exp-sys-num mono">${String(idx + 1).padStart(2, '0')}</span>
+                      <h4>${sys.title}</h4>
+                    </div>
+                    <p>${sys.desc}</p>
+                    ${sys.tags.length ? `<div class="exp-sys-tags mono">${sys.tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            ` : '';
+
+            const plainHtml = plainBullets.length > 0 ? `<ul>${plainBullets.map(b => `<li>${b}</li>`).join('')}</ul>` : '';
+            const hasPromo = (exp.period || '').toLowerCase().includes('associate data administrator');
 
             item.innerHTML = `
               <div class="tl-marker"><span class="tl-dot"></span></div>
               <div class="tl-card glass-card spotlight">
-                <span class="tl-when mono glass-pill">${exp.period}</span>
-                <h3>${exp.title} <span class="tl-org">${exp.org}</span></h3>
-                <ul>${bulletsHtml}</ul>
+                <div class="tl-head">
+                  <span class="tl-when mono glass-pill">${exp.period}</span>
+                  ${hasPromo ? '<span class="tl-promo mono glass-pill">Promoted Oct 2026</span>' : ''}
+                </div>
+                <h3>${exp.title} <span class="tl-org">@ ${exp.org.replace(/^@\s*/, '')}</span></h3>
+                ${systemsHtml}
+                ${plainHtml}
               </div>
             `;
             timeline.appendChild(item);
           });
           observeNewRevealElements(timeline);
+          bindInteractiveCards(timeline);
+        }
+
+        const eduGrid = document.getElementById('education-container');
+        if (eduGrid && eduItems.length > 0) {
+          eduGrid.innerHTML = '';
+          eduItems.forEach((edu, idx) => {
+            const card = document.createElement('article');
+            card.className = 'edu-card glass-card spotlight reveal';
+            const descText = Array.isArray(edu.bullets) ? edu.bullets.join(' ') : (edu.bullets || '');
+            card.innerHTML = `
+              <div class="edu-top">
+                <span class="edu-icon">${idx === 0 ? '🎓' : '🏛️'}</span>
+                <span class="tl-when mono glass-pill">${edu.period}</span>
+              </div>
+              <h3>${edu.title}</h3>
+              <p class="edu-org">${edu.org.replace(/^@\s*/, '')}</p>
+              <p class="edu-desc">${descText}</p>
+            `;
+            eduGrid.appendChild(card);
+          });
+          observeNewRevealElements(eduGrid);
+          bindInteractiveCards(eduGrid);
         }
       }
 
@@ -467,6 +656,7 @@
             certsList.appendChild(certEl);
           });
           observeNewRevealElements(certsList);
+          bindInteractiveCards(certsList);
         }
       }
 
@@ -486,10 +676,11 @@
             skillsGrid.appendChild(card);
           });
           observeNewRevealElements(skillsGrid);
+          bindInteractiveCards(skillsGrid);
         }
       }
 
-      // Update Resume Links
+      // Update Resume Links (Navbar & mobile download; Hero opens in new tab for viewing)
       if (data.resume && data.resume.pdf_url) {
         const pdfPath = data.resume.pdf_url;
         ['resume-link-view', 'resume-link-download'].forEach(id => {
@@ -500,7 +691,7 @@
           a.href = pdfPath;
           a.setAttribute('download', 'Yash_Agrawal_Resume.pdf');
         });
-        document.querySelectorAll('a.btn-grad[href*="Resume"]').forEach(a => {
+        document.querySelectorAll('.hero-actions a[href*="Resume"], .hero-actions a[href*="resume"]').forEach(a => {
           a.href = pdfPath;
           a.removeAttribute('download');
           a.target = '_blank';
@@ -513,6 +704,16 @@
   }
 
   loadBackendContent();
+
+  // Log anonymous page visit via API (works identically on Vercel CDN & local Node)
+  fetch('/api/analytics/track', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      page_path: window.location.pathname || '/',
+      referrer: document.referrer || 'Direct Visit'
+    })
+  }).catch(() => {});
 
   /* ---------- Visitor Contact Form Submission ---------- */
   const contactForm = document.getElementById('contact-form');

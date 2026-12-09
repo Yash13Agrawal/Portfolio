@@ -3,7 +3,7 @@ const bcrypt = require('bcryptjs');
 require('dotenv').config();
 
 const rawConnectionString = process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/portfolio_db';
-const isCloudOrSsl = rawConnectionString.includes('supabase') || rawConnectionString.includes('sslmode') || rawConnectionString.includes('neon') || rawConnectionString.includes('.co') || rawConnectionString.includes('.tech');
+const isCloudOrSsl = rawConnectionString.includes('sslmode') || rawConnectionString.includes('neon') || rawConnectionString.includes('render') || rawConnectionString.includes('.tech') || rawConnectionString.includes('.com');
 
 // Clean connection string to strip sslmode if it exists, as pg overrides rejectUnauthorized when sslmode is set in URL.
 let connectionString = rawConnectionString;
@@ -49,59 +49,40 @@ async function seedMemoryData() {
 
   memoryStore.profile = {
     id: 1,
-    name: 'YASH AGRAWAL',
-    role: 'Data Scientist & ML Engineer',
-    hero_desc: 'I turn messy, hostile, large-scale data into systems that think for themselves — 21+ microservices running in production right now.',
-    rotator: ["autonomous ML pipelines", "distributed data platforms", "web-scale scraping engines", "LLM-powered systems"],
+    name: 'Yash Agrawal',
+    role: 'Software Engineer',
+    hero_desc: 'Turning raw, messy inputs into autonomous production systems. Building distributed web infrastructure, multimodal document intelligence, and automated ML pipelines at Nervesparks.',
+    rotator: ["distributed data platforms", "autonomous ML pipelines", "multimodal AI systems", "scalable backend services"],
     location: 'Noida, India',
     email: 'yashagrawal13032004@gmail.com',
     phone: '+91 91930 65160',
     github: 'https://github.com/Yash13Agrawal',
     linkedin: 'https://linkedin.com/in/yash4grawal',
-    metrics: [
-      { count: 21, suffix: "+", label: "Microservices in production" },
-      { count: 100, suffix: "K+", label: "Records under management" },
-      { count: 97.8, suffix: "%", decimal: 1, label: "Best model accuracy" },
-      { count: 5, suffix: "", label: "Industry certifications" }
-    ],
-    about_lede: 'Most people clean data. I build the machines that clean, understand and act on it — end to end, in production.',
-    about_body: 'At Nervesparks I own multi-tenant PostgreSQL infrastructure with 100,000+ records and have shipped two platform-scale systems: a 14-microservice distributed scraping engine and a 21-microservice autonomous ML pipeline. Before that, I trained deep learning models that read CT scans and caught phishing sites.'
+    metrics: [],
+    about_lede: 'Turning raw, messy inputs into autonomous production systems.',
+    about_body: 'Software Engineer at Nervesparks India Private Limited (promoted from Associate Data Administrator in Oct 2026). I build scalable FastAPI backends, distributed scraping platforms, multimodal document intelligence pipelines, and automated ML systems.'
   };
 
   memoryStore.projects = [
     {
       id: 1,
-      title: "NexusScrape",
-      year_org: "2026 · Nervesparks",
-      description: "A production-grade distributed scraping platform I architected and led at Nervesparks — 14 microservices behind an Nginx gateway, wired together with Kafka and Redis. Jobs escalate through a 3-tier fetch ladder with weighted proxy rotation and TLS fingerprint spoofing to defeat DataDome, Imperva & Cloudflare. An optional Google Gemini AutoParse layer extracts goal-templated JSON with JSON-LD fast-path.",
-      tags: ["Kafka", "Redis", "Nginx", "FastAPI", "PostgreSQL", "Docker", "Gemini AI"],
-      arch_nodes: ["api", "kafka + redis", "3-tier fetch", "gemini (opt-in)", "structured data"],
-      link_url: "",
-      link_label: "",
+      title: "Portfolio CMS",
+      year_org: "2026 · Full-Stack",
+      description: "Full-stack personal portfolio platform and content management system built with Node.js, Express, and PostgreSQL. Features an end-to-end JWT-protected Admin Dashboard for live CRUD updates, binary PDF resume storage in PostgreSQL, visitor analytics, and email notification routing.",
+      tags: ["Node.js", "Express", "PostgreSQL", "JWT", "Vercel", "Full-Stack"],
+      arch_nodes: ["frontend ui", "express api", "jwt auth", "postgresql", "admin cms"],
+      link_url: "https://github.com/Yash13Agrawal/Portfolio",
+      link_label: "github ↗",
       card_gradient: "linear-gradient(135deg, #a78bfa, #22d3ee)",
-      glyph: "⛁",
+      glyph: "⚡",
       is_feature: true,
       sort_order: 1
     },
     {
       id: 2,
-      title: "ML Pipeline",
-      year_org: "2026 · Nervesparks",
-      description: "A production-style automated machine learning and analytics platform I designed to turn raw tabular data into standard business calculations, trained models, and grounded answers with minimal human input. Built as a FastAPI modular monolith, it runs a 6-layer pipeline for ingestion, semantic understanding, preparation, Standard Calculation, ML planning/training, and chat inference across CSV, Excel, JSON, and Parquet datasets.",
-      tags: ["FastAPI", "Python", "PostgreSQL", "Redis", "scikit-learn", "Google Gemini", "Docker"],
-      arch_nodes: ["upload + profiling", "semantic inference", "data prep", "5-model ML training", "chat + inference"],
-      link_url: "",
-      link_label: "",
-      card_gradient: "linear-gradient(135deg, #0f766e, #38bdf8)",
-      glyph: "▦",
-      is_feature: true,
-      sort_order: 2
-    },
-    {
-      id: 3,
       title: "Lung Cancer Detection",
-      year_org: "2024",
-      description: "NASNet deep learning model reading 10,000+ CT scans at 95%+ accuracy, deployed with a real-time diagnosis UI.",
+      year_org: "2024 · Deep Learning",
+      description: "NASNet deep learning computer-vision pipeline reading 10,000+ lung CT scans at 95%+ accuracy, deployed with a real-time diagnosis UI.",
       tags: ["NASNet", "TensorFlow", "Keras", "Medical AI"],
       arch_nodes: [],
       link_url: "https://github.com/Yash13Agrawal",
@@ -109,13 +90,13 @@ async function seedMemoryData() {
       card_gradient: "linear-gradient(135deg, #22d3ee, #34d399)",
       glyph: "⌬",
       is_feature: false,
-      sort_order: 3
+      sort_order: 2
     },
     {
-      id: 4,
-      title: "Phishing Detection",
-      year_org: "2024",
-      description: "ML pipeline flagging phishing sites from 30 URL features — XGBoost + GridSearchCV at 97.8% accuracy, shipped with Flask & Docker.",
+      id: 3,
+      title: "Phishing Website Detection",
+      year_org: "2024 · ML & Security",
+      description: "End-to-end ML pipeline flagging phishing URLs across 30 engineered features using XGBoost + GridSearchCV at 97.8% accuracy, containerized with Flask & Docker.",
       tags: ["XGBoost", "MongoDB", "Flask", "Docker"],
       arch_nodes: [],
       link_url: "https://github.com/Yash13Agrawal/Phishing-Website-Detection-Using-Machine-Learning",
@@ -123,13 +104,13 @@ async function seedMemoryData() {
       card_gradient: "linear-gradient(135deg, #f87171, #f472b6)",
       glyph: "⛨",
       is_feature: false,
-      sort_order: 4
+      sort_order: 3
     },
     {
-      id: 5,
+      id: 4,
       title: "Myntra Review Scraper",
-      year_org: "2024",
-      description: "Full-stack review extraction + sentiment analysis — Selenium scrapes live reviews into MongoDB Atlas, Plotly dashboards tell the sentiment story.",
+      year_org: "2024 · Data & NLP",
+      description: "Full-stack review extraction + sentiment analysis — Selenium scrapes live product reviews into MongoDB Atlas with interactive Plotly & Streamlit dashboards.",
       tags: ["Selenium", "MongoDB", "Plotly", "Streamlit"],
       arch_nodes: [],
       link_url: "https://github.com/Yash13Agrawal/Myntra-Review-Scraper",
@@ -137,35 +118,34 @@ async function seedMemoryData() {
       card_gradient: "linear-gradient(135deg, #fbbf24, #f87171)",
       glyph: "⌘",
       is_feature: false,
-      sort_order: 5
+      sort_order: 4
     },
     {
-      id: 6,
+      id: 5,
       title: "Admission Predictor",
-      year_org: "2024",
-      description: "Regression model predicting admission probability at 88% accuracy, with an interactive trends dashboard.",
+      year_org: "2024 · Machine Learning",
+      description: "Supervised regression model predicting graduate admission probability at 88% accuracy with an interactive trends dashboard.",
       tags: ["Python", "scikit-learn", "Regression"],
       arch_nodes: [],
-      link_url: "",
-      link_label: "",
+      link_url: "https://github.com/Yash13Agrawal",
+      link_label: "github ↗",
       card_gradient: "linear-gradient(135deg, #34d399, #22d3ee)",
       glyph: "✦",
       is_feature: false,
-      sort_order: 6
+      sort_order: 5
     }
   ];
 
   memoryStore.experience = [
     {
       id: 1,
-      title: "Data Administrator",
-      org: "@ Nervesparks, Delhi",
-      period: "Jan 2026 — Present",
+      title: "Software Engineer",
+      org: "Nervesparks India Private Limited · Delhi",
+      period: "Oct 2026 — Present · Associate Data Administrator (Jan 2026 — Sep 2026)",
       bullets: [
-        "Own multi-tenant PostgreSQL infrastructure — 100K+ records, tuned for integrity, security and query speed.",
-        "Architected & led NexusScrape: a 14-microservice distributed scraping platform (FastAPI, Kafka, Redis, Nginx) with a 3-tier fetch ladder, weighted proxy rotation, DataDome / Imperva / Cloudflare bypass, and an optional Gemini AutoParse layer — live pages in ~1.2s.",
-        "Built the Auto ML Agent: 21-microservice, 6-layer autonomous ML pipeline — LLM-assisted profiling → type-aware cleaning → anomaly/RFM/drift scoring → multi-model training (XGBoost, CatBoost, Prophet, KMeans) — fronted by LLM query routing with sub-200ms analytics chat.",
-        "Designed the event-driven backbone (Kafka + Redis) that keeps both platforms fast and fault-tolerant under load."
+        "Distributed Web Scraping & Anti-Bot Platform :: Architected an event-driven scraping platform with FastAPI, Apache Kafka, Redis, and an Nginx gateway supporting REST, WebSocket, and SSE streaming. Built a 3-tier fetch escalation ladder (TLS-spoofed HTTP, anti-bot evasion, and a load-balanced headless browser pool) with weighted proxy rotation, domain difficulty intelligence, WASM offload, meta-search lookup, and optional LLM structured JSON parsing (~1.2s turnaround). :: FastAPI, Kafka, Redis, Nginx, Playwright, PostgreSQL",
+        "Automated ML & Conversational Analytics Platform :: Engineered a modular FastAPI AutoML monolith backed by per-tenant PostgreSQL canonical schemas, Redis job queues, and MongoDB run logs. Implemented a multi-stage pipeline covering profiling, rules → statistics → LLM semantic understanding with human-in-the-loop review, SHA-256 PII tokenization, 7 ML use cases (XGBoost, CatBoost, Prophet, SARIMAX, scikit-learn, lifelines), Optuna tuning, ONNX export, and grounded natural-language data/ML chat inference. :: FastAPI, PostgreSQL, Redis, XGBoost, CatBoost, Optuna, ONNX",
+        "Multimodal Document & CAD Intelligence Pipeline :: Built an asynchronous FastAPI and Celery extraction pipeline processing PDFs, Office documents, emails, images, audio/video (ffmpeg), and vector CAD drawing sheets (pdfplumber, pypdfium2, OpenCV). Implemented verified field extraction with source quotes, industry-ontology entity/relationship graphs, CAD zone mapping and legend symbol counting, room-area/pipe tracing, and persistent human-in-the-loop review workflows. :: FastAPI, Celery, Redis, OpenCV, pdfplumber, Gemini AI"
       ],
       type: "work",
       sort_order: 1
@@ -173,18 +153,18 @@ async function seedMemoryData() {
     {
       id: 2,
       title: "MCA, Data Science",
-      org: "@ Bennett University",
+      org: "Bennett University",
       period: "Oct 2024 — Apr 2026",
-      bullets: ["Advanced ML, predictive modelling, big-data tooling and statistical analysis."],
+      bullets: ["Advanced Machine Learning, Predictive Modelling, Big Data Tooling, and Statistical Analysis."],
       type: "education",
       sort_order: 2
     },
     {
       id: 3,
       title: "BCA, Computer Science",
-      org: "@ RMPS State University, Aligarh",
+      org: "RMPS State University, Aligarh",
       period: "2021 — 2024",
-      bullets: ["Foundations: software development, databases, algorithms."],
+      bullets: ["Core foundations in Software Engineering, Database Management Systems, Data Structures, and Algorithms."],
       type: "education",
       sort_order: 3
     }
@@ -233,39 +213,39 @@ async function seedMemoryData() {
       id: 1,
       category: "Languages",
       icon: "⌨",
-      skills: ["Python", "SQL", "Java"],
+      skills: ["Python", "SQL", "Java", "JavaScript"],
       is_wide: false,
       sort_order: 1
     },
     {
       id: 2,
-      category: "ML / Deep Learning",
-      icon: "🧠",
-      skills: ["TensorFlow", "Keras", "scikit-learn", "XGBoost", "CatBoost", "Prophet", "NASNet", "Pandas", "NumPy"],
+      category: "Backend & Distributed Systems",
+      icon: "⚡",
+      skills: ["FastAPI", "Express.js", "Apache Kafka", "Redis", "Celery", "Nginx", "REST / WebSocket / SSE"],
       is_wide: false,
       sort_order: 2
     },
     {
       id: 3,
-      category: "Backend / Data Infra",
-      icon: "⛁",
-      skills: ["FastAPI", "PostgreSQL", "MongoDB", "MySQL", "Redis", "Kafka", "REST APIs", "ETL / ELT", "Databricks"],
+      category: "AI, ML & Document Intelligence",
+      icon: "🧠",
+      skills: ["scikit-learn", "XGBoost", "CatBoost", "Prophet", "TensorFlow / Keras", "OpenCV", "Google Gemini API", "Optuna", "ONNX"],
       is_wide: false,
       sort_order: 3
     },
     {
       id: 4,
-      category: "Scraping / BI",
-      icon: "🕸",
-      skills: ["Selenium", "BeautifulSoup", "Scrapling", "Power BI", "Tableau", "Plotly"],
+      category: "Databases & Scraping",
+      icon: "⛁",
+      skills: ["PostgreSQL", "MongoDB", "MySQL", "Parquet / PyArrow", "Playwright / Scrapling", "curl-cffi", "Selenium"],
       is_wide: false,
       sort_order: 4
     },
     {
       id: 5,
-      category: "DevOps / Cloud",
+      category: "DevOps & Cloud",
       icon: "🚀",
-      skills: ["Docker", "Docker Compose", "Nginx", "Git / GitHub", "Oracle Cloud Infrastructure"],
+      skills: ["Docker", "Docker Compose", "Git / GitHub", "Vercel", "Google Cloud Storage", "Oracle Cloud Infrastructure"],
       is_wide: true,
       sort_order: 5
     }
@@ -273,8 +253,8 @@ async function seedMemoryData() {
 
   memoryStore.resume = {
     id: 1,
-    pdf_url: "Yash_Agrawal_Resume.pdf",
-    summary: "Data Scientist & ML Engineer specializing in distributed data platforms, autonomous machine learning pipelines, and scale scraping platforms."
+    pdf_url: "/api/resume/file",
+    summary: "Software Engineer at Nervesparks specializing in distributed backend systems, multimodal document intelligence, and automated machine learning pipelines."
   };
 }
 
@@ -596,9 +576,9 @@ async function initDb() {
       console.log(`👤 Synchronized admin username to "${defaultUser}" in PostgreSQL.`);
     }
 
-    // 2. Seed profile
-    const profileCount = await client.query('SELECT COUNT(*) FROM profile');
-    if (parseInt(profileCount.rows[0].count) === 0) {
+    // 2. Seed / Migrate profile
+    const profileRes = await client.query('SELECT id, role, hero_desc FROM profile WHERE id = 1');
+    if (profileRes.rows.length === 0) {
       const p = memoryStore.profile;
       await client.query(`
         INSERT INTO profile (id, name, role, hero_desc, rotator, location, email, phone, github, linkedin, metrics, about_lede, about_body)
@@ -607,9 +587,19 @@ async function initDb() {
         p.name, p.role, p.hero_desc, JSON.stringify(p.rotator), p.location, p.email, p.phone, p.github, p.linkedin, JSON.stringify(p.metrics), p.about_lede, p.about_body
       ]);
       console.log('🌱 Seeded default profile in PostgreSQL.');
+    } else if (profileRes.rows[0].role === 'Data Scientist & ML Engineer') {
+      const p = memoryStore.profile;
+      await client.query(`
+        UPDATE profile SET name = $1, role = $2, hero_desc = $3, rotator = $4, metrics = $5, about_lede = $6, about_body = $7, updated_at = CURRENT_TIMESTAMP
+        WHERE id = 1
+      `, [
+        p.name, p.role, p.hero_desc, JSON.stringify(p.rotator), JSON.stringify(p.metrics), p.about_lede, p.about_body
+      ]);
+      console.log('🔄 Migrated legacy profile to Software Engineer positioning.');
     }
 
-    // 3. Seed projects (let PostgreSQL auto-generate serial ids to avoid duplicate key issues)
+    // 3. Seed projects & remove proprietary company project cards if present from earlier seed
+    await client.query(`DELETE FROM projects WHERE title IN ('NexusScrape', 'ML Pipeline')`);
     for (const p of memoryStore.projects) {
       const exists = await client.query('SELECT 1 FROM projects WHERE title = $1', [p.title]);
       if (exists.rows.length === 0) {
@@ -623,7 +613,7 @@ async function initDb() {
       }
     }
 
-    // 4. Seed experience (let PostgreSQL auto-generate serial ids to avoid duplicate key issues)
+    // 4. Seed / Migrate experience
     const expCount = await client.query('SELECT COUNT(*) FROM experience');
     if (parseInt(expCount.rows[0].count) === 0) {
       for (const e of memoryStore.experience) {
@@ -635,9 +625,18 @@ async function initDb() {
         ]);
       }
       console.log('🌱 Seeded default experience in PostgreSQL.');
+    } else {
+      const legacyNervesparks = await client.query(`SELECT id FROM experience WHERE title = 'Data Administrator' AND org ILIKE '%Nervesparks%'`);
+      if (legacyNervesparks.rows.length > 0) {
+        const e = memoryStore.experience[0];
+        await client.query(`
+          UPDATE experience SET title = $1, org = $2, period = $3, bullets = $4 WHERE id = $5
+        `, [e.title, e.org, e.period, JSON.stringify(e.bullets), legacyNervesparks.rows[0].id]);
+        console.log('🔄 Migrated Nervesparks experience entry to Software Engineer with NDA-safe systems.');
+      }
     }
 
-    // 5. Seed skills (let PostgreSQL auto-generate serial ids to avoid duplicate key issues)
+    // 5. Seed / Migrate skills
     const skillsCount = await client.query('SELECT COUNT(*) FROM skills');
     if (parseInt(skillsCount.rows[0].count) === 0) {
       for (const s of memoryStore.skills) {
@@ -649,6 +648,20 @@ async function initDb() {
         ]);
       }
       console.log('🌱 Seeded default skills in PostgreSQL.');
+    } else {
+      const legacySkills = await client.query(`SELECT 1 FROM skills WHERE category = 'Scraping / BI'`);
+      if (legacySkills.rows.length > 0) {
+        await client.query('DELETE FROM skills');
+        for (const s of memoryStore.skills) {
+          await client.query(`
+            INSERT INTO skills (category, icon, skills, is_wide, sort_order)
+            VALUES ($1, $2, $3, $4, $5)
+          `, [
+            s.category, s.icon, JSON.stringify(s.skills), s.is_wide, s.sort_order
+          ]);
+        }
+        console.log('🔄 Migrated skills to updated Software Engineer & AI stack.');
+      }
     }
 
     // 6. Seed certs (let PostgreSQL auto-generate serial ids to avoid duplicate key issues)

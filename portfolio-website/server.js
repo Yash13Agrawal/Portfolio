@@ -15,40 +15,34 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Visitor Tracking Middleware for Public Portfolio Page Visits
-app.use((req, res, next) => {
-  if (req.method === 'GET') {
-    const p = req.path.toLowerCase();
-    const isAsset = p.endsWith('.css') || p.endsWith('.js') || p.endsWith('.png') || p.endsWith('.jpg') || p.endsWith('.svg') || p.endsWith('.ico') || p.endsWith('.pdf') || p.startsWith('/uploads');
-    const isAdminOrApi = p.startsWith('/api') || p.startsWith('/admin') || p === '/admin.html';
-
-    if (!isAsset && !isAdminOrApi) {
-      const rawIp = req.headers['x-forwarded-for']?.split(',')[0].trim() || req.socket.remoteAddress || req.ip || '127.0.0.1';
-      // Clean IPv6 mapped IPv4 address prefix if present (e.g. ::ffff:127.0.0.1 -> 127.0.0.1)
-      const ip = rawIp.replace(/^::ffff:/, '');
-      const userAgent = req.headers['user-agent'] || 'Unknown Browser';
-      const referrer = req.headers['referer'] || req.headers['referrer'] || 'Direct Visit';
-
-      pool.query(
-        `INSERT INTO page_views (ip_address, user_agent, page_path, referrer) VALUES ($1, $2, $3, $4)`,
-        [ip, userAgent, req.path, referrer]
-      ).catch(err => console.warn('Visitor tracking error:', err.message));
-    }
+// Ensure PostgreSQL is initialized before serving API requests (important for Vercel serverless cold starts)
+let dbInitPromise = null;
+function ensureDbInitialized() {
+  if (!dbInitPromise) {
+    dbInitPromise = initDb().catch(err => {
+      dbInitPromise = null;
+      console.error('Database initialization warning:', err.message);
+    });
   }
+  return dbInitPromise;
+}
+
+app.use('/api', async (req, res, next) => {
+  await ensureDbInitialized();
   next();
 });
 
-// Serve static uploads with fallback to default resume PDF if missing on ephemeral cloud disk
+// Serve static uploads with fallback to tracked default resume PDF
 app.use('/uploads/:filename', (req, res) => {
   const filePath = path.join(__dirname, 'uploads', req.params.filename);
   if (fs.existsSync(filePath)) {
     return res.sendFile(filePath);
   }
-  const defaultResume = path.join(__dirname, 'uploads', 'Yash_Agrawal_Resume.pdf');
-  if (fs.existsSync(defaultResume)) {
-    return res.sendFile(defaultResume);
+  const trackedResume = path.join(__dirname, 'Yash_Agrawal_Resume.pdf');
+  if (fs.existsSync(trackedResume)) {
+    return res.sendFile(trackedResume);
   }
-  res.status(404).send('Resume file not found');
+  res.redirect('/Yash_Agrawal_Resume.pdf');
 });
 
 // Serve static frontend files
@@ -75,15 +69,19 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Internal Server Error', message: err.message });
 });
 
-// Initialize DB and start server
-initDb().then(() => {
-  app.listen(PORT, () => {
-    console.log(`====================================================`);
-    console.log(`🚀 Portfolio & Admin Server running at http://localhost:${PORT}`);
-    console.log(`🌐 Public Portfolio:  http://localhost:${PORT}/`);
-    console.log(`🔒 Admin Dashboard:   http://localhost:${PORT}/admin.html`);
-    console.log(`====================================================`);
+// Start HTTP listener when run directly (local dev / Render / VPS); Vercel imports the exported app
+if (require.main === module) {
+  ensureDbInitialized().then(() => {
+    app.listen(PORT, () => {
+      console.log(`====================================================`);
+      console.log(`🚀 Portfolio & Admin Server running at http://localhost:${PORT}`);
+      console.log(`🌐 Public Portfolio:  http://localhost:${PORT}/`);
+      console.log(`🔒 Admin Dashboard:   http://localhost:${PORT}/admin.html`);
+      console.log(`====================================================`);
+    });
+  }).catch(err => {
+    console.error('Failed to initialize database:', err);
   });
-}).catch(err => {
-  console.error('Failed to initialize database:', err);
-});
+}
+
+module.exports = app;

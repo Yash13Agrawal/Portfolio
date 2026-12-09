@@ -435,8 +435,9 @@ router.put('/resume', authenticateAdmin, async (req, res) => {
   }
 });
 
-// GET /api/resume/file — Stream uploaded PDF directly from Supabase database
+// GET /api/resume/file — Stream uploaded PDF directly from PostgreSQL database
 router.get('/resume/file', async (req, res) => {
+  const trackedResume = path.join(__dirname, '..', 'Yash_Agrawal_Resume.pdf');
   try {
     const result = await pool.query('SELECT pdf_data FROM resume WHERE id = 1');
     if (result.rows.length > 0 && result.rows[0].pdf_data) {
@@ -445,13 +446,19 @@ router.get('/resume/file', async (req, res) => {
       res.setHeader('Content-Disposition', 'inline; filename="Yash_Agrawal_Resume.pdf"');
       return res.send(pdfBuffer);
     }
-    res.sendFile(path.join(__dirname, '..', 'uploads', 'Yash_Agrawal_Resume.pdf'));
+    if (fs.existsSync(trackedResume)) {
+      return res.sendFile(trackedResume);
+    }
+    return res.redirect('/Yash_Agrawal_Resume.pdf');
   } catch (err) {
-    res.sendFile(path.join(__dirname, '..', 'uploads', 'Yash_Agrawal_Resume.pdf'));
+    if (fs.existsSync(trackedResume)) {
+      return res.sendFile(trackedResume);
+    }
+    return res.redirect('/Yash_Agrawal_Resume.pdf');
   }
 });
 
-// POST /api/resume/upload — Upload new Resume PDF file and persist into Supabase DB
+// POST /api/resume/upload — Upload new Resume PDF file and persist into PostgreSQL DB
 router.post('/resume/upload', authenticateAdmin, upload.single('resume_file'), async (req, res) => {
   try {
     if (!req.file) {
@@ -510,6 +517,25 @@ router.delete('/messages/:id', authenticateAdmin, async (req, res) => {
     res.json({ success: true, message: 'Message deleted.' });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete message.' });
+  }
+});
+
+// POST /api/analytics/track — Log public visitor page view (works on Vercel CDN & local Node)
+router.post('/analytics/track', async (req, res) => {
+  try {
+    const rawIp = req.headers['x-forwarded-for']?.split(',')[0].trim() || req.socket.remoteAddress || req.ip || '127.0.0.1';
+    const ip = rawIp.replace(/^::ffff:/, '');
+    const userAgent = req.headers['user-agent'] || 'Unknown Browser';
+    const pagePath = (req.body && req.body.page_path) || '/';
+    const referrer = (req.body && req.body.referrer) || req.headers['referer'] || req.headers['referrer'] || 'Direct Visit';
+
+    await pool.query(
+      `INSERT INTO page_views (ip_address, user_agent, page_path, referrer) VALUES ($1, $2, $3, $4)`,
+      [ip, userAgent, pagePath, referrer]
+    );
+    res.status(201).json({ success: true });
+  } catch (err) {
+    res.status(200).json({ success: false });
   }
 });
 

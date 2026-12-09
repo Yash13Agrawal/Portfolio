@@ -262,22 +262,32 @@ a { color: inherit; text-decoration: none; }
 }
 
 .nav-links {
-  padding: 0.4rem 0.6rem;
-  gap: 0.2rem;
-  background: rgba(10, 10, 26, 0.55);
+  padding: 0.35rem 0.5rem;
+  gap: 0.15rem;
+  background: rgba(10, 10, 26, 0.65);
 }
 .nav-links a {
-  font-size: 0.85rem;
+  display: inline-flex; align-items: center; gap: 0.42rem;
+  font-size: 0.8rem;
   color: var(--ink-dim);
-  padding: 0.45rem 1rem;
+  padding: 0.45rem 0.85rem;
   border-radius: 100px;
-  transition: color 0.25s, background 0.25s;
+  white-space: nowrap;
+  transition: color 0.25s, background 0.25s, transform 0.25s var(--ease);
 }
-.nav-links a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.nav-links a svg {
+  width: 14px; height: 14px; flex-shrink: 0;
+  opacity: 0.78;
+  transition: opacity 0.25s, color 0.25s;
+}
+.nav-links a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.07); }
+.nav-links a:hover svg { opacity: 1; color: var(--cyan); }
 .nav-links a.active {
   color: var(--ink);
-  background: rgba(167, 139, 250, 0.16);
+  background: rgba(167, 139, 250, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.28);
 }
+.nav-links a.active svg { opacity: 1; color: var(--violet); }
 
 .nav-right { display: flex; align-items: center; gap: 0.7rem; }
 
@@ -431,8 +441,29 @@ a { color: inherit; text-decoration: none; }
 @keyframes word-up { to { transform: translateY(0); } }
 body.loading .hero-word { animation-play-state: paused; }
 
-.hero-sub { max-width: 640px; margin-top: clamp(1.2rem, 3vh, 1.8rem); }
-.hero-role-line { font-size: 1.05rem; color: var(--ink); font-weight: 400; }
+.hero-kicker {
+  font-size: 0.85rem;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+.hero-sub { max-width: 720px; margin-top: clamp(1.2rem, 3vh, 1.8rem); }
+.hero-credentials {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+  font-size: 0.96rem;
+  color: var(--ink-dim);
+  margin-bottom: 0.85rem;
+}
+.hero-credentials strong { color: var(--ink); font-weight: 600; }
+.hero-tagline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 0.65rem;
+}
+.hero-role-line { font-size: 1.02rem; color: var(--ink); font-weight: 400; }
 .hero-rotator {
   position: relative;
   display: inline-block;
@@ -743,14 +774,183 @@ body.loading .hero-word { animation-play-state: paused; }
   box-shadow: 0 0 16px rgba(167, 139, 250, 0.8);
 }
 .tl-card { padding: 1.8rem 2rem; }
-.tl-when { font-size: 0.68rem; color: var(--cyan); padding: 0.35rem 0.9rem; margin-bottom: 1rem; }
+.tl-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.tl-when { font-size: 0.68rem; color: var(--cyan); padding: 0.35rem 0.9rem; }
+.tl-promo {
+  font-size: 0.66rem;
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.08);
+  padding: 0.32rem 0.8rem;
+}
 .tl-card h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.3rem;
-  margin-bottom: 0.9rem;
+  font-size: 1.35rem;
+  margin-bottom: 1.1rem;
 }
 .tl-org { color: var(--ink-dim); font-weight: 500; font-size: 1rem; }
+
+/* Company Systems embedded inside Experience card */
+.exp-systems {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.exp-sys-card {
+  padding: 1.25rem 1.4rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s, background 0.25s, transform 0.25s var(--ease);
+}
+.exp-sys-card:hover {
+  border-color: rgba(167, 139, 250, 0.38);
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-2px);
+}
+.exp-sys-head {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+.exp-sys-num {
+  font-size: 0.7rem;
+  color: var(--bg);
+  background: var(--grad);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.exp-sys-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.exp-sys-card p {
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.exp-sys-card code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--cyan);
+}
+.exp-sys-tags {
+  display: flex; flex-wrap: wrap; gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+.exp-sys-tags span {
+  font-size: 0.66rem;
+  color: var(--ink-dim);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+  padding: 0.25rem 0.68rem;
+}
+
+/* ============ Project Filters & Case Study Modal ============ */
+.project-filters {
+  display: flex; flex-wrap: wrap; gap: 0.6rem;
+  margin-bottom: 1.8rem;
+}
+.filter-pill {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+.filter-pill:hover {
+  color: var(--ink);
+  border-color: rgba(167, 139, 250, 0.45);
+}
+.filter-pill.active {
+  color: var(--bg);
+  background: var(--grad);
+  border-color: transparent;
+  font-weight: 500;
+}
+.work-card.is-hidden { display: none; }
+
+.proj-modal-overlay {
+  position: fixed; inset: 0;
+  z-index: 2000;
+  background: rgba(4, 4, 12, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.25rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s var(--ease);
+}
+.proj-modal-overlay.open {
+  opacity: 1; pointer-events: auto;
+}
+.proj-modal-card {
+  width: min(680px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: clamp(1.5rem, 3.5vw, 2.4rem);
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.28s var(--ease);
+}
+.proj-modal-overlay.open .proj-modal-card {
+  transform: translateY(0) scale(1);
+}
+.proj-modal-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+.proj-modal-title-wrap { display: flex; align-items: center; gap: 1rem; }
+.proj-modal-close {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  transition: color 0.2s, border-color 0.2s;
+}
+.proj-modal-close:hover { color: var(--ink); border-color: var(--cyan); }
+.proj-modal-desc {
+  color: var(--ink-dim);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+.proj-modal-foot { margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* ============ Education Grid ============ */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+.edu-card { padding: 1.8rem 2rem; }
+.edu-top {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.edu-icon { font-size: 1.6rem; }
+.edu-card h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.22rem;
+  margin-bottom: 0.35rem;
+}
+.edu-org { color: var(--cyan); font-size: 0.92rem; margin-bottom: 0.65rem; font-weight: 500; }
+.edu-desc { color: var(--ink-dim); font-size: 0.92rem; line-height: 1.6; }
 .tl-card ul { list-style: none; }
 .tl-card li {
   color: var(--ink-dim);
@@ -902,16 +1102,19 @@ body.loading .hero-word { animation-play-state: paused; }
 .work-card.reveal.in { transition: transform 0.15s ease-out, box-shadow 0.4s, opacity 0.9s var(--ease); }
 
 /* ============ Responsive ============ */
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .nav-links { display: none; }
   .nav-right { display: none; }
   .nav-burger { display: flex; }
+}
 
+@media (max-width: 900px) {
   .hero-metrics { grid-template-columns: repeat(2, 1fr); }
   .hero-socials { margin-left: 0; }
 
   .work-grid { grid-template-columns: 1fr; }
   .work-card.feature { grid-column: span 1; }
+  .edu-grid { grid-template-columns: 1fr; }
 
   .bento { grid-template-columns: 1fr 1fr; }
   .bento-card.big { grid-column: span 2; grid-row: auto; }
