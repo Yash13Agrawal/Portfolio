@@ -597,7 +597,7 @@
                       <span class="exp-sys-num mono">${String(idx + 1).padStart(2, '0')}</span>
                       <h4>${sys.title}</h4>
                     </div>
-                    <p>${sys.desc}</p>
+                    <div class="exp-sys-body">${sys.desc}</div>
                     ${sys.tags.length ? `<div class="exp-sys-tags mono">${sys.tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}
                   </div>
                 `).join('')}
@@ -747,7 +747,8 @@
         name: document.getElementById('cf-name').value.trim(),
         email: document.getElementById('cf-email').value.trim(),
         subject: document.getElementById('cf-subject').value.trim(),
-        message: document.getElementById('cf-message').value.trim()
+        message: document.getElementById('cf-message').value.trim(),
+        website: document.getElementById('cf-website')?.value || ''
       };
 
       try {

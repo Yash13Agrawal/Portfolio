@@ -831,10 +831,33 @@ body.loading .hero-word { animation-play-state: paused; }
   font-weight: 700;
   color: var(--ink);
 }
-.exp-sys-card p {
+.exp-sys-card p,
+.exp-sys-body {
   color: var(--ink-dim);
   font-size: 0.92rem;
   line-height: 1.6;
+}
+.exp-sys-lead { margin-bottom: 0.55rem; }
+.exp-sys-bullets {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+.exp-sys-bullets li {
+  position: relative;
+  padding-left: 1.15rem;
+  color: var(--ink-dim);
+}
+.exp-sys-bullets li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--cyan);
+  font-weight: 600;
 }
 .exp-sys-card code {
   font-family: var(--font-mono);
@@ -1181,7 +1204,7 @@ body { font-weight: 400; }
   font-size: var(--fs-label);
 }
 
-.hero-credentials, .work-desc, .exp-sys-card p, .edu-desc,
+.hero-credentials, .work-desc, .exp-sys-card p, .exp-sys-body, .edu-desc,
 .tl-card li, .cert, .proj-modal-desc, .contact-sub {
   font-size: var(--fs-body);
   line-height: 1.65;
@@ -1205,4 +1228,16 @@ body { font-weight: 400; }
   color: var(--violet);
   -webkit-text-fill-color: var(--violet);
   animation: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

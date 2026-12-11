@@ -76,9 +76,38 @@ router.get('/resume', async (req, res) => {
   }
 });
 
+// Simple per-IP rate limiter for contact form submissions (max 5 requests per 15 min window)
+const contactRateLimitMap = new Map();
+function isContactRateLimited(ip) {
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+  const maxRequests = 5;
+  const recent = (contactRateLimitMap.get(ip) || []).filter(ts => now - ts < windowMs);
+  if (recent.length >= maxRequests) {
+    contactRateLimitMap.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  contactRateLimitMap.set(ip, recent);
+  return false;
+}
+
 // POST /api/contact — Public contact form submission
 router.post('/contact', async (req, res) => {
   try {
+    // Honeypot anti-spam trap: silently accept bot submissions without storing or emailing
+    if (String(req.body?.website ?? '').trim()) {
+      return res.status(201).json({
+        success: true,
+        message: 'Your message has been sent successfully!'
+      });
+    }
+
+    const clientIp = (req.headers['x-forwarded-for']?.split(',')[0].trim() || req.socket.remoteAddress || req.ip || '127.0.0.1').replace(/^::ffff:/, '');
+    if (isContactRateLimited(clientIp)) {
+      return res.status(429).json({ error: 'Too many requests. Please wait a few minutes and try again.' });
+    }
+
     const rawName = String(req.body?.name ?? '').trim();
     const rawEmail = String(req.body?.email ?? '').trim();
     const rawSubject = String(req.body?.subject ?? '').trim();

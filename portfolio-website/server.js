@@ -15,6 +15,19 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Security headers (mirrored in vercel.json)
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; object-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  );
+  next();
+});
+
 // Ensure PostgreSQL is initialized before serving API requests (important for Vercel serverless cold starts)
 let dbInitPromise = null;
 function ensureDbInitialized() {
@@ -53,6 +66,9 @@ app.get('/admin.css', (req, res) => res.sendFile(path.join(__dirname, 'admin.css
 app.get('/admin.js', (req, res) => res.sendFile(path.join(__dirname, 'admin.js')));
 app.get('/assets/logos/bennett.png', (req, res) => res.sendFile(path.join(__dirname, 'assets', 'logos', 'bennett.png')));
 app.get('/assets/logos/rmpssu.png', (req, res) => res.sendFile(path.join(__dirname, 'assets', 'logos', 'rmpssu.png')));
+app.get('/og-image.png', (req, res) => res.sendFile(path.join(__dirname, 'og-image.png')));
+app.get('/robots.txt', (req, res) => res.sendFile(path.join(__dirname, 'robots.txt')));
+app.get('/sitemap.xml', (req, res) => res.sendFile(path.join(__dirname, 'sitemap.xml')));
 app.get('/Yash_Agrawal_Resume.pdf', (req, res) => res.sendFile(path.join(__dirname, 'Yash_Agrawal_Resume.pdf')));
 
 // Serve static frontend files
