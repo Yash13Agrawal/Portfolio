@@ -79,10 +79,25 @@ router.get('/resume', async (req, res) => {
 // POST /api/contact — Public contact form submission
 router.post('/contact', async (req, res) => {
   try {
-    const { name, email, subject, message } = req.body;
-    if (!email || !message) {
+    const rawName = String(req.body?.name ?? '').trim();
+    const rawEmail = String(req.body?.email ?? '').trim();
+    const rawSubject = String(req.body?.subject ?? '').trim();
+    const rawMessage = String(req.body?.message ?? '').trim();
+
+    if (!rawEmail || !rawMessage) {
       return res.status(400).json({ error: 'Email and message content are required.' });
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail)) {
+      return res.status(400).json({ error: 'Please provide a valid email address.' });
+    }
+    if (rawName.length > 100 || rawEmail.length > 200 || rawSubject.length > 200 || rawMessage.length > 5000) {
+      return res.status(400).json({ error: 'One or more fields exceed the allowed character limit.' });
+    }
+
+    const name = rawName || 'Anonymous Visitor';
+    const email = rawEmail;
+    const subject = rawSubject || 'Portfolio Contact Form';
+    const message = rawMessage;
 
     const result = await pool.query(
       `INSERT INTO messages (name, email, subject, message)
@@ -244,7 +259,7 @@ router.post('/projects', authenticateAdmin, async (req, res) => {
       JSON.stringify(arch_nodes || []),
       link_url || '', link_label || 'github ↗',
       card_gradient || 'linear-gradient(135deg, #a78bfa, #22d3ee)',
-      glyph || '⛁', is_feature || false, sort_order || 0
+      glyph || 'layout', is_feature || false, sort_order || 0
     ]);
 
     res.status(201).json({ success: true, project: result.rows[0] });
@@ -346,7 +361,7 @@ router.post('/certs', authenticateAdmin, async (req, res) => {
     const result = await pool.query(`
       INSERT INTO certs (title, period_badge, verify_url, sort_order)
       VALUES ($1, $2, $3, $4) RETURNING *
-    `, [title, period_badge || '✓', verify_url || '', sort_order || 0]);
+    `, [title, period_badge || 'Verify', verify_url || '', sort_order || 0]);
 
     res.status(201).json({ success: true, cert: result.rows[0] });
   } catch (err) {
@@ -387,7 +402,7 @@ router.post('/skills', authenticateAdmin, async (req, res) => {
     const result = await pool.query(`
       INSERT INTO skills (category, icon, skills, is_wide, sort_order)
       VALUES ($1, $2, $3, $4, $5) RETURNING *
-    `, [category, icon || '⚡', JSON.stringify(skills || []), is_wide || false, sort_order || 0]);
+    `, [category, icon || 'server', JSON.stringify(skills || []), is_wide || false, sort_order || 0]);
 
     res.status(201).json({ success: true, skill: result.rows[0] });
   } catch (err) {

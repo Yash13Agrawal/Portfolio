@@ -48,8 +48,11 @@ app.use('/uploads/:filename', (req, res) => {
 // Explicit static asset routes so Vercel's file tracer always bundles frontend assets into the serverless function
 app.get('/style.css', (req, res) => res.sendFile(path.join(__dirname, 'style.css')));
 app.get('/script.js', (req, res) => res.sendFile(path.join(__dirname, 'script.js')));
+app.get('/icons.js', (req, res) => res.sendFile(path.join(__dirname, 'icons.js')));
 app.get('/admin.css', (req, res) => res.sendFile(path.join(__dirname, 'admin.css')));
 app.get('/admin.js', (req, res) => res.sendFile(path.join(__dirname, 'admin.js')));
+app.get('/assets/logos/bennett.png', (req, res) => res.sendFile(path.join(__dirname, 'assets', 'logos', 'bennett.png')));
+app.get('/assets/logos/rmpssu.png', (req, res) => res.sendFile(path.join(__dirname, 'assets', 'logos', 'rmpssu.png')));
 app.get('/Yash_Agrawal_Resume.pdf', (req, res) => res.sendFile(path.join(__dirname, 'Yash_Agrawal_Resume.pdf')));
 
 // Serve static frontend files

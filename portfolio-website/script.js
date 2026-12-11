@@ -215,12 +215,14 @@
   burger.addEventListener('click', () => {
     const open = mobileMenu.classList.toggle('open');
     burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.body.style.overflow = open ? 'hidden' : '';
   });
   mobileMenu.querySelectorAll('a').forEach((a) =>
     a.addEventListener('click', () => {
       mobileMenu.classList.remove('open');
       burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     })
   );
@@ -334,7 +336,7 @@
     const linkLblEl = document.getElementById('pm-link-label');
 
     if (glyphEl) {
-      glyphEl.textContent = proj.glyph || '⚡';
+      glyphEl.innerHTML = icon(proj.glyph) || icon('layout');
       glyphEl.style.background = proj.card_gradient || 'var(--grad)';
     }
     if (yearEl) yearEl.textContent = proj.year_org || 'Personal Project';
@@ -402,7 +404,7 @@
         title: card.querySelector('.work-title')?.textContent || '',
         year_org: card.querySelector('.work-year')?.textContent || '',
         description: card.querySelector('.work-desc')?.innerHTML || '',
-        glyph: card.querySelector('.work-glyph')?.textContent || '⚡',
+        glyph: card.querySelector('.work-glyph')?.dataset.icon || 'layout',
         card_gradient: card.style.getPropertyValue('--card-grad'),
         tags,
         arch_nodes: archNodes,
@@ -505,6 +507,14 @@
             phoneLink.textContent = p.phone;
           }
         }
+
+        if (p.location) {
+          const heroLoc = document.querySelector('.hero-loc');
+          if (heroLoc) heroLoc.innerHTML = `${p.location} · <span id="local-time">--:--</span> IST`;
+          const textLoc = document.getElementById('text-location');
+          if (textLoc) textLoc.innerHTML = `${p.location} · <span id="local-time-3">--:--</span> IST`;
+          updateClock();
+        }
       }
 
       // Render Projects (Personal & Open Source)
@@ -527,7 +537,7 @@
 
             card.innerHTML = `
               <div class="work-card-top">
-                <span class="work-glyph">${proj.glyph || '⚡'}</span>
+                <span class="work-glyph">${icon(proj.glyph) || icon('layout')}</span>
                 <span class="work-year mono glass-pill">${proj.year_org || ''}</span>
               </div>
               <h3 class="work-title">${proj.title}</h3>
@@ -615,16 +625,24 @@
           bindInteractiveCards(timeline);
         }
 
+        const eduLogo = (org = '') => {
+          const src = /bennett/i.test(org) ? 'assets/logos/bennett.png'
+                    : /rmps|raja mahendra/i.test(org) ? 'assets/logos/rmpssu.png' : '';
+          return src
+            ? `<img class="edu-logo" src="${src}" alt="${org} logo" width="44" height="44" loading="lazy">`
+            : `<span class="skill-cat-icon">${icon('cap')}</span>`;
+        };
+
         const eduGrid = document.getElementById('education-container');
         if (eduGrid && eduItems.length > 0) {
           eduGrid.innerHTML = '';
-          eduItems.forEach((edu, idx) => {
+          eduItems.forEach((edu) => {
             const card = document.createElement('article');
             card.className = 'edu-card glass-card spotlight reveal';
             const descText = Array.isArray(edu.bullets) ? edu.bullets.join(' ') : (edu.bullets || '');
             card.innerHTML = `
               <div class="edu-top">
-                <span class="edu-icon">${idx === 0 ? '🎓' : '🏛️'}</span>
+                ${eduLogo(edu.org)}
                 <span class="tl-when mono glass-pill">${edu.period}</span>
               </div>
               <h3>${edu.title}</h3>
@@ -670,7 +688,7 @@
             card.className = `skill-card glass-card spotlight reveal ${s.is_wide ? 'wide' : ''}`;
             const chipsHtml = (s.skills || []).map(chip => `<span>${chip}</span>`).join('');
             card.innerHTML = `
-              <h3 class="skill-cat"><span class="skill-cat-icon">${s.icon || '⚡'}</span> ${s.category}</h3>
+              <h3 class="skill-cat">${ICONS[s.icon] ? `<span class="skill-cat-icon">${icon(s.icon)}</span>` : ''} ${s.category}</h3>
               <div class="skill-chips">${chipsHtml}</div>
             `;
             skillsGrid.appendChild(card);
@@ -743,11 +761,11 @@
         if (!res.ok) throw new Error(data.error || 'Submission failed');
 
         cfStatus.style.color = '#34d399';
-        cfStatus.textContent = '✓ Message sent successfully! Yash will get back to you shortly.';
+        cfStatus.textContent = 'Message sent. I will get back to you shortly.';
         contactForm.reset();
       } catch (err) {
         cfStatus.style.color = '#f87171';
-        cfStatus.textContent = `❌ ${err.message}`;
+        cfStatus.textContent = `Could not send: ${err.message}`;
       }
     });
   }

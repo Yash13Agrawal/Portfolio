@@ -6,6 +6,10 @@
 (() => {
   'use strict';
 
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
   // State Management
   let authToken = localStorage.getItem('portfolio_token') || '';
   let portfolioData = null;
@@ -45,8 +49,8 @@
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
     toast.innerHTML = `
-      <span>${type === 'success' ? '✓' : '⚠️'}</span>
-      <span>${message}</span>
+      <span class="toast-ico">${icon(type === 'success' ? 'check' : 'alert')}</span>
+      <span>${esc(message)}</span>
     `;
     toastContainer.appendChild(toast);
     setTimeout(() => {
@@ -237,17 +241,17 @@
       card.innerHTML = `
         <div class="admin-card-main">
           <div class="admin-card-title">
-            <span>${proj.glyph || '⛁'}</span>
-            <span>${proj.title}</span>
+            <span class="admin-ico">${icon(proj.glyph) || icon('layout')}</span>
+            <span>${esc(proj.title)}</span>
             ${proj.is_feature ? '<span class="badge" style="background:#a78bfa">Feature</span>' : ''}
           </div>
-          <div class="admin-card-subtitle mono">${proj.year_org || ''}</div>
-          <div class="admin-card-desc">${proj.description}</div>
+          <div class="admin-card-subtitle mono">${esc(proj.year_org || '')}</div>
+          <div class="admin-card-desc">${esc(proj.description)}</div>
           <div class="admin-card-tags">${tagsHtml}</div>
         </div>
         <div class="admin-card-actions">
-          <button class="btn-icon" onclick="editProject(${proj.id})">✏️ Edit</button>
-          <button class="btn-icon del" onclick="deleteProject(${proj.id})">🗑️ Delete</button>
+          <button class="btn-icon" onclick="editProject(${proj.id})">${icon('edit')}<span>Edit</span></button>
+          <button class="btn-icon del" onclick="deleteProject(${proj.id})">${icon('trash')}<span>Delete</span></button>
         </div>
       `;
       container.appendChild(card);
@@ -273,12 +277,15 @@
         document.getElementById('proj-link-url').value = proj.link_url || '';
         document.getElementById('proj-link-label').value = proj.link_label || 'github ↗';
         document.getElementById('proj-gradient').value = proj.card_gradient || 'linear-gradient(135deg, #a78bfa, #22d3ee)';
-        document.getElementById('proj-glyph').value = proj.glyph || '⛁';
+        document.getElementById('proj-glyph').value = ICONS[proj.glyph] ? proj.glyph : 'layout';
+        document.getElementById('proj-glyph').dispatchEvent(new Event('change'));
         document.getElementById('proj-is-feature').checked = !!proj.is_feature;
         document.getElementById('proj-sort').value = proj.sort_order || 0;
       }
     } else {
       document.getElementById('project-modal-title').textContent = 'Add New Project';
+      document.getElementById('proj-glyph').value = 'layout';
+      document.getElementById('proj-glyph').dispatchEvent(new Event('change'));
     }
 
     modal.classList.remove('hidden');
@@ -370,8 +377,8 @@
           <ul style="margin:8px 0; padding-left:18px; color:#cbd5e1; font-size:0.9rem">${bulletsHtml}</ul>
         </div>
         <div class="admin-card-actions">
-          <button class="btn-icon" onclick="editExp(${exp.id})">✏️ Edit</button>
-          <button class="btn-icon del" onclick="deleteExp(${exp.id})">🗑️ Delete</button>
+          <button class="btn-icon" onclick="editExp(${exp.id})">${icon('edit')}<span>Edit</span></button>
+          <button class="btn-icon del" onclick="deleteExp(${exp.id})">${icon('trash')}<span>Delete</span></button>
         </div>
       `;
       container.appendChild(card);
@@ -478,14 +485,14 @@
       card.innerHTML = `
         <div class="admin-card-main">
           <div class="admin-card-title">
-            <span>${sk.icon || '⚡'}</span>
-            <span>${sk.category}</span>
+            <span class="admin-ico">${icon(sk.icon) || icon('server')}</span>
+            <span>${esc(sk.category)}</span>
           </div>
           <div class="admin-card-tags">${chipsHtml}</div>
         </div>
         <div class="admin-card-actions">
-          <button class="btn-icon" onclick="editSkill(${sk.id})">✏️ Edit</button>
-          <button class="btn-icon del" onclick="deleteSkill(${sk.id})">🗑️ Delete</button>
+          <button class="btn-icon" onclick="editSkill(${sk.id})">${icon('edit')}<span>Edit</span></button>
+          <button class="btn-icon del" onclick="deleteSkill(${sk.id})">${icon('trash')}<span>Delete</span></button>
         </div>
       `;
       container.appendChild(card);
@@ -503,13 +510,16 @@
       if (sk) {
         document.getElementById('skill-id').value = sk.id;
         document.getElementById('skill-category').value = sk.category || '';
-        document.getElementById('skill-icon').value = sk.icon || '⚡';
+        document.getElementById('skill-icon').value = ICONS[sk.icon] ? sk.icon : 'server';
+        document.getElementById('skill-icon').dispatchEvent(new Event('change'));
         document.getElementById('skill-items').value = (sk.skills || []).join(', ');
         document.getElementById('skill-is-wide').checked = !!sk.is_wide;
         document.getElementById('skill-sort').value = sk.sort_order || 0;
       }
     } else {
       document.getElementById('skill-modal-title').textContent = 'Add Skill Group';
+      document.getElementById('skill-icon').value = 'server';
+      document.getElementById('skill-icon').dispatchEvent(new Event('change'));
     }
 
     modal.classList.remove('hidden');
@@ -586,14 +596,14 @@
       card.innerHTML = `
         <div class="admin-card-main">
           <div class="admin-card-title">
-            <span>${cert.title}</span>
-            <span class="badge" style="background:rgba(167, 139, 250, 0.2); color:#a78bfa">${cert.period_badge || '✓'}</span>
+            <span>${esc(cert.title)}</span>
+            <span class="badge" style="background:rgba(167, 139, 250, 0.2); color:#a78bfa">${esc(cert.period_badge || 'Verify')}</span>
           </div>
-          ${cert.verify_url ? `<a href="${cert.verify_url}" target="_blank" class="mono" style="color:#38bdf8; font-size:0.85rem">${cert.verify_url}</a>` : ''}
+          ${cert.verify_url ? `<a href="${esc(cert.verify_url)}" target="_blank" rel="noopener noreferrer" class="mono" style="color:#38bdf8; font-size:0.85rem">${esc(cert.verify_url)}</a>` : ''}
         </div>
         <div class="admin-card-actions">
-          <button class="btn-icon" onclick="editCert(${cert.id})">✏️ Edit</button>
-          <button class="btn-icon del" onclick="deleteCert(${cert.id})">🗑️ Delete</button>
+          <button class="btn-icon" onclick="editCert(${cert.id})">${icon('edit')}<span>Edit</span></button>
+          <button class="btn-icon del" onclick="deleteCert(${cert.id})">${icon('trash')}<span>Delete</span></button>
         </div>
       `;
       container.appendChild(card);
@@ -767,17 +777,17 @@
         card.innerHTML = `
           <div class="admin-card-main">
             <div class="admin-card-title">
-              <span>${msg.name || 'Anonymous'}</span>
-              <span class="mono text-dim" style="font-size:0.85rem">${msg.email}</span>
+              <span>${esc(msg.name || 'Anonymous')}</span>
+              <span class="mono text-dim" style="font-size:0.85rem">${esc(msg.email)}</span>
             </div>
-            <div class="admin-card-subtitle mono">${msg.subject} · <span style="color:#64748b">${dateStr}</span></div>
-            <div class="admin-card-desc" style="white-space:pre-wrap; background:rgba(0,0,0,0.2); padding:12px; border-radius:8px">${msg.message}</div>
+            <div class="admin-card-subtitle mono">${esc(msg.subject)} · <span style="color:#64748b">${esc(dateStr)}</span></div>
+            <div class="admin-card-desc" style="white-space:pre-wrap; background:rgba(0,0,0,0.2); padding:12px; border-radius:8px">${esc(msg.message)}</div>
           </div>
           <div class="admin-card-actions">
             <button class="btn-icon" onclick="toggleMessageRead(${msg.id}, ${!msg.is_read})">
-              ${msg.is_read ? '✉️ Mark Unread' : '👁️ Mark Read'}
+              ${msg.is_read ? icon('mail') + '<span>Mark Unread</span>' : icon('check') + '<span>Mark Read</span>'}
             </button>
-            <button class="btn-icon del" onclick="deleteMessage(${msg.id})">🗑️ Delete</button>
+            <button class="btn-icon del" onclick="deleteMessage(${msg.id})">${icon('trash')}<span>Delete</span></button>
           </div>
         `;
         container.appendChild(card);
@@ -876,11 +886,11 @@
         const dateStr = new Date(v.created_at).toLocaleString('en-IN');
         
         tr.innerHTML = `
-          <td style="padding:12px;" class="mono"><span class="badge" style="background:rgba(56, 189, 248, 0.15); color:#38bdf8">${v.ip_address}</span></td>
-          <td style="padding:12px; color:#cbd5e1; max-width:250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${v.user_agent}">${v.user_agent}</td>
-          <td style="padding:12px;" class="mono">${v.page_path}</td>
-          <td style="padding:12px; color:#94a3b8;" class="mono">${v.referrer || 'Direct'}</td>
-          <td style="padding:12px; color:#64748b;" class="mono">${dateStr}</td>
+          <td style="padding:12px;" class="mono"><span class="badge" style="background:rgba(56, 189, 248, 0.15); color:#38bdf8">${esc(v.ip_address)}</span></td>
+          <td style="padding:12px; color:#cbd5e1; max-width:250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(v.user_agent)}">${esc(v.user_agent)}</td>
+          <td style="padding:12px;" class="mono">${esc(v.page_path)}</td>
+          <td style="padding:12px; color:#94a3b8;" class="mono">${esc(v.referrer || 'Direct')}</td>
+          <td style="padding:12px; color:#64748b;" class="mono">${esc(dateStr)}</td>
         `;
         container.appendChild(tr);
       });
@@ -895,16 +905,27 @@
     if (!input) return;
     if (input.type === 'password') {
       input.type = 'text';
-      btn.textContent = '🙈';
+      btn.innerHTML = icon('eyeOff');
+      btn.setAttribute('aria-label', 'Hide password');
       btn.classList.add('active');
     } else {
       input.type = 'password';
-      btn.textContent = '👁️';
+      btn.innerHTML = icon('eye');
+      btn.setAttribute('aria-label', 'Show password');
       btn.classList.remove('active');
     }
   };
 
   function setupEventListeners() {
+    ['proj-glyph', 'skill-icon'].forEach((id) => {
+      const sel = document.getElementById(id);
+      const prev = document.getElementById(id + '-preview');
+      if (!sel || !prev) return;
+      const draw = () => { prev.innerHTML = icon(sel.value); };
+      sel.addEventListener('change', draw);
+      draw();
+    });
+
     // Backdrop click close modals
     document.querySelectorAll('.modal-overlay').forEach(overlay => {
       overlay.addEventListener('click', (e) => {

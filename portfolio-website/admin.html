@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard — Yash Agrawal Portfolio</title>
-  
+
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23a78bfa'/><stop offset='1' stop-color='%2322d3ee'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23070714'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='url(%23g)' text-anchor='middle'>Y.</text></svg>">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,7 +42,7 @@
           <label class="mono">Admin Password</label>
           <div style="position: relative;">
             <input type="password" id="login-password" class="glass-input" placeholder="••••••••" required autocomplete="current-password" style="padding-right: 44px;">
-            <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('login-password', this)" aria-label="Show password">👁️</button>
+            <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('login-password', this)" aria-label="Show password" data-icon="eye"></button>
           </div>
         </div>
         <div class="login-error" id="login-error"></div>
@@ -75,34 +78,34 @@
       <aside class="admin-sidebar glass-card">
         <nav class="sidebar-menu">
           <button class="menu-item active" data-tab="tab-overview">
-            <span class="icon">📊</span> Overview
+            <span class="icon" data-icon="grid"></span> Overview
           </button>
           <button class="menu-item" data-tab="tab-profile">
-            <span class="icon">👤</span> Hero & Profile
+            <span class="icon" data-icon="user"></span> Hero &amp; Profile
           </button>
           <button class="menu-item" data-tab="tab-projects">
-            <span class="icon">🚀</span> Projects
+            <span class="icon" data-icon="folder"></span> Projects
           </button>
           <button class="menu-item" data-tab="tab-experience">
-            <span class="icon">💼</span> Experience & Edu
+            <span class="icon" data-icon="briefcase"></span> Experience &amp; Edu
           </button>
           <button class="menu-item" data-tab="tab-skills">
-            <span class="icon">🧠</span> Skills & Arsenal
+            <span class="icon" data-icon="chip"></span> Skills &amp; Arsenal
           </button>
           <button class="menu-item" data-tab="tab-certs">
-            <span class="icon">📜</span> Certifications
+            <span class="icon" data-icon="award"></span> Certifications
           </button>
           <button class="menu-item" data-tab="tab-resume">
-            <span class="icon">📄</span> Resume Manager
+            <span class="icon" data-icon="file"></span> Resume Manager
           </button>
           <button class="menu-item" data-tab="tab-messages">
-            <span class="icon">📬</span> Messages <span class="badge hidden" id="unread-count-badge">0</span>
+            <span class="icon" data-icon="inbox"></span> Messages <span class="badge hidden" id="unread-count-badge">0</span>
           </button>
           <button class="menu-item" data-tab="tab-analytics">
-            <span class="icon">📈</span> Visitor Traffic
+            <span class="icon" data-icon="trend"></span> Visitor Traffic
           </button>
           <button class="menu-item" data-tab="tab-settings">
-            <span class="icon">🔐</span> Security Settings
+            <span class="icon" data-icon="lock"></span> Security Settings
           </button>
         </nav>
       </aside>
@@ -119,22 +122,22 @@
 
           <div class="stats-grid">
             <div class="glass-card stat-card">
-              <span class="stat-icon">🚀</span>
+              <span class="stat-icon" data-icon="folder"></span>
               <div class="stat-val grad-text mono" id="stat-projects-count">0</div>
               <div class="stat-lbl mono">Projects Published</div>
             </div>
             <div class="glass-card stat-card">
-              <span class="stat-icon">💼</span>
+              <span class="stat-icon" data-icon="briefcase"></span>
               <div class="stat-val grad-text mono" id="stat-exp-count">0</div>
               <div class="stat-lbl mono">Timeline Entries</div>
             </div>
             <div class="glass-card stat-card">
-              <span class="stat-icon">📜</span>
+              <span class="stat-icon" data-icon="award"></span>
               <div class="stat-val grad-text mono" id="stat-certs-count">0</div>
               <div class="stat-lbl mono">Certifications</div>
             </div>
             <div class="glass-card stat-card">
-              <span class="stat-icon">📬</span>
+              <span class="stat-icon" data-icon="inbox"></span>
               <div class="stat-val grad-text mono" id="stat-msgs-count">0</div>
               <div class="stat-lbl mono">Contact Messages</div>
             </div>
@@ -153,7 +156,7 @@
                 <span>+ Add Certification</span>
               </button>
               <button class="btn-grad btn-sm" onclick="switchTab('tab-resume');">
-                <span>📄 Upload Resume PDF</span>
+                <span class="btn-ico" data-icon="upload"></span><span>Upload Resume PDF</span>
               </button>
             </div>
           </div>
@@ -356,21 +359,21 @@
               <label class="mono">Current Password</label>
               <div style="position: relative;">
                 <input type="password" id="pass-current" class="glass-input" required autocomplete="current-password" style="padding-right: 44px;">
-                <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('pass-current', this)" aria-label="Show password">👁️</button>
+                <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('pass-current', this)" aria-label="Show password" data-icon="eye"></button>
               </div>
             </div>
             <div class="form-group">
               <label class="mono">New Password</label>
               <div style="position: relative;">
                 <input type="password" id="pass-new" class="glass-input" required autocomplete="new-password" style="padding-right: 44px;">
-                <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('pass-new', this)" aria-label="Show password">👁️</button>
+                <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('pass-new', this)" aria-label="Show password" data-icon="eye"></button>
               </div>
             </div>
             <div class="form-group">
               <label class="mono">Confirm New Password</label>
               <div style="position: relative;">
                 <input type="password" id="pass-confirm" class="glass-input" required autocomplete="new-password" style="padding-right: 44px;">
-                <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('pass-confirm', this)" aria-label="Show password">👁️</button>
+                <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('pass-confirm', this)" aria-label="Show password" data-icon="eye"></button>
               </div>
             </div>
             <button type="submit" class="btn-grad">
@@ -388,14 +391,14 @@
 
           <div class="overview-grid" style="margin-bottom: 24px;">
             <div class="stat-card glass-card">
-              <span class="stat-icon">👁️</span>
+              <span class="stat-icon" data-icon="eye"></span>
               <div class="stat-info">
                 <span class="stat-num grad-text" id="stat-visits-count">0</span>
                 <span class="stat-label mono">Total Page Views</span>
               </div>
             </div>
             <div class="stat-card glass-card">
-              <span class="stat-icon">🌐</span>
+              <span class="stat-icon" data-icon="globe"></span>
               <div class="stat-info">
                 <span class="stat-num grad-text" id="stat-unique-count">0</span>
                 <span class="stat-label mono">Unique Visitor IPs</span>
@@ -435,7 +438,7 @@
     <div class="modal-card glass-card spotlight">
       <div class="modal-header">
         <h3 id="project-modal-title">Add Project</h3>
-        <button class="modal-close" onclick="closeProjectModal()">✕</button>
+        <button class="modal-close" type="button" aria-label="Close" data-icon="close" onclick="closeProjectModal()"></button>
       </div>
       <form id="project-form">
         <input type="hidden" id="proj-id">
@@ -482,8 +485,22 @@
             <input type="text" id="proj-gradient" class="glass-input" value="linear-gradient(135deg, #a78bfa, #22d3ee)">
           </div>
           <div class="form-group">
-            <label class="mono">Icon Glyph</label>
-            <input type="text" id="proj-glyph" class="glass-input" value="⛁">
+            <label class="mono">Icon</label>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <select id="proj-glyph" class="glass-input">
+                <option value="layout">layout (dashboard / web app)</option>
+                <option value="pulse">pulse (medical / health)</option>
+                <option value="shield">shield (security)</option>
+                <option value="search">search (scraping / search)</option>
+                <option value="trend">trend (prediction / analytics)</option>
+                <option value="chip">chip (AI / ML)</option>
+                <option value="database">database (data)</option>
+                <option value="server">server (backend)</option>
+                <option value="cloud">cloud (cloud / DevOps)</option>
+                <option value="terminal">terminal (code / CLI)</option>
+              </select>
+              <span class="icon-preview" id="proj-glyph-preview"></span>
+            </div>
           </div>
         </div>
 
@@ -510,7 +527,7 @@
     <div class="modal-card glass-card spotlight">
       <div class="modal-header">
         <h3 id="exp-modal-title">Add Experience Entry</h3>
-        <button class="modal-close" onclick="closeExpModal()">✕</button>
+        <button class="modal-close" type="button" aria-label="Close" data-icon="close" onclick="closeExpModal()"></button>
       </div>
       <form id="exp-form">
         <input type="hidden" id="exp-id">
@@ -562,7 +579,7 @@
     <div class="modal-card glass-card spotlight">
       <div class="modal-header">
         <h3 id="cert-modal-title">Add Certification</h3>
-        <button class="modal-close" onclick="closeCertModal()">✕</button>
+        <button class="modal-close" type="button" aria-label="Close" data-icon="close" onclick="closeCertModal()"></button>
       </div>
       <form id="cert-form">
         <input type="hidden" id="cert-id">
@@ -597,7 +614,7 @@
     <div class="modal-card glass-card spotlight">
       <div class="modal-header">
         <h3 id="skill-modal-title">Add Skill Group</h3>
-        <button class="modal-close" onclick="closeSkillModal()">✕</button>
+        <button class="modal-close" type="button" aria-label="Close" data-icon="close" onclick="closeSkillModal()"></button>
       </div>
       <form id="skill-form">
         <input type="hidden" id="skill-id">
@@ -607,8 +624,22 @@
             <input type="text" id="skill-category" class="glass-input" required placeholder="Backend / Data Infra">
           </div>
           <div class="form-group">
-            <label class="mono">Category Icon Glyph</label>
-            <input type="text" id="skill-icon" class="glass-input" value="⚡">
+            <label class="mono">Category Icon</label>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <select id="skill-icon" class="glass-input">
+                <option value="terminal">terminal (code / languages)</option>
+                <option value="server">server (backend / distributed)</option>
+                <option value="chip">chip (AI / ML)</option>
+                <option value="database">database (databases / data)</option>
+                <option value="cloud">cloud (cloud / DevOps)</option>
+                <option value="layout">layout (dashboard / web app)</option>
+                <option value="pulse">pulse (medical / health)</option>
+                <option value="shield">shield (security)</option>
+                <option value="search">search (scraping / search)</option>
+                <option value="trend">trend (prediction / analytics)</option>
+              </select>
+              <span class="icon-preview" id="skill-icon-preview"></span>
+            </div>
           </div>
         </div>
         <div class="form-group">
@@ -632,6 +663,7 @@
     </div>
   </div>
 
+  <script src="icons.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

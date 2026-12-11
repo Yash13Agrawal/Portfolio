@@ -51,16 +51,16 @@ async function seedMemoryData() {
     id: 1,
     name: 'Yash Agrawal',
     role: 'Software Engineer',
-    hero_desc: 'Turning raw, messy inputs into autonomous production systems. Building distributed web infrastructure, multimodal document intelligence, and automated ML pipelines at Nervesparks.',
-    rotator: ["distributed data platforms", "autonomous ML pipelines", "multimodal AI systems", "scalable backend services"],
-    location: 'Noida, India',
+    hero_desc: 'I build distributed scraping platforms, document and CAD intelligence pipelines, and automated ML systems, combining backend engineering with applied AI in production.',
+    rotator: ["distributed data platforms", "automated ML pipelines", "multimodal AI systems", "scalable backend services"],
+    location: 'Delhi, India',
     email: 'yashagrawal13032004@gmail.com',
     phone: '+91 91930 65160',
     github: 'https://github.com/Yash13Agrawal',
     linkedin: 'https://linkedin.com/in/yash4grawal',
     metrics: [],
-    about_lede: 'Turning raw, messy inputs into autonomous production systems.',
-    about_body: 'Software Engineer at Nervesparks India Private Limited (promoted from Associate Data Administrator in Oct 2026). I build scalable FastAPI backends, distributed scraping platforms, multimodal document intelligence pipelines, and automated ML systems.'
+    about_lede: 'Turning messy real-world data into production systems that hold up.',
+    about_body: 'Software Engineer at Nervesparks India Pvt. Ltd. (promoted from Associate Data Administrator in Oct 2026). I build scalable FastAPI backends, distributed scraping platforms, multimodal document intelligence pipelines, and automated ML systems.'
   };
 
   memoryStore.projects = [
@@ -74,7 +74,7 @@ async function seedMemoryData() {
       link_url: "https://github.com/Yash13Agrawal/Portfolio",
       link_label: "github ↗",
       card_gradient: "linear-gradient(135deg, #a78bfa, #22d3ee)",
-      glyph: "⚡",
+      glyph: "layout",
       is_feature: true,
       sort_order: 1
     },
@@ -87,8 +87,8 @@ async function seedMemoryData() {
       arch_nodes: [],
       link_url: "https://github.com/Yash13Agrawal",
       link_label: "github ↗",
-      card_gradient: "linear-gradient(135deg, #22d3ee, #34d399)",
-      glyph: "⌬",
+      card_gradient: "linear-gradient(135deg, #a78bfa, #22d3ee)",
+      glyph: "pulse",
       is_feature: false,
       sort_order: 2
     },
@@ -101,8 +101,8 @@ async function seedMemoryData() {
       arch_nodes: [],
       link_url: "https://github.com/Yash13Agrawal/Phishing-Website-Detection-Using-Machine-Learning",
       link_label: "github ↗",
-      card_gradient: "linear-gradient(135deg, #f87171, #f472b6)",
-      glyph: "⛨",
+      card_gradient: "linear-gradient(135deg, #a78bfa, #22d3ee)",
+      glyph: "shield",
       is_feature: false,
       sort_order: 3
     },
@@ -115,8 +115,8 @@ async function seedMemoryData() {
       arch_nodes: [],
       link_url: "https://github.com/Yash13Agrawal/Myntra-Review-Scraper",
       link_label: "github ↗",
-      card_gradient: "linear-gradient(135deg, #fbbf24, #f87171)",
-      glyph: "⌘",
+      card_gradient: "linear-gradient(135deg, #a78bfa, #22d3ee)",
+      glyph: "search",
       is_feature: false,
       sort_order: 4
     },
@@ -129,8 +129,8 @@ async function seedMemoryData() {
       arch_nodes: [],
       link_url: "https://github.com/Yash13Agrawal",
       link_label: "github ↗",
-      card_gradient: "linear-gradient(135deg, #34d399, #22d3ee)",
-      glyph: "✦",
+      card_gradient: "linear-gradient(135deg, #a78bfa, #22d3ee)",
+      glyph: "trend",
       is_feature: false,
       sort_order: 5
     }
@@ -140,12 +140,12 @@ async function seedMemoryData() {
     {
       id: 1,
       title: "Software Engineer",
-      org: "Nervesparks India Private Limited · Delhi",
-      period: "Oct 2026 — Present · Associate Data Administrator (Jan 2026 — Sep 2026)",
+      org: "Nervesparks India Pvt. Ltd. · Delhi",
+      period: "Oct 2026 — Present · previously Associate Data Administrator (Jan — Sep 2026)",
       bullets: [
-        "Distributed Web Scraping & Anti-Bot Platform :: Architected an event-driven scraping platform with FastAPI, Apache Kafka, Redis, and an Nginx gateway supporting REST, WebSocket, and SSE streaming. Built a 3-tier fetch escalation ladder (TLS-spoofed HTTP, anti-bot evasion, and a load-balanced headless browser pool) with weighted proxy rotation, domain difficulty intelligence, WASM offload, meta-search lookup, and optional LLM structured JSON parsing (~1.2s turnaround). :: FastAPI, Kafka, Redis, Nginx, Playwright, PostgreSQL",
-        "Automated ML & Conversational Analytics Platform :: Engineered a modular FastAPI AutoML monolith backed by per-tenant PostgreSQL canonical schemas, Redis job queues, and MongoDB run logs. Implemented a multi-stage pipeline covering profiling, rules → statistics → LLM semantic understanding with human-in-the-loop review, SHA-256 PII tokenization, 7 ML use cases (XGBoost, CatBoost, Prophet, SARIMAX, scikit-learn, lifelines), Optuna tuning, ONNX export, and grounded natural-language data/ML chat inference. :: FastAPI, PostgreSQL, Redis, XGBoost, CatBoost, Optuna, ONNX",
-        "Multimodal Document & CAD Intelligence Pipeline :: Built an asynchronous FastAPI and Celery extraction pipeline processing PDFs, Office documents, emails, images, audio/video (ffmpeg), and vector CAD drawing sheets (pdfplumber, pypdfium2, OpenCV). Implemented verified field extraction with source quotes, industry-ontology entity/relationship graphs, CAD zone mapping and legend symbol counting, room-area/pipe tracing, and persistent human-in-the-loop review workflows. :: FastAPI, Celery, Redis, OpenCV, pdfplumber, Gemini AI"
+        "Adaptive Web Data Acquisition Platform :: Architected a 10-service scraping platform on <strong>FastAPI</strong> behind an <strong>Nginx</strong> gateway, serving REST, gRPC streaming, WebSocket and SSE clients. Jobs run on an arq/Redis queue while <strong>Apache Kafka</strong> streams results to clients in real time. A 3-tier fetch escalation (curl_cffi HTTP, stealth headless browser, challenge-solving browser with residential proxy) is seeded by per-domain difficulty data in PostgreSQL and success/latency-weighted proxy routing. Added Gemini-powered structured JSON extraction (skipped when a page already exposes JSON-LD) and a Rust-to-WebAssembly parsing module offloaded to browser workers. :: FastAPI, Kafka, Redis, PostgreSQL, gRPC, Nginx, Patchright, Rust/WASM, Gemini",
+        "Automated ML & Conversational Analytics Platform :: Engineered a modular <strong>FastAPI AutoML platform</strong> (59 endpoints) on per-tenant PostgreSQL schemas, a crash-safe Redis job queue with Postgres-backed leases and heartbeats, and MongoDB run logs. Data passes through rules, statistics and then LLM column understanding with human-in-the-loop approval, salted SHA-256 PII tokenization and drift detection. Automates <strong>7 ML use cases</strong> (forecasting, regression, classification, clustering, anomaly detection, risk scoring, survival analysis) with Optuna tuning, leakage checks, baseline quality gates and ONNX export, plus natural-language chat over data and trained models. Covered by ~2,000 automated tests. :: FastAPI, PostgreSQL, Redis, MongoDB, XGBoost, CatBoost, Prophet, Optuna, ONNX",
+        "Multimodal Document & CAD Intelligence Pipeline :: Built an asynchronous <strong>FastAPI + Celery/Redis</strong> pipeline that extracts structured data from PDFs, Office files, EML emails, images, audio/video (ffmpeg) and vector <strong>CAD drawing sheets</strong> (pdfplumber, pypdfium2, OpenCV) across 20 schema-defined document types. Every extracted value carries a verified source quote (~100% grounded entities on internal evaluation sets). Entity and relationship graphs come from 9 industry ontology packs; drawings get zone mapping, legend symbol counting, room-area detection and line-traced pipe-link checks. Reviewer decisions persist across re-uploads; shipped through GitHub Actions CI/CD to systemd and Nginx. :: FastAPI, Celery, Redis, OpenCV, pdfplumber, Gemini, GCP, React"
       ],
       type: "work",
       sort_order: 1
@@ -212,7 +212,7 @@ async function seedMemoryData() {
     {
       id: 1,
       category: "Languages",
-      icon: "⌨",
+      icon: "terminal",
       skills: ["Python", "SQL", "Java", "JavaScript"],
       is_wide: false,
       sort_order: 1
@@ -220,7 +220,7 @@ async function seedMemoryData() {
     {
       id: 2,
       category: "Backend & Distributed Systems",
-      icon: "⚡",
+      icon: "server",
       skills: ["FastAPI", "Express.js", "Apache Kafka", "Redis", "Celery", "Nginx", "REST / WebSocket / SSE"],
       is_wide: false,
       sort_order: 2
@@ -228,7 +228,7 @@ async function seedMemoryData() {
     {
       id: 3,
       category: "AI, ML & Document Intelligence",
-      icon: "🧠",
+      icon: "chip",
       skills: ["scikit-learn", "XGBoost", "CatBoost", "Prophet", "TensorFlow / Keras", "OpenCV", "Google Gemini API", "Optuna", "ONNX"],
       is_wide: false,
       sort_order: 3
@@ -236,15 +236,15 @@ async function seedMemoryData() {
     {
       id: 4,
       category: "Databases & Scraping",
-      icon: "⛁",
-      skills: ["PostgreSQL", "MongoDB", "MySQL", "Parquet / PyArrow", "Playwright / Scrapling", "curl-cffi", "Selenium"],
+      icon: "database",
+      skills: ["PostgreSQL", "MongoDB", "MySQL", "Parquet / PyArrow", "Patchright / Scrapling", "curl_cffi", "Selenium"],
       is_wide: false,
       sort_order: 4
     },
     {
       id: 5,
       category: "DevOps & Cloud",
-      icon: "🚀",
+      icon: "cloud",
       skills: ["Docker", "Docker Compose", "Git / GitHub", "Vercel", "Google Cloud Storage", "Oracle Cloud Infrastructure"],
       is_wide: true,
       sort_order: 5
@@ -513,7 +513,7 @@ async function initDb() {
       CREATE TABLE IF NOT EXISTS skills (
         id SERIAL PRIMARY KEY,
         category VARCHAR(100) NOT NULL,
-        icon VARCHAR(20) DEFAULT '⚡',
+        icon VARCHAR(20) DEFAULT 'server',
         skills JSONB NOT NULL,
         is_wide BOOLEAN DEFAULT FALSE,
         sort_order INT DEFAULT 0
@@ -523,7 +523,7 @@ async function initDb() {
       CREATE TABLE IF NOT EXISTS certs (
         id SERIAL PRIMARY KEY,
         title VARCHAR(250) NOT NULL,
-        period_badge VARCHAR(50) DEFAULT '✓',
+        period_badge VARCHAR(50) DEFAULT 'Verify',
         verify_url TEXT,
         sort_order INT DEFAULT 0
       );

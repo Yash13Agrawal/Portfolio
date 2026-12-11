@@ -652,3 +652,22 @@
 .pass-toggle.active {
   opacity: 0.9;
 }
+
+/* SVG icons */
+.ico { width: 18px; height: 18px; flex-shrink: 0; display: block; }
+.icon, .stat-icon, .btn-ico, .admin-ico, .toast-ico { display: inline-flex; align-items: center; justify-content: center; }
+.stat-icon, .admin-ico, .icon-preview { color: var(--violet); }
+.stat-icon .ico { width: 28px; height: 28px; }
+.btn-ico .ico, .toast-ico .ico { width: 16px; height: 16px; }
+.btn-icon { display: inline-flex; align-items: center; gap: 6px; }
+.btn-icon .ico { width: 15px; height: 15px; }
+.pass-toggle, .modal-close { display: inline-flex; align-items: center; justify-content: center; }
+.modal-close .ico { width: 20px; height: 20px; }
+.toast.success .toast-ico { color: #34d399; }
+.toast:not(.success) .toast-ico { color: #f87171; }
+.icon-preview {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 42px; height: 42px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.icon-preview .ico { width: 22px; height: 22px; }

@@ -1142,3 +1142,67 @@ body.loading .hero-word { animation-play-state: paused; }
   .hero-word { transform: none; animation: none; }
   .aurora-blob { animation: none; }
 }
+
+/* SVG icons */
+.ico { width: 20px; height: 20px; flex-shrink: 0; display: block; }
+.skill-cat-icon { color: var(--violet); }
+.skill-cat-icon .ico { width: 19px; height: 19px; }
+.work-glyph .ico { width: 28px; height: 28px; }
+.proj-modal-close { display: inline-flex; align-items: center; justify-content: center; }
+.proj-modal-close .ico { width: 16px; height: 16px; }
+
+/* Education university logos */
+.edu-logo {
+  width: 44px; height: 44px; object-fit: contain;
+  background: #fff; border-radius: 12px; padding: 5px;
+}
+
+/* ===== Design refresh: palette, type scale, readability ===== */
+:root {
+  /* Palette: violet = primary, cyan = secondary, pink only inside the name */
+  --ink-faint: #7c83ad;                                   /* was #565d85 (3.1:1) -> 5.4:1 */
+  --grad: linear-gradient(90deg, #a78bfa, #22d3ee);       /* was 3 colours */
+  --grad-name: linear-gradient(90deg, #a78bfa, #22d3ee, #f472b6, #a78bfa);
+
+  /* Type scale: 5 sizes */
+  --fs-label: 0.78rem;   /* 12.5px: mono labels, pills, tags */
+  --fs-small: 0.875rem;  /* 14px: chips, contact meta */
+  --fs-body: 1rem;       /* 16px: all descriptions */
+  --fs-h4: 1.125rem;     /* 18px: system cards, skill / edu card headings */
+  --fs-h3: 1.375rem;     /* 22px: timeline role heading */
+}
+
+body { font-weight: 400; }
+
+.hero-badge, .hero-loc, .hero-scroll, .section-tag, .nav-resume, .nav-cta,
+.work-year, .work-tags span, .work-link, .work-arch, .filter-pill,
+.tl-when, .tl-promo, .exp-sys-num, .exp-sys-tags span,
+.cert .mono, .contact-meta-label, .footer, .preloader-status {
+  font-size: var(--fs-label);
+}
+
+.hero-credentials, .work-desc, .exp-sys-card p, .edu-desc,
+.tl-card li, .cert, .proj-modal-desc, .contact-sub {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+}
+.skill-chips span, .contact-meta > div { font-size: var(--fs-small); }
+
+/* Syne stays for big display text; small headings use Space Grotesk */
+.exp-sys-card h4, .edu-card h3, .skill-cat, .bento-card h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-h4);
+  letter-spacing: 0;
+}
+.tl-card h3 { font-size: var(--fs-h3); }
+
+/* Gradient only on the name and "TALK."; section titles get a solid violet accent word */
+.hero-name .grad-text-animated,
+.contact-big .grad-text-animated { background-image: var(--grad-name); }
+.section-title .grad-text-animated {
+  background: none;
+  color: var(--violet);
+  -webkit-text-fill-color: var(--violet);
+  animation: none;
+}

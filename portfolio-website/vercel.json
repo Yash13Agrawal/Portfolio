@@ -2,10 +2,10 @@
   "version": 2,
   "functions": {
     "server.js": {
-      "includeFiles": "{index.html,style.css,script.js,admin.html,admin.css,admin.js,Yash_Agrawal_Resume.pdf}"
+      "includeFiles": "{index.html,style.css,script.js,icons.js,admin.html,admin.css,admin.js,Yash_Agrawal_Resume.pdf,assets/logos/**}"
     },
     "api/index.js": {
-      "includeFiles": "{index.html,style.css,script.js,admin.html,admin.css,admin.js,Yash_Agrawal_Resume.pdf}"
+      "includeFiles": "{index.html,style.css,script.js,icons.js,admin.html,admin.css,admin.js,Yash_Agrawal_Resume.pdf,assets/logos/**}"
     }
   },
   "rewrites": [
