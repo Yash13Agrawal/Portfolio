@@ -147,7 +147,8 @@
   /* ---------- Load All Dashboard Data ---------- */
   async function loadDashboardData() {
     try {
-      const res = await fetch('/api/content');
+      const res = await fetch('/api/content', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Portfolio content unavailable');
       portfolioData = await res.json();
 
       renderOverviewStats();
@@ -243,7 +244,7 @@
           <div class="admin-card-title">
             <span class="admin-ico">${icon(proj.glyph) || icon('layout')}</span>
             <span>${esc(proj.title)}</span>
-            ${proj.is_feature ? '<span class="badge" style="background:#a78bfa">Feature</span>' : ''}
+            ${proj.is_feature ? '<span class="badge" style="background:var(--mint)">Feature</span>' : ''}
           </div>
           <div class="admin-card-subtitle mono">${esc(proj.year_org || '')}</div>
           <div class="admin-card-desc">${esc(proj.description)}</div>
@@ -371,7 +372,7 @@
           <div class="admin-card-title">
             <span>${exp.title}</span>
             <span class="mono text-dim" style="font-size:0.9rem">${exp.org}</span>
-            <span class="badge" style="background:${exp.type === 'work' ? '#38bdf8' : '#a78bfa'}">${exp.type}</span>
+            <span class="badge" style="background:${exp.type === 'work' ? 'var(--cyan)' : 'var(--mint)'}">${exp.type}</span>
           </div>
           <div class="admin-card-subtitle mono">${exp.period}</div>
           <ul style="margin:8px 0; padding-left:18px; color:#cbd5e1; font-size:0.9rem">${bulletsHtml}</ul>
@@ -597,9 +598,9 @@
         <div class="admin-card-main">
           <div class="admin-card-title">
             <span>${esc(cert.title)}</span>
-            <span class="badge" style="background:rgba(167, 139, 250, 0.2); color:#a78bfa">${esc(cert.period_badge || 'Verify')}</span>
+            <span class="badge" style="background:rgba(101, 227, 241, 0.2); color:var(--mint)">${esc(cert.period_badge || 'Verify')}</span>
           </div>
-          ${cert.verify_url ? `<a href="${esc(cert.verify_url)}" target="_blank" rel="noopener noreferrer" class="mono" style="color:#38bdf8; font-size:0.85rem">${esc(cert.verify_url)}</a>` : ''}
+          ${cert.verify_url ? `<a href="${esc(cert.verify_url)}" target="_blank" rel="noopener noreferrer" class="mono" style="color:var(--cyan); font-size:0.85rem">${esc(cert.verify_url)}</a>` : ''}
         </div>
         <div class="admin-card-actions">
           <button class="btn-icon" onclick="editCert(${cert.id})">${icon('edit')}<span>Edit</span></button>
@@ -886,7 +887,7 @@
         const dateStr = new Date(v.created_at).toLocaleString('en-IN');
         
         tr.innerHTML = `
-          <td style="padding:12px;" class="mono"><span class="badge" style="background:rgba(56, 189, 248, 0.15); color:#38bdf8">${esc(v.ip_address)}</span></td>
+          <td style="padding:12px;" class="mono"><span class="badge" style="background:rgba(56, 189, 248, 0.15); color:var(--cyan)">${esc(v.ip_address)}</span></td>
           <td style="padding:12px; color:#cbd5e1; max-width:250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(v.user_agent)}">${esc(v.user_agent)}</td>
           <td style="padding:12px;" class="mono">${esc(v.page_path)}</td>
           <td style="padding:12px; color:#94a3b8;" class="mono">${esc(v.referrer || 'Direct')}</td>

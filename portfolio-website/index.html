@@ -94,11 +94,11 @@
     href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=project-review">
   <noscript><style>
     .project-filters, .work-link, .copy-email { display: none; }
     .work-card { cursor: default; }
-    .cursor-dot, .cursor-ring, .hero-scroll { display: none; }
+    .hero-scroll { display: none; }
     .reveal { opacity: 1; transform: none; }
   </style></noscript>
 </head>
@@ -116,10 +116,6 @@
   </div>
   <canvas id="particles" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
-
-  <!-- ===== Custom cursor ===== -->
-  <div class="cursor-dot" id="cursor-dot"></div>
-  <div class="cursor-ring" id="cursor-ring"></div>
 
   <!-- ===== Navigation ===== -->
   <header class="nav" id="nav">
@@ -373,7 +369,7 @@
                   <h4>Distributed web data collection</h4>
                 </div>
                 <div class="exp-sys-body">
-                  <p class="exp-sys-lead">Built a platform with 10 services that collect web data and stream results. Clients can process the first records while the rest of a job runs.</p>
+                  <p class="exp-sys-lead">Built a distributed platform that collects web data and streams results. Clients can process the first records while the rest of a job runs.</p>
                   <ul class="exp-sys-bullets">
                     <li>Used Redis to queue work and Apache Kafka to deliver results to multiple clients.</li>
                     <li>Used each domain’s history to choose how to fetch a page. Pages with structured data skip the model extraction step.</li>
@@ -443,7 +439,7 @@
             <span class="work-year mono glass-pill">2026 · Full-stack</span>
           </div>
           <h3 class="work-title">Portfolio CMS</h3>
-          <p class="work-desc">I use an authenticated dashboard to publish projects, update my résumé and read contact messages. PostgreSQL stores both the site content and the downloadable PDF.</p>
+          <p class="work-desc">I use an authenticated dashboard to publish projects, upload a résumé and read contact messages. PostgreSQL stores site content and uploaded PDFs.</p>
           <div class="work-tags mono"><span>PostgreSQL</span><span>JWT</span><span>Vercel</span></div>
           <div class="work-arch mono"><span class="arch-node">Admin dashboard</span><span class="arch-line"></span><span class="arch-node">Authenticated API</span><span class="arch-line"></span><span class="arch-node">PostgreSQL</span></div>
           <div class="work-actions">
@@ -460,9 +456,9 @@
             <span class="work-year mono glass-pill">Computer vision</span>
           </div>
           <h3 class="work-title">Lung Cancer Detection</h3>
-          <p class="work-desc">Trained a NASNet neural network on more than 10,000 lung CT images. An upload interface lets users inspect the model’s classification for a single image.</p>
-          <div class="work-tags mono"><span>NASNet</span><span>TensorFlow</span><span>Keras</span><span>Medical AI</span></div>
-          <div class="work-arch mono"><span class="arch-node">CT image</span><span class="arch-line"></span><span class="arch-node">Preprocessing</span><span class="arch-line"></span><span class="arch-node">NASNet</span><span class="arch-line"></span><span class="arch-node">Classification</span></div>
+          <p class="work-desc">Used transfer learning with NASNetLarge on a dataset of 326 labeled lung CT images. The notebook resizes images with OpenCV and uses 66 images for validation and evaluation.</p>
+          <div class="work-tags mono"><span>NASNetLarge</span><span>TensorFlow</span><span>Keras</span><span>OpenCV</span></div>
+          <div class="work-arch mono"><span class="arch-node">Lung CT images</span><span class="arch-line"></span><span class="arch-node">OpenCV preprocessing</span><span class="arch-line"></span><span class="arch-node">NASNetLarge</span><span class="arch-line"></span><span class="arch-node">Evaluation</span></div>
           <button class="work-link mono" type="button" aria-haspopup="dialog" aria-label="View details for Lung Cancer Detection">View details →</button>
         </article>
 
@@ -473,9 +469,9 @@
             <span class="work-year mono glass-pill">Machine learning</span>
           </div>
           <h3 class="work-title">Phishing Website Detection</h3>
-          <p class="work-desc">Compared three classifiers on 11,055 website records using 30 URL and page features. A Flask app validates uploaded CSV files and returns a prediction for each row.</p>
+          <p class="work-desc">Compared three classifiers on 11,055 website records with 30 URL and page features. A Flask app accepts a CSV and returns a file with a prediction for each row.</p>
           <div class="work-tags mono"><span>XGBoost</span><span>Flask</span><span>MongoDB</span><span>Docker</span></div>
-          <div class="work-arch mono"><span class="arch-node">CSV upload</span><span class="arch-line"></span><span class="arch-node">Validation</span><span class="arch-line"></span><span class="arch-node">Classification</span><span class="arch-line"></span><span class="arch-node">Predictions</span></div>
+          <div class="work-arch mono"><span class="arch-node">CSV upload</span><span class="arch-line"></span><span class="arch-node">Feature preprocessing</span><span class="arch-line"></span><span class="arch-node">Classification</span><span class="arch-line"></span><span class="arch-node">Prediction CSV</span></div>
           <div class="work-actions">
             <button class="work-link mono" type="button" aria-haspopup="dialog" aria-label="View details for Phishing Website Detection">View details →</button>
             <a class="work-source mono" href="https://github.com/Yash13Agrawal/Phishing-Website-Detection-Using-Machine-Learning" target="_blank" rel="noopener noreferrer"
@@ -490,7 +486,7 @@
             <span class="work-year mono glass-pill">Data collection</span>
           </div>
           <h3 class="work-title">Myntra Review Scraper</h3>
-          <p class="work-desc">Collected product prices, ratings and reviews with Selenium and BeautifulSoup. The dashboard compares prices and shows which products received the highest and lowest ratings.</p>
+          <p class="work-desc">Collected prices, ratings and reviews using Selenium and BeautifulSoup. A Streamlit dashboard uses Plotly to compare average prices and ratings across products.</p>
           <div class="work-tags mono"><span>Selenium</span><span>MongoDB</span><span>Plotly</span><span>Streamlit</span></div>
           <div class="work-arch mono"><span class="arch-node">Product search</span><span class="arch-line"></span><span class="arch-node">Review collection</span><span class="arch-line"></span><span class="arch-node">MongoDB</span><span class="arch-line"></span><span class="arch-node">Dashboard</span></div>
           <div class="work-actions">
@@ -507,9 +503,9 @@
             <span class="work-year mono glass-pill">Regression</span>
           </div>
           <h3 class="work-title">Admission Predictor</h3>
-          <p class="work-desc">Used academic records to estimate a student’s probability of graduate admission. An interactive dashboard shows how predictions vary across academic profiles.</p>
-          <div class="work-tags mono"><span>Python</span><span>scikit-learn</span><span>Regression</span></div>
-          <div class="work-arch mono"><span class="arch-node">Academic records</span><span class="arch-line"></span><span class="arch-node">Feature preparation</span><span class="arch-line"></span><span class="arch-node">Regression</span><span class="arch-line"></span><span class="arch-node">Dashboard</span></div>
+          <p class="work-desc">Trained and evaluated a linear regression model on a 400-record graduate admission dataset using an 80/20 split. A Flask form estimates admission chance from seven inputs, including GRE, TOEFL, CGPA and research experience.</p>
+          <div class="work-tags mono"><span>Python</span><span>scikit-learn</span><span>Linear Regression</span><span>Flask</span></div>
+          <div class="work-arch mono"><span class="arch-node">Applicant inputs</span><span class="arch-line"></span><span class="arch-node">Linear regression</span><span class="arch-line"></span><span class="arch-node">Estimated admission chance</span></div>
           <button class="work-link mono" type="button" aria-haspopup="dialog" aria-label="View details for Admission Predictor">View details →</button>
         </article>
       </div>
@@ -707,7 +703,7 @@
   </div>
 
   <script src="icons.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=project-review"></script>
 </body>
 
 </html>

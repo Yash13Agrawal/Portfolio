@@ -8,7 +8,7 @@ const fs = require('fs');
 const { pool } = require('../db');
 const { sendContactNotification } = require('../mailer');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'yash_portfolio_super_secret_jwt_key_2026';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 // File Upload Configuration (Multer) using Memory Storage
 const storage = multer.memoryStorage();
@@ -19,6 +19,9 @@ const upload = multer({
 
 // Middleware for Authenticating Admin JWT
 function authenticateAdmin(req, res, next) {
+  if (!JWT_SECRET) {
+    return res.status(503).json({ error: 'Admin authentication is unavailable.' });
+  }
   const authHeader = req.headers['authorization'];
   if (!authHeader) {
     return res.status(401).json({ error: 'Access denied. No authentication token provided.' });
@@ -44,6 +47,7 @@ function authenticateAdmin(req, res, next) {
 
 // GET /api/content — Fetch complete portfolio content for frontend
 router.get('/content', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
   try {
     const profileRes = await pool.query('SELECT * FROM profile WHERE id = 1');
     const projectsRes = await pool.query('SELECT * FROM projects ORDER BY sort_order ASC, id DESC');
@@ -167,6 +171,9 @@ router.post('/contact', async (req, res) => {
 
 // POST /api/auth/login
 router.post('/auth/login', async (req, res) => {
+  if (!JWT_SECRET) {
+    return res.status(503).json({ error: 'Admin authentication is unavailable.' });
+  }
   try {
     const { username, password } = req.body;
     const targetUsername = username || process.env.ADMIN_USERNAME || 'Yash_Agrawal';

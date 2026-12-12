@@ -1,12 +1,12 @@
 /* ============================================================
    Yash Agrawal — Admin Panel Stylesheet
-   Glassmorphism · Cyberpunk Neon Accents · Dark Mode
+   Charcoal surfaces and cyan accents
    ============================================================ */
 
 .admin-body {
-  background-color: var(--bg-dark, #070714);
-  color: var(--fg-main, #f1f5f9);
-  font-family: var(--font-main, 'Space Grotesk', sans-serif);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
   min-height: 100vh;
   margin: 0;
   padding: 0;
@@ -17,7 +17,7 @@
 }
 
 .text-dim {
-  color: var(--fg-sub, #94a3b8);
+  color: var(--ink-dim);
 }
 
 .mono {
@@ -157,8 +157,8 @@
 }
 
 .login-foot code {
-  color: #a78bfa;
-  background: rgba(167, 139, 250, 0.1);
+  color: var(--cyan);
+  background: rgba(101, 227, 241, 0.1);
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -192,9 +192,9 @@
 }
 
 .glass-input:focus {
-  border-color: #a78bfa;
+  border-color: var(--cyan);
   background: rgba(255, 255, 255, 0.07);
-  box-shadow: 0 0 15px rgba(167, 139, 250, 0.25);
+  box-shadow: 0 0 15px rgba(101, 227, 241, 0.25);
 }
 
 .file-input {
@@ -219,7 +219,7 @@
 .checkbox-label input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: #a78bfa;
+  accent-color: var(--cyan);
 }
 
 /* --- Main Layout --- */
@@ -236,7 +236,7 @@
   padding: 16px 28px;
   border-radius: 20px;
   margin-bottom: 24px;
-  background: rgba(13, 17, 34, 0.65);
+  background: var(--glass);
 }
 
 .admin-nav-left {
@@ -246,7 +246,7 @@
 }
 
 .admin-title {
-  color: #94a3b8;
+  color: var(--ink-dim);
   font-size: 0.88rem;
   border-left: 1px solid rgba(255, 255, 255, 0.15);
   padding-left: 16px;
@@ -273,7 +273,6 @@
   transition: all 0.2s ease;
   line-height: 1.4;
   box-sizing: border-box;
-  outline: none;
   border: 1px solid transparent;
 }
 
@@ -297,13 +296,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(167, 139, 250, 0.15);
-  color: #c084fc;
+  background: rgba(101, 227, 241, 0.15);
+  color: var(--mint);
   padding: 6px 14px;
   border-radius: 20px;
   font-size: 0.82rem;
   font-weight: 500;
-  border: 1px solid rgba(167, 139, 250, 0.3);
+  border: 1px solid rgba(101, 227, 241, 0.3);
   line-height: 1.4;
   white-space: nowrap;
   box-sizing: border-box;
@@ -325,22 +324,16 @@
 
 .admin-layout {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
-}
-
-@media (max-width: 992px) {
-  .admin-layout {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Sidebar Menu */
 .admin-sidebar {
   padding: 16px;
   border-radius: 20px;
-  background: rgba(13, 17, 34, 0.65);
+  background: var(--glass);
   position: sticky;
   top: 24px;
 }
@@ -357,7 +350,7 @@
   gap: 12px;
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--ink-dim);
   padding: 12px 16px;
   border-radius: 12px;
   font-family: inherit;
@@ -374,9 +367,9 @@
 }
 
 .menu-item.active {
-  background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(34, 211, 238, 0.2));
+  background: linear-gradient(135deg, rgba(101, 227, 241, 0.2), rgba(34, 211, 238, 0.2));
   color: #fff;
-  border: 1px solid rgba(167, 139, 250, 0.3);
+  border: 1px solid rgba(101, 227, 241, 0.3);
   font-weight: 600;
 }
 
@@ -425,7 +418,7 @@
 .form-card {
   padding: 28px;
   border-radius: 20px;
-  background: rgba(13, 17, 34, 0.65);
+  background: var(--glass);
 }
 
 .form-card h3 {
@@ -446,7 +439,7 @@
 .stat-card {
   padding: 24px;
   border-radius: 20px;
-  background: rgba(13, 17, 34, 0.65);
+  background: var(--glass);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -464,14 +457,14 @@
 
 .stat-lbl {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--ink-dim);
   text-transform: uppercase;
 }
 
 .quick-actions-card {
   padding: 28px;
   border-radius: 20px;
-  background: rgba(13, 17, 34, 0.65);
+  background: var(--glass);
 }
 
 .action-buttons {
@@ -483,7 +476,7 @@
 
 /* Admin Item Cards (Projects, Exp, Certs, Skills, Messages) */
 .admin-card {
-  background: rgba(13, 17, 34, 0.65);
+  background: var(--glass);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   padding: 20px;
@@ -496,11 +489,13 @@
 }
 
 .admin-card:hover {
-  border-color: rgba(167, 139, 250, 0.4);
+  border-color: rgba(101, 227, 241, 0.4);
 }
 
 .admin-card-main {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .admin-card-title {
@@ -508,13 +503,14 @@
   font-size: 1.25rem;
   margin: 0 0 6px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
 
 .admin-card-subtitle {
   font-size: 0.85rem;
-  color: #38bdf8;
+  color: var(--cyan);
   margin-bottom: 10px;
 }
 
@@ -533,7 +529,7 @@
 
 .admin-card-tags span {
   background: rgba(255, 255, 255, 0.06);
-  color: #a78bfa;
+  color: var(--cyan);
   font-size: 0.76rem;
   padding: 3px 10px;
   border-radius: 12px;
@@ -586,7 +582,7 @@
   max-width: 680px;
   max-height: 90vh;
   overflow-y: auto;
-  background: #0d1122;
+  background: var(--bg);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 24px;
   padding: 32px;
@@ -608,7 +604,7 @@
 .modal-close {
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: var(--ink-dim);
   font-size: 1.4rem;
   cursor: pointer;
 }
@@ -622,7 +618,7 @@
 
 /* Message Item styling */
 .msg-card.unread {
-  border-left: 4px solid #38bdf8;
+  border-left: 4px solid var(--cyan);
   background: rgba(14, 116, 144, 0.15);
 }
 
@@ -671,3 +667,22 @@
   background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .icon-preview .ico { width: 22px; height: 22px; }
+.admin-main { min-width: 0; }
+
+@media (max-width: 992px) {
+  .admin-layout { grid-template-columns: minmax(0, 1fr); }
+  .admin-sidebar { position: static; }
+  .sidebar-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+}
+
+@media (max-width: 540px) {
+  .admin-dashboard-wrapper { padding: 12px; }
+  .admin-nav, .admin-nav-right { flex-wrap: wrap; gap: 0.65rem; }
+  .admin-nav { padding: 12px 16px; }
+  .admin-title { padding-left: 0.65rem; }
+  .admin-sidebar { padding: 10px; }
+  .menu-item { padding: 0.55rem; }
+  .admin-card { flex-direction: column; padding: 14px; }
+  .admin-card-main { width: 100%; }
+  .admin-card-actions { flex-wrap: wrap; }
+}

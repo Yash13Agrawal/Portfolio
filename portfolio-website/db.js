@@ -43,10 +43,10 @@ const memoryStore = {
 // Seed default fallback memory data
 async function seedMemoryData() {
   const defaultUser = process.env.ADMIN_USERNAME || 'Yash_Agrawal';
-  const defaultPass = process.env.ADMIN_PASSWORD || 'admin123';
-  const hash = await bcrypt.hash(defaultPass, 10);
-
-  memoryStore.users = [{ id: 1, username: defaultUser, password_hash: hash }];
+  const defaultPass = process.env.ADMIN_PASSWORD || '';
+  memoryStore.users = defaultPass
+    ? [{ id: 1, username: defaultUser, password_hash: await bcrypt.hash(defaultPass, 10) }]
+    : [];
 
   memoryStore.profile = {
     id: 1,
@@ -69,7 +69,7 @@ async function seedMemoryData() {
       id: 1,
       title: "Portfolio CMS",
       year_org: "2026 · Full-stack",
-      description: "I use an authenticated dashboard to publish projects, update my résumé and read contact messages. PostgreSQL stores both the site content and the downloadable PDF.",
+      description: "I use an authenticated dashboard to publish projects, upload a résumé and read contact messages. PostgreSQL stores site content and uploaded PDFs.",
       tags: ["PostgreSQL", "JWT", "Vercel"],
       arch_nodes: ["Admin dashboard", "Authenticated API", "PostgreSQL"],
       link_url: "https://github.com/Yash13Agrawal/Portfolio",
@@ -83,9 +83,9 @@ async function seedMemoryData() {
       id: 2,
       title: "Lung Cancer Detection",
       year_org: "Computer vision",
-      description: "Trained a NASNet neural network on more than 10,000 lung CT images. An upload interface lets users inspect the model’s classification for a single image.",
-      tags: ["NASNet", "TensorFlow", "Keras", "Medical AI"],
-      arch_nodes: ["CT image", "Preprocessing", "NASNet", "Classification"],
+      description: "Used transfer learning with NASNetLarge on a dataset of 326 labeled lung CT images. The notebook resizes images with OpenCV and uses 66 images for validation and evaluation.",
+      tags: ["NASNetLarge", "TensorFlow", "Keras", "OpenCV"],
+      arch_nodes: ["Lung CT images", "OpenCV preprocessing", "NASNetLarge", "Evaluation"],
       link_url: "",
       link_label: "",
       card_gradient: "linear-gradient(135deg, #8df5ed, #54d8f4)",
@@ -97,9 +97,9 @@ async function seedMemoryData() {
       id: 3,
       title: "Phishing Website Detection",
       year_org: "Machine learning",
-      description: "Compared three classifiers on 11,055 website records using 30 URL and page features. A Flask app validates uploaded CSV files and returns a prediction for each row.",
+      description: "Compared three classifiers on 11,055 website records with 30 URL and page features. A Flask app accepts a CSV and returns a file with a prediction for each row.",
       tags: ["XGBoost", "Flask", "MongoDB", "Docker"],
-      arch_nodes: ["CSV upload", "Validation", "Classification", "Predictions"],
+      arch_nodes: ["CSV upload", "Feature preprocessing", "Classification", "Prediction CSV"],
       link_url: "https://github.com/Yash13Agrawal/Phishing-Website-Detection-Using-Machine-Learning",
       link_label: "github ↗",
       card_gradient: "linear-gradient(135deg, #8df5ed, #54d8f4)",
@@ -111,7 +111,7 @@ async function seedMemoryData() {
       id: 4,
       title: "Myntra Review Scraper",
       year_org: "Data collection",
-      description: "Collected product prices, ratings and reviews with Selenium and BeautifulSoup. The dashboard compares prices and shows which products received the highest and lowest ratings.",
+      description: "Collected prices, ratings and reviews using Selenium and BeautifulSoup. A Streamlit dashboard uses Plotly to compare average prices and ratings across products.",
       tags: ["Selenium", "MongoDB", "Plotly", "Streamlit"],
       arch_nodes: ["Product search", "Review collection", "MongoDB", "Dashboard"],
       link_url: "https://github.com/Yash13Agrawal/Myntra-Review-Scraper",
@@ -125,9 +125,9 @@ async function seedMemoryData() {
       id: 5,
       title: "Admission Predictor",
       year_org: "Regression",
-      description: "Used academic records to estimate a student’s probability of graduate admission. An interactive dashboard shows how predictions vary across academic profiles.",
-      tags: ["Python", "scikit-learn", "Regression"],
-      arch_nodes: ["Academic records", "Feature preparation", "Regression", "Dashboard"],
+      description: "Trained and evaluated a linear regression model on a 400-record graduate admission dataset using an 80/20 split. A Flask form estimates admission chance from seven inputs, including GRE, TOEFL, CGPA and research experience.",
+      tags: ["Python", "scikit-learn", "Linear Regression", "Flask"],
+      arch_nodes: ["Applicant inputs", "Linear regression", "Estimated admission chance"],
       link_url: "",
       link_label: "",
       card_gradient: "linear-gradient(135deg, #8df5ed, #54d8f4)",
@@ -144,7 +144,7 @@ async function seedMemoryData() {
       org: "Nervesparks India Pvt. Ltd. · Delhi",
       period: "Oct 2026 — Present · previously Associate Data Administrator (Jan — Sep 2026)",
       bullets: [
-        "Distributed web data collection :: <p class=\"exp-sys-lead\">Built a platform with 10 services that collect web data and stream results. Clients can process the first records while the rest of a job runs.</p><ul class=\"exp-sys-bullets\"><li>Used Redis to queue work and Apache Kafka to deliver results to multiple clients.</li><li>Used each domain’s history to choose how to fetch a page. Pages with structured data skip the model extraction step.</li></ul> :: FastAPI, Redis, Apache Kafka, PostgreSQL",
+        "Distributed web data collection :: <p class=\"exp-sys-lead\">Built a distributed platform that collects web data and streams results. Clients can process the first records while the rest of a job runs.</p><ul class=\"exp-sys-bullets\"><li>Used Redis to queue work and Apache Kafka to deliver results to multiple clients.</li><li>Used each domain’s history to choose how to fetch a page. Pages with structured data skip the model extraction step.</li></ul> :: FastAPI, Redis, Apache Kafka, PostgreSQL",
         "Automated machine learning :: <p class=\"exp-sys-lead\">Automated seven machine learning tasks, including forecasting, classification and anomaly detection. Analysts can review column meanings and approve targets before training.</p><ul class=\"exp-sys-bullets\"><li>Used chronological splits for forecasts, tuned models with Optuna and checked results against baselines before export.</li><li>Let analysts ask follow-up questions about the data and model results in plain English.</li></ul> :: Python, FastAPI, Optuna, PostgreSQL",
         "Document and CAD analysis :: <p class=\"exp-sys-lead\">Built an asynchronous pipeline that extracts structured fields from documents and engineering drawings. Reviewers can trace extracted values to the source material.</p><ul class=\"exp-sys-bullets\"><li>Used OpenCV to locate drawing regions and count symbols against the plan legend.</li><li>Saved review decisions so people can resume their work when a file is uploaded again.</li></ul> :: FastAPI, Celery, Redis, OpenCV"
       ],
@@ -481,14 +481,34 @@ async function refreshProjectDefaults(client, defaults) {
       link_label: "github ↗"
     }
   };
+  // The previous refresh also shipped default copy. Migrate either version.
+  const recentlyPublished = {
+    "Lung Cancer Detection": {
+      description: "Trained a NASNet neural network on more than 10,000 lung CT images. An upload interface lets users inspect the model’s classification for a single image.",
+      tags: ["NASNet", "TensorFlow", "Keras", "Medical AI"],
+      arch_nodes: ["CT image", "Preprocessing", "NASNet", "Classification"]
+    },
+    "Admission Predictor": {
+      description: "Used academic records to estimate a student’s probability of graduate admission. An interactive dashboard shows how predictions vary across academic profiles.",
+      tags: ["Python", "scikit-learn", "Regression"],
+      arch_nodes: ["Academic records", "Feature preparation", "Regression", "Dashboard"]
+    },
+    "Phishing Website Detection": {
+      description: "Compared three classifiers on 11,055 website records using 30 URL and page features. A Flask app validates uploaded CSV files and returns a prediction for each row.",
+      arch_nodes: ["CSV upload", "Validation", "Classification", "Predictions"]
+    },
+    "Myntra Review Scraper": {
+      description: "Collected product prices, ratings and reviews with Selenium and BeautifulSoup. The dashboard compares prices and shows which products received the highest and lowest ratings."
+    },
+  };
+  const reviewedDescriptions = {
+    "Portfolio CMS": "I use an authenticated dashboard to publish projects, update my résumé and read contact messages. PostgreSQL stores both the site content and the downloadable PDF.",
+    "Lung Cancer Detection": "Used transfer learning with NASNetLarge to classify 326 labeled lung CT images. The research notebook resizes images with OpenCV and evaluates the two-class model on 66 held-out images.",
+    "Admission Predictor": "Trained a linear regression model on 400 graduate admission records. A Flask form uses seven inputs, including GRE, TOEFL, CGPA and research experience, to estimate an admission chance.",
+  };
   const { rows } = await client.query('SELECT * FROM projects');
-  // Recognize the two retired defaults by their original copy. Leave custom projects alone.
-  const retired = new Map([
-    ["AI Data Analyst Agent", "5b5fc7f0abe3da4d5cb1c37beb6621a3b273016dff5d560fb81c7ac6ca2d284c"],
-    ["Diabetes Prediction", "ed4b34701069f2033752e90902afea4bf9463a9c64010cfebf8ac20cede02e0c"],
-  ]);
-  const retiredRows = rows.filter(row => retired.has(row.title) &&
-    createHash('sha256').update(row.description).digest('hex') === retired.get(row.title));
+  const retiredTitles = new Set(['ai data analyst agent', 'diabetes prediction']);
+  const retiredRows = rows.filter(row => retiredTitles.has(row.title.trim().toLowerCase()));
   if (retiredRows.length) {
     previous['Portfolio CMS'].is_feature = false;
     previous['Portfolio CMS'].sort_order = 4;
@@ -504,8 +524,13 @@ async function refreshProjectDefaults(client, defaults) {
     original.card_gradient = 'linear-gradient(135deg, #a78bfa, #22d3ee)';
     const changes = [];
     const values = [row.id];
-    for (const [key, value] of Object.entries(original)) {
-      if (JSON.stringify(row[key]) !== JSON.stringify(value)) continue;
+    const recent = recentlyPublished[row.title] || {};
+    const fields = new Set([...Object.keys(original), ...Object.keys(recent)]);
+    for (const key of fields) {
+      const value = JSON.stringify(row[key]);
+      const reviewed = key === 'description' && row[key] === reviewedDescriptions[row.title];
+      if (!reviewed && value !== JSON.stringify(original[key]) && value !== JSON.stringify(recent[key])) continue;
+      if (value === JSON.stringify(next[key])) continue;
       values.push(Array.isArray(next[key]) ? JSON.stringify(next[key]) : next[key]);
       changes.push(`${key} = $${values.length}`);
     }
@@ -646,13 +671,13 @@ async function initDb() {
 
     // 1. Seed / Sync users
     const defaultUser = process.env.ADMIN_USERNAME || 'Yash_Agrawal';
-    const defaultPass = process.env.ADMIN_PASSWORD || 'admin123';
+    const defaultPass = process.env.ADMIN_PASSWORD || '';
     const usersCount = await client.query('SELECT COUNT(*) FROM users');
-    if (parseInt(usersCount.rows[0].count) === 0) {
+    if (usersCount.rows[0].count === '0' && defaultPass) {
       const hash = await bcrypt.hash(defaultPass, 10);
       await client.query('INSERT INTO users (username, password_hash) VALUES ($1, $2)', [defaultUser, hash]);
       console.log(`🌱 Seeded default user "${defaultUser}" in PostgreSQL.`);
-    } else {
+    } else if (usersCount.rows[0].count !== '0') {
       await client.query('UPDATE users SET username = $1 WHERE id = (SELECT min(id) FROM users)', [defaultUser]);
       console.log(`👤 Synchronized admin username to "${defaultUser}" in PostgreSQL.`);
     }
@@ -726,14 +751,17 @@ async function initDb() {
       [work.title, work.org]
     );
     const previousWorkHash = '1571b3115e961308380304749cd60ce8d69d457561e24bdd2afdbdddd7898f93';
-    const retiredCardHash = '6ac1ebd87354a7fc64c2be91d89e4ef25ab9a5d9778cec2609655dae32902401';
     for (const row of records.rows) {
       if (!Array.isArray(row.bullets)) continue;
       const original = JSON.stringify(row.bullets);
       const bullets = createHash('sha256').update(original).digest('hex') === previousWorkHash
         ? work.bullets
         : row.bullets.filter(bullet => typeof bullet !== 'string' ||
-          createHash('sha256').update(bullet).digest('hex') !== retiredCardHash);
+          bullet.split(' :: ', 1)[0].trim().toLowerCase() !== 'llm fine-tuning and evaluation')
+          .map(bullet => typeof bullet === 'string'
+            ? bullet.replace('Built a platform with 10 services that collect web data and stream results.',
+              'Built a distributed platform that collects web data and streams results.')
+            : bullet);
       const updated = JSON.stringify(bullets);
       if (updated !== original) {
         await client.query('UPDATE experience SET bullets = $1 WHERE id = $2 AND bullets = $3::jsonb',

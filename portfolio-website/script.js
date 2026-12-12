@@ -6,17 +6,19 @@
 (() => {
   'use strict';
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const prefersReducedMotion = motionPreference.matches;
   const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
-  /* ---------- Neural particle network ---------- */
+  /* ---------- Ambient particle network ---------- */
   const canvas = document.getElementById('particles');
-  if (canvas && !prefersReducedMotion) {
-    const ctx = canvas.getContext('2d');
+  const ctx = canvas?.getContext('2d');
+  if (ctx) {
     const COLORS = ['107, 231, 239', '80, 204, 236', '134, 180, 204'];
     let particles = [];
-    let mouse = { x: -9999, y: -9999 };
     let w, h;
+    let frameId = null;
+    let lastFrame = 0;
 
     function resize() {
       w = canvas.width = window.innerWidth;
@@ -33,28 +35,16 @@
     }
     resize();
     window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
-    window.addEventListener('mouseout', () => { mouse.x = -9999; mouse.y = -9999; });
 
     const LINK_DIST = 130;
-    const MOUSE_DIST = 180;
 
-    (function draw() {
+    function draw(now) {
+      const step = lastFrame ? Math.min((now - lastFrame) / (1000 / 60), 2) : 1;
+      lastFrame = now;
       ctx.clearRect(0, 0, w, h);
 
       for (const p of particles) {
-        // gentle mouse attraction
-        const dxm = mouse.x - p.x, dym = mouse.y - p.y;
-        const dm = Math.hypot(dxm, dym);
-        if (dm < MOUSE_DIST && dm > 0.01) {
-          p.vx += (dxm / dm) * 0.012;
-          p.vy += (dym / dm) * 0.012;
-        }
-        // speed cap
-        const sp = Math.hypot(p.vx, p.vy);
-        if (sp > 0.7) { p.vx *= 0.7 / sp; p.vy *= 0.7 / sp; }
-
-        p.x += p.vx; p.y += p.vy;
+        p.x += p.vx * step; p.y += p.vy * step;
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
 
@@ -80,43 +70,23 @@
         }
       }
 
-      // lines to mouse
-      for (const p of particles) {
-        const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-        if (d < MOUSE_DIST) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(80, 204, 236, ${0.18 * (1 - d / MOUSE_DIST)})`;
-          ctx.lineWidth = 0.7;
-          ctx.stroke();
-        }
+      frameId = requestAnimationFrame(draw);
+    }
+
+    function updateAnimation() {
+      if (document.hidden || motionPreference.matches) {
+        if (frameId !== null) cancelAnimationFrame(frameId);
+        frameId = null;
+        lastFrame = 0;
+        if (motionPreference.matches) ctx.clearRect(0, 0, w, h);
+      } else if (frameId === null) {
+        frameId = requestAnimationFrame(draw);
       }
+    }
 
-      requestAnimationFrame(draw);
-    })();
-  }
-
-  /* ---------- Custom cursor ---------- */
-  if (!isTouch && !prefersReducedMotion) {
-    const dot = document.getElementById('cursor-dot');
-    const ring = document.getElementById('cursor-ring');
-    let mx = -100, my = -100, rx = -100, ry = -100;
-
-    window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
-
-    (function animateCursor() {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
-      dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
-      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-      requestAnimationFrame(animateCursor);
-    })();
-
-    document.querySelectorAll('a, button, [data-cursor="hover"], .skill-chips span, .work-card').forEach((el) => {
-      el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
-      el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
-    });
+    document.addEventListener('visibilitychange', updateAnimation);
+    motionPreference.addEventListener('change', updateAnimation);
+    updateAnimation();
   }
 
   /* ---------- Spotlight cards & 3D tilt helpers ---------- */
@@ -458,7 +428,7 @@
   /* ---------- Dynamic PostgreSQL Backend Integration ---------- */
   async function loadBackendContent() {
     try {
-      const res = await fetch('/api/content');
+      const res = await fetch('/api/content', { cache: 'no-store' });
       if (!res.ok) return; // Fallback to static HTML if offline
       const data = await res.json();
 
@@ -512,7 +482,9 @@
         const grid = document.getElementById('work-grid');
         if (grid) {
           grid.innerHTML = '';
-          data.projects.forEach(proj => {
+          // Older API instances can still return the retired project rows.
+          const retiredTitles = new Set(['ai data analyst agent', 'diabetes prediction']);
+          data.projects.filter(proj => !retiredTitles.has(proj.title.trim().toLowerCase())).forEach(proj => {
             const cat = inferProjectCategory(proj);
             const card = document.createElement('article');
             card.className = `work-card glass-card spotlight tilt ${proj.is_feature ? 'feature' : ''} reveal`;
@@ -582,6 +554,7 @@
             bullets.forEach((b) => {
               if (typeof b === 'string' && b.includes(' :: ')) {
                 const parts = b.split(' :: ');
+                if (parts[0].trim().toLowerCase() === 'llm fine-tuning and evaluation') return;
                 systemCards.push({
                   title: parts[0]?.trim() || '',
                   desc: parts[1]?.trim() || '',

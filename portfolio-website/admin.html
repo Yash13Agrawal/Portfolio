@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0f15">
   <title>Admin Dashboard — Yash Agrawal Portfolio</title>
 
   <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23a78bfa'/><stop offset='1' stop-color='%2322d3ee'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23070714'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='url(%23g)' text-anchor='middle'>Y.</text></svg>">
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2399f6e4'/><stop offset='1' stop-color='%2354d8f4'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%230b0f15'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='url(%23g)' text-anchor='middle'>Y.</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="style.css?v=project-review">
+  <link rel="stylesheet" href="admin.css?v=project-review">
 </head>
 <body class="admin-body">
 
@@ -39,13 +41,13 @@
 
       <form id="login-form">
         <div class="form-group">
-          <label class="mono">Admin Password</label>
+          <label class="mono" for="login-password">Admin password</label>
           <div style="position: relative;">
             <input type="password" id="login-password" class="glass-input" placeholder="••••••••" required autocomplete="current-password" style="padding-right: 44px;">
             <button type="button" class="pass-toggle" onclick="togglePasswordVisibility('login-password', this)" aria-label="Show password" data-icon="eye"></button>
           </div>
         </div>
-        <div class="login-error" id="login-error"></div>
+        <div class="login-error" id="login-error" role="alert"></div>
         <button type="submit" class="btn-grad w-full">
           <span>Log In to Dashboard</span>
           <svg viewBox="0 0 24 24" fill="none"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -407,7 +409,7 @@
           </div>
 
           <div class="glass-card" style="padding: 24px; border-radius: 16px;">
-            <h3 class="mono" style="margin-top:0; color:#a78bfa; font-size:1.1rem; margin-bottom:16px;">// Recent Public Visitors Log</h3>
+            <h3 class="mono" style="margin-top:0; color:var(--cyan); font-size:1.1rem; margin-bottom:16px;">// Recent Public Visitors Log</h3>
             <div style="overflow-x: auto;">
               <table class="admin-table" style="width:100%; border-collapse:collapse; font-size:0.88rem; text-align:left;">
                 <thead>
@@ -664,6 +666,6 @@
   </div>
 
   <script src="icons.js"></script>
-  <script src="admin.js"></script>
+  <script src="admin.js?v=project-review"></script>
 </body>
 </html>
