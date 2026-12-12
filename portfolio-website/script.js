@@ -478,13 +478,13 @@
       }
 
       // Render Projects (Personal & Open Source)
-      if (Array.isArray(data.projects) && data.projects.length > 0) {
+      if (Array.isArray(data.projects)) {
         const grid = document.getElementById('work-grid');
         if (grid) {
           grid.innerHTML = '';
           // Older API instances can still return the retired project rows.
           const retiredTitles = new Set(['ai data analyst agent', 'diabetes prediction']);
-          data.projects.filter(proj => !retiredTitles.has(proj.title.trim().toLowerCase())).forEach(proj => {
+          data.projects.filter(proj => data.contentVersion === 1 || !retiredTitles.has(proj.title.trim().toLowerCase())).forEach(proj => {
             const cat = inferProjectCategory(proj);
             const card = document.createElement('article');
             card.className = `work-card glass-card spotlight tilt ${proj.is_feature ? 'feature' : ''} reveal`;
@@ -536,12 +536,12 @@
       }
 
       // Render Experience (work entries) and Education (education entries)
-      if (Array.isArray(data.experience) && data.experience.length > 0) {
+      if (Array.isArray(data.experience)) {
         const workItems = data.experience.filter(item => (item.type || 'work') !== 'education');
         const eduItems = data.experience.filter(item => item.type === 'education');
 
         const timeline = document.getElementById('timeline-container');
-        if (timeline && workItems.length > 0) {
+        if (timeline) {
           timeline.innerHTML = '';
           workItems.forEach(exp => {
             const item = document.createElement('div');
@@ -554,7 +554,7 @@
             bullets.forEach((b) => {
               if (typeof b === 'string' && b.includes(' :: ')) {
                 const parts = b.split(' :: ');
-                if (parts[0].trim().toLowerCase() === 'llm fine-tuning and evaluation') return;
+                if (data.contentVersion !== 1 && parts[0].trim().toLowerCase() === 'llm fine-tuning and evaluation') return;
                 systemCards.push({
                   title: parts[0]?.trim() || '',
                   desc: parts[1]?.trim() || '',
@@ -610,7 +610,7 @@
         };
 
         const eduGrid = document.getElementById('education-container');
-        if (eduGrid && eduItems.length > 0) {
+        if (eduGrid) {
           eduGrid.innerHTML = '';
           eduItems.forEach((edu) => {
             const card = document.createElement('article');
@@ -633,7 +633,7 @@
       }
 
       // Render Certifications
-      if (Array.isArray(data.certs) && data.certs.length > 0) {
+      if (Array.isArray(data.certs)) {
         const certsList = document.getElementById('certs-container');
         if (certsList) {
           certsList.innerHTML = '';
@@ -655,7 +655,7 @@
       }
 
       // Render Skills
-      if (Array.isArray(data.skills) && data.skills.length > 0) {
+      if (Array.isArray(data.skills)) {
         const skillsGrid = document.getElementById('skills-container');
         if (skillsGrid) {
           skillsGrid.innerHTML = '';

@@ -5,7 +5,7 @@ const bcrypt = require('bcryptjs');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const { pool } = require('../db');
+const { pool, getIsConnected } = require('../db');
 const { sendContactNotification } = require('../mailer');
 
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -17,11 +17,18 @@ const upload = multer({
   limits: { fileSize: 10 * 1024 * 1024 } // 10MB limit
 });
 
-// Middleware for Authenticating Admin JWT
-function authenticateAdmin(req, res, next) {
+function requireAdminService(req, res, next) {
   if (!JWT_SECRET) {
     return res.status(503).json({ error: 'Admin authentication is unavailable.' });
   }
+  if ((process.env.DATABASE_URL || process.env.NODE_ENV === 'production') && !getIsConnected()) {
+    return res.status(503).json({ error: 'PostgreSQL is unavailable. Admin changes require a database connection.' });
+  }
+  next();
+}
+
+// Middleware for Authenticating Admin JWT
+function verifyAdminToken(req, res, next) {
   const authHeader = req.headers['authorization'];
   if (!authHeader) {
     return res.status(401).json({ error: 'Access denied. No authentication token provided.' });
@@ -41,6 +48,8 @@ function authenticateAdmin(req, res, next) {
   }
 }
 
+const authenticateAdmin = [requireAdminService, verifyAdminToken];
+
 /* ============================================================
    PUBLIC ENDPOINTS (No Login / Sign-up Required for Visitors)
    ============================================================ */
@@ -57,6 +66,7 @@ router.get('/content', async (req, res) => {
     const resumeRes = await pool.query('SELECT * FROM resume WHERE id = 1');
 
     res.json({
+      contentVersion: 1,
       profile: profileRes.rows[0] || {},
       projects: projectsRes.rows || [],
       experience: expRes.rows || [],
@@ -170,10 +180,7 @@ router.post('/contact', async (req, res) => {
    ============================================================ */
 
 // POST /api/auth/login
-router.post('/auth/login', async (req, res) => {
-  if (!JWT_SECRET) {
-    return res.status(503).json({ error: 'Admin authentication is unavailable.' });
-  }
+router.post('/auth/login', requireAdminService, async (req, res) => {
   try {
     const { username, password } = req.body;
     const targetUsername = username || process.env.ADMIN_USERNAME || 'Yash_Agrawal';

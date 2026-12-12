@@ -554,11 +554,19 @@ async function refreshProjectDefaults(client, defaults) {
 // Test connection and initialize PostgreSQL or Fallback Mode
 async function initDb() {
   await seedMemoryData();
+  let client;
   try {
-    const client = await pool.connect();
-    isPostgresConnected = true;
-    console.log('✅ Connected to PostgreSQL database.');
-    
+    client = await pool.connect();
+    await client.query('BEGIN');
+    // Serialize schema setup across serverless cold starts.
+    await client.query('SELECT pg_advisory_xact_lock(17385129, 1)');
+    const { rows: [newTables] } = await client.query(`
+      SELECT to_regclass('projects') IS NULL AS projects,
+             to_regclass('experience') IS NULL AS experience,
+             to_regclass('skills') IS NULL AS skills,
+             to_regclass('certs') IS NULL AS certs
+    `);
+
     // Auto Migrations
     await client.query(`
       CREATE TABLE IF NOT EXISTS users (
@@ -666,8 +674,12 @@ async function initDb() {
       );
     `);
 
-    // Auto Seeding if tables are empty
-    console.log('🌱 Checking if database seeding is required...');
+    await client.query('CREATE TABLE IF NOT EXISTS portfolio_migrations (name TEXT PRIMARY KEY)');
+    const refresh = await client.query(
+      'INSERT INTO portfolio_migrations (name) VALUES ($1) ON CONFLICT DO NOTHING',
+      ['portfolio-content-refresh-v1']
+    );
+    const refreshContent = refresh.rowCount === 1;
 
     // 1. Seed / Sync users
     const defaultUser = process.env.ADMIN_USERNAME || 'Yash_Agrawal';
@@ -704,11 +716,9 @@ async function initDb() {
       console.log('🔄 Migrated legacy profile to Software Engineer positioning.');
     }
 
-    // 3. Seed projects & remove proprietary company project cards if present from earlier seed
-    await client.query(`DELETE FROM projects WHERE title IN ('NexusScrape', 'ML Pipeline')`);
-    for (const p of memoryStore.projects) {
-      const exists = await client.query('SELECT 1 FROM projects WHERE title = $1', [p.title]);
-      if (exists.rows.length === 0) {
+    // Seed defaults while creating a table. An empty existing table is an editor choice.
+    if (newTables.projects) {
+      for (const p of memoryStore.projects) {
         await client.query(`
           INSERT INTO projects (title, year_org, description, tags, arch_nodes, link_url, link_label, card_gradient, glyph, is_feature, sort_order)
           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
@@ -719,11 +729,13 @@ async function initDb() {
       }
     }
 
-    await refreshProjectDefaults(client, memoryStore.projects);
+    if (refreshContent) {
+      await client.query(`DELETE FROM projects WHERE title IN ('NexusScrape', 'ML Pipeline')`);
+      await refreshProjectDefaults(client, memoryStore.projects);
+    }
 
     // 4. Seed / Migrate experience
-    const expCount = await client.query('SELECT COUNT(*) FROM experience');
-    if (parseInt(expCount.rows[0].count) === 0) {
+    if (newTables.experience) {
       for (const e of memoryStore.experience) {
         await client.query(`
           INSERT INTO experience (title, org, period, bullets, type, sort_order)
@@ -733,7 +745,7 @@ async function initDb() {
         ]);
       }
       console.log('🌱 Seeded default experience in PostgreSQL.');
-    } else {
+    } else if (refreshContent) {
       const legacyNervesparks = await client.query(`SELECT id FROM experience WHERE title = 'Data Administrator' AND org ILIKE '%Nervesparks%'`);
       if (legacyNervesparks.rows.length > 0) {
         const e = memoryStore.experience[0];
@@ -744,34 +756,35 @@ async function initDb() {
       }
     }
 
-    // Refresh the original entry or remove only the retired card from a later work history.
-    const work = memoryStore.experience[0];
-    const records = await client.query(
-      "SELECT id, bullets FROM experience WHERE title = $1 AND org = $2 AND type = 'work'",
-      [work.title, work.org]
-    );
-    const previousWorkHash = '1571b3115e961308380304749cd60ce8d69d457561e24bdd2afdbdddd7898f93';
-    for (const row of records.rows) {
-      if (!Array.isArray(row.bullets)) continue;
-      const original = JSON.stringify(row.bullets);
-      const bullets = createHash('sha256').update(original).digest('hex') === previousWorkHash
-        ? work.bullets
-        : row.bullets.filter(bullet => typeof bullet !== 'string' ||
-          bullet.split(' :: ', 1)[0].trim().toLowerCase() !== 'llm fine-tuning and evaluation')
-          .map(bullet => typeof bullet === 'string'
-            ? bullet.replace('Built a platform with 10 services that collect web data and stream results.',
-              'Built a distributed platform that collects web data and streams results.')
-            : bullet);
-      const updated = JSON.stringify(bullets);
-      if (updated !== original) {
-        await client.query('UPDATE experience SET bullets = $1 WHERE id = $2 AND bullets = $3::jsonb',
-          [updated, row.id, original]);
+    if (refreshContent) {
+      // Refresh the original entry or remove only the retired card from a later work history.
+      const work = memoryStore.experience[0];
+      const records = await client.query(
+        "SELECT id, bullets FROM experience WHERE title = $1 AND org = $2 AND type = 'work'",
+        [work.title, work.org]
+      );
+      const previousWorkHash = '1571b3115e961308380304749cd60ce8d69d457561e24bdd2afdbdddd7898f93';
+      for (const row of records.rows) {
+        if (!Array.isArray(row.bullets)) continue;
+        const original = JSON.stringify(row.bullets);
+        const bullets = createHash('sha256').update(original).digest('hex') === previousWorkHash
+          ? work.bullets
+          : row.bullets.filter(bullet => typeof bullet !== 'string' ||
+            bullet.split(' :: ', 1)[0].trim().toLowerCase() !== 'llm fine-tuning and evaluation')
+            .map(bullet => typeof bullet === 'string'
+              ? bullet.replace('Built a platform with 10 services that collect web data and stream results.',
+                'Built a distributed platform that collects web data and streams results.')
+              : bullet);
+        const updated = JSON.stringify(bullets);
+        if (updated !== original) {
+          await client.query('UPDATE experience SET bullets = $1 WHERE id = $2 AND bullets = $3::jsonb',
+            [updated, row.id, original]);
+        }
       }
     }
 
     // 5. Seed / Migrate skills
-    const skillsCount = await client.query('SELECT COUNT(*) FROM skills');
-    if (parseInt(skillsCount.rows[0].count) === 0) {
+    if (newTables.skills) {
       for (const s of memoryStore.skills) {
         await client.query(`
           INSERT INTO skills (category, icon, skills, is_wide, sort_order)
@@ -783,74 +796,75 @@ async function initDb() {
       console.log('🌱 Seeded default skills in PostgreSQL.');
     }
 
-    // Match the original category and list together. A custom CMS row keeps its content.
-    const skillHistory = [
-      {
-        category: "Languages",
-        defaults: [
-          ["Programming languages", "code", false, ["Python", "SQL", "Java"]],
-          ["Languages", "terminal", false, ["Python", "SQL", "Java", "JavaScript"]],
-          ["Languages", "terminal", false, ["Python", "SQL", "Java"]]
-        ]
-      },
-      {
-        category: "Backend & Distributed Systems",
-        defaults: [
-          ["Backend & distributed systems", "server", false, ["FastAPI", "Apache Kafka", "Redis", "Celery", "Nginx"]],
-          ["Backend / Data Infra", "⛁", false, ["FastAPI", "PostgreSQL", "MongoDB", "MySQL", "Redis", "Kafka", "REST APIs", "ETL / ELT", "Databricks"]]
-        ]
-      },
-      {
-        category: "AI, ML & Document Intelligence",
-        defaults: [
-          ["Applied AI & machine learning", "chip", true, ["Machine learning", "Neural networks", "Computer vision (OpenCV)", "Large language models (LLMs)", "Retrieval-augmented generation (RAG)", "Hyperparameter tuning (Optuna)"]],
-          ["ML / Deep Learning", "🧠", false, ["TensorFlow", "Keras", "scikit-learn", "XGBoost", "CatBoost", "Prophet", "NASNet", "Pandas", "NumPy"]]
-        ]
-      },
-      {
-        category: "Databases & Scraping",
-        defaults: [
-          ["Databases & web scraping", "database", false, ["PostgreSQL", "MongoDB", "MySQL", "Selenium"]],
-          ["Scraping / BI", "🕸", false, ["Selenium", "BeautifulSoup", "Scrapling", "Power BI", "Tableau", "Plotly"]]
-        ]
-      },
-      {
-        category: "DevOps & Cloud",
-        defaults: [
-          ["Cloud & delivery", "cloud", false, ["Docker", "GitHub Actions", "Google Cloud Storage", "Oracle Cloud Infrastructure"]],
-          ["DevOps / Cloud", "🚀", true, ["Docker", "Docker Compose", "Nginx", "Git / GitHub", "Oracle Cloud Infrastructure"]]
-        ]
-      },
-    ];
-    for (const group of skillHistory) {
-      const next = memoryStore.skills.find(s => s.category === group.category);
-      for (const [category, icon, wide, labels] of group.defaults) {
-        await client.query(`
-          UPDATE skills SET category = $1, skills = $2,
-            icon = CASE WHEN icon = $3 OR icon = '⌨' THEN $4 ELSE icon END,
-            is_wide = CASE WHEN is_wide = $5 THEN $6 ELSE is_wide END
-          WHERE category = $7 AND skills = $8::jsonb
-        `, [next.category, JSON.stringify(next.skills), icon, next.icon, wide, next.is_wide,
-          category, JSON.stringify(labels)]);
+    if (refreshContent) {
+      // Match the original category and list together. A custom CMS row keeps its content.
+      const skillHistory = [
+        {
+          category: "Languages",
+          defaults: [
+            ["Programming languages", "code", false, ["Python", "SQL", "Java"]],
+            ["Languages", "terminal", false, ["Python", "SQL", "Java", "JavaScript"]],
+            ["Languages", "terminal", false, ["Python", "SQL", "Java"]]
+          ]
+        },
+        {
+          category: "Backend & Distributed Systems",
+          defaults: [
+            ["Backend & distributed systems", "server", false, ["FastAPI", "Apache Kafka", "Redis", "Celery", "Nginx"]],
+            ["Backend / Data Infra", "⛁", false, ["FastAPI", "PostgreSQL", "MongoDB", "MySQL", "Redis", "Kafka", "REST APIs", "ETL / ELT", "Databricks"]]
+          ]
+        },
+        {
+          category: "AI, ML & Document Intelligence",
+          defaults: [
+            ["Applied AI & machine learning", "chip", true, ["Machine learning", "Neural networks", "Computer vision (OpenCV)", "Large language models (LLMs)", "Retrieval-augmented generation (RAG)", "Hyperparameter tuning (Optuna)"]],
+            ["ML / Deep Learning", "🧠", false, ["TensorFlow", "Keras", "scikit-learn", "XGBoost", "CatBoost", "Prophet", "NASNet", "Pandas", "NumPy"]]
+          ]
+        },
+        {
+          category: "Databases & Scraping",
+          defaults: [
+            ["Databases & web scraping", "database", false, ["PostgreSQL", "MongoDB", "MySQL", "Selenium"]],
+            ["Scraping / BI", "🕸", false, ["Selenium", "BeautifulSoup", "Scrapling", "Power BI", "Tableau", "Plotly"]]
+          ]
+        },
+        {
+          category: "DevOps & Cloud",
+          defaults: [
+            ["Cloud & delivery", "cloud", false, ["Docker", "GitHub Actions", "Google Cloud Storage", "Oracle Cloud Infrastructure"]],
+            ["DevOps / Cloud", "🚀", true, ["Docker", "Docker Compose", "Nginx", "Git / GitHub", "Oracle Cloud Infrastructure"]]
+          ]
+        },
+      ];
+      for (const group of skillHistory) {
+        const next = memoryStore.skills.find(s => s.category === group.category);
+        for (const [category, icon, wide, labels] of group.defaults) {
+          await client.query(`
+            UPDATE skills SET category = $1, skills = $2,
+              icon = CASE WHEN icon = $3 OR icon = '⌨' THEN $4 ELSE icon END,
+              is_wide = CASE WHEN is_wide = $5 THEN $6 ELSE is_wide END
+            WHERE category = $7 AND skills = $8::jsonb
+          `, [next.category, JSON.stringify(next.skills), icon, next.icon, wide, next.is_wide,
+            category, JSON.stringify(labels)]);
+        }
       }
+      // Customized groups can also contain retired skill labels.
+      await client.query(`
+        UPDATE skills AS s
+        SET skills = COALESCE((
+          SELECT jsonb_agg(label ORDER BY position)
+          FROM jsonb_array_elements_text(s.skills) WITH ORDINALITY AS item(label, position)
+          WHERE lower(trim(label)) <> ALL($1::text[])
+        ), '[]'::jsonb)
+        WHERE EXISTS (
+          SELECT 1 FROM jsonb_array_elements_text(s.skills) AS item(label)
+          WHERE lower(trim(label)) = ANY($1::text[])
+        )
+      `, [['js', 'javascript', 'node.js', 'nodejs', 'node js', 'express', 'express.js', 'expressjs', 'express js']]);
     }
-    // Customized groups can also contain retired skill labels.
-    await client.query(`
-      UPDATE skills AS s
-      SET skills = COALESCE((
-        SELECT jsonb_agg(label ORDER BY position)
-        FROM jsonb_array_elements_text(s.skills) WITH ORDINALITY AS item(label, position)
-        WHERE lower(trim(label)) <> ALL($1::text[])
-      ), '[]'::jsonb)
-      WHERE EXISTS (
-        SELECT 1 FROM jsonb_array_elements_text(s.skills) AS item(label)
-        WHERE lower(trim(label)) = ANY($1::text[])
-      )
-    `, [['js', 'javascript', 'node.js', 'nodejs', 'node js', 'express', 'express.js', 'expressjs', 'express js']]);
 
     // 6. Seed certs (let PostgreSQL auto-generate serial ids to avoid duplicate key issues)
-    const certsCount = await client.query('SELECT COUNT(*) FROM certs');
-    if (parseInt(certsCount.rows[0].count) === 0) {
+    if (newTables.certs) {
       for (const c of memoryStore.certs) {
         await client.query(`
           INSERT INTO certs (title, period_badge, verify_url, sort_order)
@@ -879,18 +893,15 @@ async function initDb() {
       }
     }
 
-    // Reset all serial sequences to avoid duplicate key errors on next INSERT
-    const serialTables = ['projects', 'experience', 'skills', 'certs', 'messages', 'users', 'page_views'];
-    for (const table of serialTables) {
-      await client.query(`SELECT setval(pg_get_serial_sequence('${table}', 'id'), COALESCE((SELECT MAX(id) FROM ${table}), 1))`);
-    }
-
-    client.release();
+    await client.query('COMMIT');
+    isPostgresConnected = true;
     console.log('✅ PostgreSQL database tables verified.');
   } catch (err) {
     isPostgresConnected = false;
-    console.log('⚠️  PostgreSQL connection failed:', err.message);
-    console.log('💡  Running with built-in high-performance in-memory engine. All CRUD & Admin APIs active!');
+    if (client) await client.query('ROLLBACK').catch(() => {});
+    console.warn('PostgreSQL initialization failed:', err.message);
+  } finally {
+    client?.release();
   }
 }
 
