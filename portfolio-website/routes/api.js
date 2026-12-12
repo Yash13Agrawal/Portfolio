@@ -287,7 +287,7 @@ router.post('/projects', authenticateAdmin, async (req, res) => {
       JSON.stringify(tags || []),
       JSON.stringify(arch_nodes || []),
       link_url || '', link_label || 'github ↗',
-      card_gradient || 'linear-gradient(135deg, #a78bfa, #22d3ee)',
+      card_gradient || 'linear-gradient(135deg, #8df5ed, #54d8f4)',
       glyph || 'layout', is_feature || false, sort_order || 0
     ]);
 

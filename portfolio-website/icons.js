@@ -19,6 +19,15 @@
         database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>',
         cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/>',
 
+        code: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/>',
+        python: '<path fill="currentColor" stroke="none" d="M11.9 2C7.4 2 7 3.5 7 6v1h5v1H5.5C2.9 8 2 10 2 13s1.2 4.4 3.7 4.4H7V15a4 4 0 0 1 4-4h3a2.6 2.6 0 0 0 2.6-2.6V5.6C16.6 3.1 15.7 2 11.9 2Zm-2 2.1a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z"/><path fill="currentColor" stroke="none" transform="rotate(180 12 12)" d="M11.9 2C7.4 2 7 3.5 7 6v1h5v1H5.5C2.9 8 2 10 2 13s1.2 4.4 3.7 4.4H7V15a4 4 0 0 1 4-4h3a2.6 2.6 0 0 0 2.6-2.6V5.6C16.6 3.1 15.7 2 11.9 2Zm-2 2.1a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z"/>',
+        coffee: '<path d="M4 11h13v3a6 6 0 0 1-6 6H9a5 5 0 0 1-5-5zM17 12h2a2 2 0 0 1 0 4h-2M3 22h16M8 8c-3-3 4-3 1-6m4 6c-2-2 3-2 2-5"/>',
+        network: '<circle cx="4" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="20" cy="19" r="2"/><path d="m6 7 5 4m-5 6 5-4m4-3 4-4m-4 8 4 4"/>',
+        chat: '<path d="M21 4H3v13h5v4l5-4h8zM7 9h10m-10 4h6"/>',
+        tune: '<path d="M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
+        layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/>',
+        box: '<path d="m3 7 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10"/>',
+
         /* ---- Portfolio: projects ---- */
         layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
         pulse: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
@@ -51,7 +60,7 @@
     };
 
     function icon(name) {
-        const paths = ICONS[name];
+        const paths = Object.prototype.hasOwnProperty.call(ICONS, name) && ICONS[name];
         if (!paths) return '';
         return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" ' +
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + paths + '</svg>';

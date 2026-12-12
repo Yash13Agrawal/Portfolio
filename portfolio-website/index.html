@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0f15">
   <title>Yash Agrawal — Software Engineer · AI &amp; Distributed Systems</title>
 
   <meta name="description"
@@ -59,12 +60,16 @@
             "https://linkedin.com/in/yash4grawal"
           ],
           "knowsAbout": [
-           "Python"
+            "Python",
             "FastAPI",
             "PostgreSQL",
             "Apache Kafka",
             "Redis",
             "Machine Learning",
+            "Neural Networks",
+            "Computer Vision",
+            "Large Language Models",
+            "Retrieval-Augmented Generation",
             "Document Intelligence"
           ]
         },
@@ -81,7 +86,7 @@
   </script>
 
   <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23a78bfa'/><stop offset='1' stop-color='%2322d3ee'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%23070714'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='url(%23g)' text-anchor='middle'>Y.</text></svg>">
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2399f6e4'/><stop offset='1' stop-color='%2354d8f4'/></linearGradient></defs><rect width='100' height='100' rx='22' fill='%230b0f15'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='url(%23g)' text-anchor='middle'>Y.</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,21 +95,17 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <noscript><style>
+    .project-filters, .work-link, .copy-email { display: none; }
+    .work-card { cursor: default; }
+    .cursor-dot, .cursor-ring, .hero-scroll { display: none; }
+    .reveal { opacity: 1; transform: none; }
+  </style></noscript>
 </head>
 
 <body>
 
-  <!-- ===== Preloader ===== -->
-  <div class="preloader" id="preloader">
-    <div class="preloader-inner">
-      <div class="preloader-name">YASH<span class="grad-text">.</span>AGRAWAL</div>
-      <div class="preloader-status">
-        <span class="preloader-label mono">initializing workspace</span>
-        <span class="preloader-count mono" id="preloader-count">00</span>
-      </div>
-      <div class="preloader-bar"><span id="preloader-bar-fill"></span></div>
-    </div>
-  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Ambient background: aurora + particles + grain ===== -->
   <div class="aurora" aria-hidden="true">
@@ -168,7 +169,7 @@
           <circle cx="12" cy="8" r="5" />
           <path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5" />
         </svg>
-        <span>Certs</span>
+        <span>Credentials</span>
       </a>
       <a href="#contact" data-cursor="hover">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
@@ -221,12 +222,12 @@
     </div>
   </div>
 
-  <main>
+  <main id="main" tabindex="-1">
 
     <!-- ===== 01. Home (Hero) ===== -->
     <section class="hero" id="top">
       <div class="hero-badge-row reveal">
-        <span class="hero-badge glass-pill"><span class="pulse"></span>Software Engineer @ Nervesparks</span>
+        <span class="hero-badge glass-pill"><span class="pulse"></span>Backend systems &amp; applied AI</span>
         <span class="mono hero-loc">Delhi, India · <span id="local-time">--:--</span> IST</span>
       </div>
 
@@ -311,14 +312,14 @@
 
       <div class="skills-grid" id="skills-container">
         <div class="skill-card glass-card spotlight reveal">
-          <h3 class="skill-cat"><span class="skill-cat-icon" data-icon="terminal"></span> Languages</h3>
-          <div class="skill-chips"><span>Python</span><span>SQL</span><span>Java</span><span>JavaScript</span></div>
+          <h3 class="skill-cat"><span class="skill-cat-icon" data-icon="code"></span> Languages</h3>
+          <div class="skill-chips"><span>Python</span><span>SQL</span><span>Java</span></div>
         </div>
         <div class="skill-card glass-card spotlight reveal">
           <h3 class="skill-cat"><span class="skill-cat-icon" data-icon="server"></span> Backend &amp; Distributed
             Systems</h3>
           <div class="skill-chips">
-            <span>FastAPI</span><span>Express.js</span><span>Apache
+            <span>FastAPI</span><span>Apache
               Kafka</span><span>Redis</span><span>Celery</span><span>Nginx</span><span>REST / WebSocket / SSE</span>
           </div>
         </div>
@@ -351,7 +352,7 @@
     <section class="section" id="experience">
       <div class="section-head reveal">
         <span class="section-tag mono">02 — professional experience</span>
-        <h2 class="section-title">Where I've <span class="grad-text-animated">been building</span></h2>
+        <h2 class="section-title">Engineering at <span class="grad-text-animated">Nervesparks</span></h2>
       </div>
 
       <div class="timeline" id="timeline-container">
@@ -369,69 +370,49 @@
               <div class="exp-sys-card">
                 <div class="exp-sys-head">
                   <span class="exp-sys-num mono">01</span>
-                  <h4>Adaptive Web Data Acquisition Platform</h4>
+                  <h4>Distributed web data collection</h4>
                 </div>
                 <div class="exp-sys-body">
-                  <p class="exp-sys-lead">Architected a 10-service scraping platform on <strong>FastAPI</strong> behind
-                    an <strong>Nginx</strong> gateway serving REST, gRPC streaming, WebSocket and SSE clients.</p>
+                  <p class="exp-sys-lead">Built a platform with 10 services that collect web data and stream results. Clients can process the first records while the rest of a job runs.</p>
                   <ul class="exp-sys-bullets">
-                    <li>Queued jobs via <strong>arq/Redis</strong> with <strong>Apache Kafka</strong> streaming results
-                      to clients in real time.</li>
-                    <li>Built a 3-tier fetch escalation (curl_cffi HTTP, stealth headless browser, residential-proxy
-                      challenge solver) driven by PostgreSQL domain difficulty and weighted proxy routing.</li>
-                    <li>Added Gemini structured JSON extraction (skipped on JSON-LD pages) and a Rust-to-WebAssembly
-                      parsing module offloaded to browser workers.</li>
+                    <li>Used Redis to queue work and Apache Kafka to deliver results to multiple clients.</li>
+                    <li>Used each domain’s history to choose how to fetch a page. Pages with structured data skip the model extraction step.</li>
                   </ul>
                 </div>
                 <div class="exp-sys-tags mono">
-                  <span>FastAPI</span><span>Kafka</span><span>Redis</span><span>PostgreSQL</span><span>gRPC</span><span>Nginx</span><span>Patchright</span><span>Rust/WASM</span><span>Gemini</span>
+                  <span>FastAPI</span><span>Redis</span><span>Apache Kafka</span><span>PostgreSQL</span>
                 </div>
               </div>
-
               <div class="exp-sys-card">
                 <div class="exp-sys-head">
                   <span class="exp-sys-num mono">02</span>
-                  <h4>Automated ML &amp; Conversational Analytics Platform</h4>
+                  <h4>Automated machine learning</h4>
                 </div>
                 <div class="exp-sys-body">
-                  <p class="exp-sys-lead">Engineered a modular <strong>FastAPI AutoML platform</strong> (59 endpoints)
-                    on per-tenant PostgreSQL schemas, crash-safe Redis queues with Postgres leases/heartbeats, and
-                    MongoDB run logs.</p>
+                  <p class="exp-sys-lead">Automated seven machine learning tasks, including forecasting, classification and anomaly detection. Analysts can review column meanings and approve targets before training.</p>
                   <ul class="exp-sys-bullets">
-                    <li>Implemented rules, statistics, and LLM column understanding with human-in-the-loop approval,
-                      salted SHA-256 PII tokenization, and drift detection.</li>
-                    <li>Automated <strong>7 ML use cases</strong> (forecasting, regression, classification, clustering,
-                      anomaly detection, risk scoring, survival analysis) with Optuna tuning, leakage checks, quality
-                      gates, and ONNX export.</li>
-                    <li>Added natural-language chat over data and trained models, backed by ~2,000 automated tests.</li>
+                    <li>Used chronological splits for forecasts, tuned models with Optuna and checked results against baselines before export.</li>
+                    <li>Let analysts ask follow-up questions about the data and model results in plain English.</li>
                   </ul>
                 </div>
                 <div class="exp-sys-tags mono">
-                  <span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>MongoDB</span><span>XGBoost</span><span>CatBoost</span><span>Prophet</span><span>Optuna</span><span>ONNX</span>
+                  <span>Python</span><span>FastAPI</span><span>Optuna</span><span>PostgreSQL</span>
                 </div>
               </div>
-
               <div class="exp-sys-card">
                 <div class="exp-sys-head">
                   <span class="exp-sys-num mono">03</span>
-                  <h4>Multimodal Document &amp; CAD Intelligence Pipeline</h4>
+                  <h4>Document and CAD analysis</h4>
                 </div>
                 <div class="exp-sys-body">
-                  <p class="exp-sys-lead">Built an asynchronous <strong>FastAPI + Celery/Redis</strong> pipeline
-                    extracting structured data across 20 schema-defined types from PDFs, Office files, EML emails,
-                    images, audio/video (<code>ffmpeg</code>), and vector <strong>CAD drawing sheets</strong>
-                    (<code>pdfplumber</code>, <code>pypdfium2</code>, OpenCV).</p>
+                  <p class="exp-sys-lead">Built an asynchronous pipeline that extracts structured fields from documents and engineering drawings. Reviewers can trace extracted values to the source material.</p>
                   <ul class="exp-sys-bullets">
-                    <li>Grounded every extracted value with a verified source quote (~100% grounded entities on internal
-                      evaluation sets) and mapped entity/relationship graphs via 9 industry ontology packs.</li>
-                    <li>Added CAD zone mapping, legend symbol counting, room-area detection, and line-traced pipe-link
-                      checks.</li>
-                    <li>Persisted reviewer decisions across re-uploads and shipped via GitHub Actions CI/CD to systemd
-                      and Nginx.</li>
+                    <li>Used OpenCV to locate drawing regions and count symbols against the plan legend.</li>
+                    <li>Saved review decisions so people can resume their work when a file is uploaded again.</li>
                   </ul>
                 </div>
                 <div class="exp-sys-tags mono">
-                  <span>FastAPI</span><span>Celery</span><span>Redis</span><span>OpenCV</span><span>pdfplumber</span><span>Gemini</span><span>GCP</span><span>React</span>
+                  <span>FastAPI</span><span>Celery</span><span>Redis</span><span>OpenCV</span>
                 </div>
               </div>
             </div>
@@ -443,114 +424,94 @@
     <!-- ===== 04. Featured Projects (Personal & Open-Source Only) ===== -->
     <section class="section" id="projects">
       <div class="section-head reveal">
-        <span class="section-tag mono">03 — featured projects</span>
-        <h2 class="section-title">Personal builds &amp; <span class="grad-text-animated">open source</span></h2>
+        <span class="section-tag mono">03 — personal work</span>
+        <h2 class="section-title">Selected <span class="grad-text-animated">projects</span></h2>
       </div>
 
-      <div class="project-filters reveal" id="project-filters" role="tablist" aria-label="Filter projects by category">
-        <button class="filter-pill active mono" data-filter="all" type="button">All</button>
-        <button class="filter-pill mono" data-filter="fullstack" type="button">Full-Stack</button>
-        <button class="filter-pill mono" data-filter="ai" type="button">AI &amp; ML</button>
-        <button class="filter-pill mono" data-filter="data" type="button">Data &amp; Scraping</button>
+      <div class="project-filters reveal" id="project-filters" role="group" aria-label="Filter projects by category">
+        <button class="filter-pill active mono" aria-pressed="true" data-filter="all" type="button">All</button>
+        <button class="filter-pill mono" aria-pressed="false" data-filter="fullstack" type="button">Full-Stack</button>
+        <button class="filter-pill mono" aria-pressed="false" data-filter="ai" type="button">AI &amp; ML</button>
+        <button class="filter-pill mono" aria-pressed="false" data-filter="data" type="button">Data &amp; Scraping</button>
       </div>
 
       <div class="work-grid" id="work-grid">
-
         <article class="work-card glass-card spotlight tilt feature reveal"
-          data-link="https://github.com/Yash13Agrawal/Portfolio" data-category="fullstack"
-          style="--card-grad: linear-gradient(135deg, #a78bfa, #22d3ee);">
+          data-category="fullstack" data-link="https://github.com/Yash13Agrawal/Portfolio">
           <div class="work-card-top">
             <span class="work-glyph" data-icon="layout"></span>
-            <span class="work-year mono glass-pill">2026 · Full-Stack</span>
+            <span class="work-year mono glass-pill">2026 · Full-stack</span>
           </div>
           <h3 class="work-title">Portfolio CMS</h3>
-          <p class="work-desc">
-            Full-stack personal portfolio platform and content management system built with <strong>Node.js, Express,
-              and PostgreSQL</strong>.
-            Features an end-to-end JWT-protected Admin Dashboard for live CRUD updates, binary PDF resume storage in
-            PostgreSQL,
-            visitor analytics, and email notification routing.
-          </p>
-          <div class="work-tags mono">
-            <span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>JWT</span><span>Vercel</span><span>Full-Stack</span>
+          <p class="work-desc">I use an authenticated dashboard to publish projects, update my résumé and read contact messages. PostgreSQL stores both the site content and the downloadable PDF.</p>
+          <div class="work-tags mono"><span>PostgreSQL</span><span>JWT</span><span>Vercel</span></div>
+          <div class="work-arch mono"><span class="arch-node">Admin dashboard</span><span class="arch-line"></span><span class="arch-node">Authenticated API</span><span class="arch-line"></span><span class="arch-node">PostgreSQL</span></div>
+          <div class="work-actions">
+            <button class="work-link mono" type="button" aria-haspopup="dialog" aria-label="View details for Portfolio CMS">View details →</button>
+            <a class="work-source mono" href="https://github.com/Yash13Agrawal/Portfolio" target="_blank" rel="noopener noreferrer"
+              aria-label="View Portfolio CMS on GitHub">GitHub ↗</a>
           </div>
-          <div class="work-arch mono">
-            <span class="arch-node">frontend ui</span><span class="arch-line"></span>
-            <span class="arch-node">express api</span><span class="arch-line"></span>
-            <span class="arch-node">jwt auth</span><span class="arch-line"></span>
-            <span class="arch-node">postgresql</span><span class="arch-line"></span>
-            <span class="arch-node grad-text">admin cms</span>
-          </div>
-          <span class="work-link mono">case study / github ↗</span>
         </article>
 
-        <article class="work-card glass-card spotlight tilt reveal" data-link="https://github.com/Yash13Agrawal"
-          data-category="ai" style="--card-grad: linear-gradient(135deg, #a78bfa, #22d3ee);">
+        <article class="work-card glass-card spotlight tilt reveal"
+          data-category="ai">
           <div class="work-card-top">
             <span class="work-glyph" data-icon="pulse"></span>
-            <span class="work-year mono glass-pill">2024 · Deep Learning</span>
+            <span class="work-year mono glass-pill">Computer vision</span>
           </div>
           <h3 class="work-title">Lung Cancer Detection</h3>
-          <p class="work-desc">
-            NASNet deep learning computer-vision pipeline reading <strong>10,000+ lung CT scans</strong> at <strong>95%+
-              accuracy</strong>,
-            deployed with a real-time diagnosis UI.
-          </p>
-          <div class="work-tags mono"><span>NASNet</span><span>TensorFlow</span><span>Keras</span><span>Medical
-              AI</span></div>
-          <span class="work-link mono">case study / github ↗</span>
+          <p class="work-desc">Trained a NASNet neural network on more than 10,000 lung CT images. An upload interface lets users inspect the model’s classification for a single image.</p>
+          <div class="work-tags mono"><span>NASNet</span><span>TensorFlow</span><span>Keras</span><span>Medical AI</span></div>
+          <div class="work-arch mono"><span class="arch-node">CT image</span><span class="arch-line"></span><span class="arch-node">Preprocessing</span><span class="arch-line"></span><span class="arch-node">NASNet</span><span class="arch-line"></span><span class="arch-node">Classification</span></div>
+          <button class="work-link mono" type="button" aria-haspopup="dialog" aria-label="View details for Lung Cancer Detection">View details →</button>
         </article>
 
         <article class="work-card glass-card spotlight tilt reveal"
-          data-link="https://github.com/Yash13Agrawal/Phishing-Website-Detection-Using-Machine-Learning"
-          data-category="ai" style="--card-grad: linear-gradient(135deg, #a78bfa, #22d3ee);">
+          data-category="ai" data-link="https://github.com/Yash13Agrawal/Phishing-Website-Detection-Using-Machine-Learning">
           <div class="work-card-top">
             <span class="work-glyph" data-icon="shield"></span>
-            <span class="work-year mono glass-pill">2024 · ML &amp; Security</span>
+            <span class="work-year mono glass-pill">Machine learning</span>
           </div>
           <h3 class="work-title">Phishing Website Detection</h3>
-          <p class="work-desc">
-            End-to-end ML pipeline flagging phishing URLs across 30 engineered features using XGBoost + GridSearchCV at
-            <strong>97.8% accuracy</strong>, containerized with Flask &amp; Docker.
-          </p>
-          <div class="work-tags mono"><span>XGBoost</span><span>MongoDB</span><span>Flask</span><span>Docker</span>
+          <p class="work-desc">Compared three classifiers on 11,055 website records using 30 URL and page features. A Flask app validates uploaded CSV files and returns a prediction for each row.</p>
+          <div class="work-tags mono"><span>XGBoost</span><span>Flask</span><span>MongoDB</span><span>Docker</span></div>
+          <div class="work-arch mono"><span class="arch-node">CSV upload</span><span class="arch-line"></span><span class="arch-node">Validation</span><span class="arch-line"></span><span class="arch-node">Classification</span><span class="arch-line"></span><span class="arch-node">Predictions</span></div>
+          <div class="work-actions">
+            <button class="work-link mono" type="button" aria-haspopup="dialog" aria-label="View details for Phishing Website Detection">View details →</button>
+            <a class="work-source mono" href="https://github.com/Yash13Agrawal/Phishing-Website-Detection-Using-Machine-Learning" target="_blank" rel="noopener noreferrer"
+              aria-label="View Phishing Website Detection on GitHub">GitHub ↗</a>
           </div>
-          <span class="work-link mono">case study / github ↗</span>
         </article>
 
         <article class="work-card glass-card spotlight tilt reveal"
-          data-link="https://github.com/Yash13Agrawal/Myntra-Review-Scraper" data-category="data"
-          style="--card-grad: linear-gradient(135deg, #a78bfa, #22d3ee);">
+          data-category="data" data-link="https://github.com/Yash13Agrawal/Myntra-Review-Scraper">
           <div class="work-card-top">
             <span class="work-glyph" data-icon="search"></span>
-            <span class="work-year mono glass-pill">2024 · Data &amp; NLP</span>
+            <span class="work-year mono glass-pill">Data collection</span>
           </div>
           <h3 class="work-title">Myntra Review Scraper</h3>
-          <p class="work-desc">
-            Full-stack review extraction + sentiment analysis — Selenium scrapes live product reviews into MongoDB Atlas
-            with interactive Plotly &amp; Streamlit dashboards.
-          </p>
-          <div class="work-tags mono"><span>Selenium</span><span>MongoDB</span><span>Plotly</span><span>Streamlit</span>
+          <p class="work-desc">Collected product prices, ratings and reviews with Selenium and BeautifulSoup. The dashboard compares prices and shows which products received the highest and lowest ratings.</p>
+          <div class="work-tags mono"><span>Selenium</span><span>MongoDB</span><span>Plotly</span><span>Streamlit</span></div>
+          <div class="work-arch mono"><span class="arch-node">Product search</span><span class="arch-line"></span><span class="arch-node">Review collection</span><span class="arch-line"></span><span class="arch-node">MongoDB</span><span class="arch-line"></span><span class="arch-node">Dashboard</span></div>
+          <div class="work-actions">
+            <button class="work-link mono" type="button" aria-haspopup="dialog" aria-label="View details for Myntra Review Scraper">View details →</button>
+            <a class="work-source mono" href="https://github.com/Yash13Agrawal/Myntra-Review-Scraper" target="_blank" rel="noopener noreferrer"
+              aria-label="View Myntra Review Scraper on GitHub">GitHub ↗</a>
           </div>
-          <span class="work-link mono">case study / github ↗</span>
         </article>
 
-        <article class="work-card glass-card spotlight tilt reveal" data-link="https://github.com/Yash13Agrawal"
-          data-category="ai" style="--card-grad: linear-gradient(135deg, #a78bfa, #22d3ee);">
+        <article class="work-card glass-card spotlight tilt reveal"
+          data-category="ai">
           <div class="work-card-top">
             <span class="work-glyph" data-icon="trend"></span>
-            <span class="work-year mono glass-pill">2024 · Machine Learning</span>
+            <span class="work-year mono glass-pill">Regression</span>
           </div>
           <h3 class="work-title">Admission Predictor</h3>
-          <p class="work-desc">
-            Supervised regression model forecasting graduate admission probability from academic profile metrics, with
-            an
-            interactive trends dashboard.
-          </p>
+          <p class="work-desc">Used academic records to estimate a student’s probability of graduate admission. An interactive dashboard shows how predictions vary across academic profiles.</p>
           <div class="work-tags mono"><span>Python</span><span>scikit-learn</span><span>Regression</span></div>
-          <span class="work-link mono">case study / github ↗</span>
+          <div class="work-arch mono"><span class="arch-node">Academic records</span><span class="arch-line"></span><span class="arch-node">Feature preparation</span><span class="arch-line"></span><span class="arch-node">Regression</span><span class="arch-line"></span><span class="arch-node">Dashboard</span></div>
+          <button class="work-link mono" type="button" aria-haspopup="dialog" aria-label="View details for Admission Predictor">View details →</button>
         </article>
-
       </div>
     </section>
 
@@ -631,13 +592,15 @@
         <span class="grad-text-animated">TALK.</span>
       </h2>
       <p class="contact-sub reveal">
-        Have a system to architect or an engineering problem to solve?<br>
-        I'm one message away.
+        For engineering roles or questions about a project, get in touch.
       </p>
+      <div class="contact-direct reveal">
+        <a class="contact-mail" href="mailto:yashagrawal13032004@gmail.com">yashagrawal13032004@gmail.com</a>
+        <button type="button" class="copy-email mono" aria-live="polite">Copy email</button>
+      </div>
       <div class="contact-box glass-card reveal"
         style="max-width: 680px; margin: 32px auto; padding: 32px; border-radius: 24px;">
-        <h3 class="mono" style="margin-top: 0; margin-bottom: 20px; font-size: 1.2rem; color: #a78bfa;">Send Direct
-          Message</h3>
+        <h3 class="mono" style="margin-top: 0; margin-bottom: 20px; font-size: 1.2rem; color: var(--cyan);">Send a message</h3>
         <form id="contact-form" style="display: flex; flex-direction: column; gap: 16px;">
           <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
             <label for="cf-website">Website</label>
@@ -678,7 +641,7 @@
                 stroke-linejoin="round" />
             </svg>
           </button>
-          <div id="cf-status" class="mono" style="font-size: 0.88rem; min-height: 20px;"></div>
+          <div id="cf-status" role="status" class="mono" style="font-size: 0.88rem; min-height: 20px;"></div>
         </form>
       </div>
 
@@ -710,7 +673,6 @@
 
     <footer class="footer">
       <span class="mono">© 2026 Yash Agrawal</span>
-      <span class="mono">designed &amp; built with intent</span>
       <a href="#top" class="mono" data-cursor="hover">back to top ↑</a>
     </footer>
 

@@ -9,60 +9,11 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
-  /* ---------- Preloader ---------- */
-  const preloader = document.getElementById('preloader');
-  const countEl = document.getElementById('preloader-count');
-  const barFill = document.getElementById('preloader-bar-fill');
-
-  document.body.classList.add('loading');
-
-  function finishPreloader() {
-    preloader.classList.add('done');
-    document.body.classList.remove('loading');
-    document.body.style.overflow = '';
-    setTimeout(() => preloader.remove(), 900);
-  }
-
-  if (prefersReducedMotion) {
-    finishPreloader();
-  } else {
-    document.body.style.overflow = 'hidden';
-    let progress = 0;
-    const tick = setInterval(() => {
-      progress += Math.random() * 18 + 6;
-      if (progress >= 100) {
-        progress = 100;
-        clearInterval(tick);
-        setTimeout(finishPreloader, 200);
-      }
-      countEl.textContent = String(Math.floor(progress)).padStart(2, '0');
-      barFill.style.width = progress + '%';
-    }, 90);
-  }
-
-  /* ---------- Fit hero name to viewport (never overflows) ---------- */
-  function fitHeroName() {
-    const name = document.querySelector('.hero-name');
-    const longest = document.querySelector('.hero-word.w2'); // AGRAWAL
-    if (!name || !longest) return;
-    name.style.fontSize = '100px';
-    const scale = name.clientWidth / longest.scrollWidth;
-    let size = 100 * scale * 0.97;
-    // keep the two-line name under ~42% of viewport height so the hero fits one screen
-    size = Math.min(size, window.innerHeight * 0.21);
-    name.style.fontSize = size + 'px';
-  }
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(fitHeroName);
-  }
-  fitHeroName();
-  window.addEventListener('resize', fitHeroName);
-
   /* ---------- Neural particle network ---------- */
   const canvas = document.getElementById('particles');
   if (canvas && !prefersReducedMotion) {
     const ctx = canvas.getContext('2d');
-    const COLORS = ['167, 139, 250', '34, 211, 238', '244, 114, 182'];
+    const COLORS = ['107, 231, 239', '80, 204, 236', '134, 180, 204'];
     let particles = [];
     let mouse = { x: -9999, y: -9999 };
     let w, h;
@@ -136,7 +87,7 @@
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(34, 211, 238, ${0.18 * (1 - d / MOUSE_DIST)})`;
+          ctx.strokeStyle = `rgba(80, 204, 236, ${0.18 * (1 - d / MOUSE_DIST)})`;
           ctx.lineWidth = 0.7;
           ctx.stroke();
         }
@@ -298,6 +249,9 @@
   let activeFilter = 'all';
 
   function inferProjectCategory(proj) {
+    if (/classification|regression|computer vision|machine learning|applied ai/i.test(proj.year_org)) {
+      return 'ai';
+    }
     const text = `${proj.year_org || ''} ${proj.title || ''} ${(proj.tags || []).join(' ')}`.toLowerCase();
     if (text.includes('full-stack') || text.includes('express') || text.includes('node.js') || text.includes('cms')) {
       return 'fullstack';
@@ -312,6 +266,7 @@
     activeFilter = filter;
     document.querySelectorAll('#project-filters .filter-pill').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.filter === filter);
+      btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
     });
     document.querySelectorAll('#work-grid .work-card').forEach(card => {
       const cat = card.dataset.category || 'ai';
@@ -323,7 +278,8 @@
     btn.addEventListener('click', () => applyProjectFilter(btn.dataset.filter || 'all'));
   });
 
-  function openProjectCaseStudy(proj) {
+  let projectTrigger;
+  function openProjectCaseStudy(proj, card) {
     if (!projModalOverlay) return;
     const glyphEl = document.getElementById('pm-glyph');
     const yearEl = document.getElementById('pm-year');
@@ -340,12 +296,7 @@
       glyphEl.style.background = proj.card_gradient || 'var(--grad)';
     }
     if (yearEl) yearEl.textContent = proj.year_org || 'Personal Project';
-    if (titleEl) {
-      titleEl.textContent = proj.title || '';
-      titleEl.style.background = proj.card_gradient || 'var(--grad)';
-      titleEl.style.webkitBackgroundClip = 'text';
-      titleEl.style.backgroundClip = 'text';
-    }
+    if (titleEl) titleEl.textContent = proj.title || '';
     if (descEl) descEl.innerHTML = proj.description || '';
     if (tagsEl) tagsEl.innerHTML = (proj.tags || []).map(t => `<span>${t}</span>`).join('');
 
@@ -354,7 +305,7 @@
       if (nodes.length > 0) {
         archEl.style.display = 'flex';
         archEl.innerHTML = nodes.map((node, idx, arr) =>
-          `<span class="arch-node ${idx === arr.length - 1 ? 'grad-text' : ''}">${node}</span>${idx < arr.length - 1 ? '<span class="arch-line"></span>' : ''}`
+          `<span class="arch-node">${node}</span>${idx < arr.length - 1 ? '<span class="arch-line"></span>' : ''}`
         ).join('');
       } else {
         archEl.style.display = 'none';
@@ -372,13 +323,17 @@
       }
     }
 
+    projectTrigger = card.querySelector('.work-link');
     projModalOverlay.classList.add('open');
+    projModalOverlay.querySelector('.proj-modal-card').scrollTop = 0;
     projModalOverlay.setAttribute('aria-hidden', 'false');
+    pmClose.focus({ preventScroll: true });
     document.body.style.overflow = 'hidden';
   }
 
   function closeProjectCaseStudy() {
-    if (!projModalOverlay) return;
+    if (!projModalOverlay?.classList.contains('open')) return;
+    projectTrigger?.focus({ preventScroll: true });
     projModalOverlay.classList.remove('open');
     projModalOverlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -391,13 +346,25 @@
     });
   }
   window.addEventListener('keydown', (e) => {
+    if (!projModalOverlay?.classList.contains('open')) return;
     if (e.key === 'Escape') closeProjectCaseStudy();
+    if (e.key === 'Tab') {
+      const link = document.getElementById('pm-link');
+      const last = link.offsetParent ? link : pmClose;
+      if (e.shiftKey && document.activeElement === pmClose) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        pmClose.focus();
+      }
+    }
   });
 
   // Bind click on static fallback cards before API responds
   document.querySelectorAll('#work-grid .work-card').forEach((card) => {
     card.addEventListener('click', (e) => {
-      if (e.target.tagName === 'A') return;
+      if (e.target.closest('a')) return;
       const tags = [...card.querySelectorAll('.work-tags span')].map(s => s.textContent);
       const archNodes = [...card.querySelectorAll('.work-arch .arch-node')].map(s => s.textContent);
       openProjectCaseStudy({
@@ -409,8 +376,8 @@
         tags,
         arch_nodes: archNodes,
         link_url: card.dataset.link || '',
-        link_label: card.querySelector('.work-link')?.textContent || 'View on GitHub'
-      });
+        link_label: 'View on GitHub'
+      }, card);
     });
   });
 
@@ -463,6 +430,31 @@
   updateClock();
   setInterval(updateClock, 30000);
 
+  const skillGlyphs = new Map([
+    ['Python', 'python'], ['SQL', 'database'], ['Java', 'coffee'],
+    ['FastAPI', 'code'], ['Apache Kafka', 'network'], ['Redis', 'layers'],
+    ['Celery', 'layers'], ['Nginx', 'server'],
+    ['Machine learning', 'trend'], ['Neural networks', 'network'],
+    ['Computer vision (OpenCV)', 'eye'], ['Large language models (LLMs)', 'chat'],
+    ['Retrieval-augmented generation (RAG)', 'search'], ['Hyperparameter tuning (Optuna)', 'tune'],
+    ['PostgreSQL', 'database'], ['MongoDB', 'database'], ['MySQL', 'database'],
+    ['Selenium', 'globe'], ['Docker', 'box'], ['GitHub Actions', 'network'],
+    ['Google Cloud Storage', 'cloud'], ['Oracle Cloud Infrastructure', 'cloud'],
+    ['REST / WebSocket / SSE', 'globe'], ['scikit-learn', 'chip'], ['XGBoost', 'trend'],
+    ['CatBoost', 'layers'], ['Prophet', 'trend'], ['TensorFlow / Keras', 'network'],
+    ['OpenCV', 'eye'], ['Google Gemini API', 'chat'], ['Optuna', 'tune'], ['ONNX', 'box'],
+    ['Parquet / PyArrow', 'file'], ['Patchright / Scrapling', 'search'], ['curl_cffi', 'globe'],
+    ['Docker Compose', 'layers'], ['Git / GitHub', 'network'], ['Vercel', 'cloud']
+  ]);
+
+  function addSkillIcons(card) {
+    const categoryIcon = card.querySelector('.skill-cat-icon').dataset.icon;
+    card.querySelectorAll('.skill-chips span').forEach(chip => {
+      chip.insertAdjacentHTML('afterbegin', icon(skillGlyphs.get(chip.textContent.trim().replace(/\s+/g, ' ')) || categoryIcon) || icon('code'));
+    });
+  }
+  document.querySelectorAll('.skill-card').forEach(addSkillIcons);
+
   /* ---------- Dynamic PostgreSQL Backend Integration ---------- */
   async function loadBackendContent() {
     try {
@@ -484,9 +476,7 @@
         if (p.email) {
           document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
             a.href = `mailto:${p.email}`;
-            if (a.classList.contains('contact-mail')) {
-              a.innerHTML = `${p.email} <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
-            }
+            a.textContent = p.email;
           });
         }
 
@@ -526,13 +516,13 @@
             const cat = inferProjectCategory(proj);
             const card = document.createElement('article');
             card.className = `work-card glass-card spotlight tilt ${proj.is_feature ? 'feature' : ''} reveal`;
-            card.style.setProperty('--card-grad', proj.card_gradient || 'linear-gradient(135deg, #a78bfa, #22d3ee)');
+            card.style.setProperty('--card-grad', proj.card_gradient || 'var(--grad)');
             card.dataset.category = cat;
             if (proj.link_url) card.setAttribute('data-link', proj.link_url);
 
             const tagsHtml = (proj.tags || []).map(t => `<span>${t}</span>`).join('');
             const archHtml = (proj.arch_nodes || []).map((node, idx, arr) =>
-              `<span class="arch-node ${idx === arr.length - 1 ? 'grad-text' : ''}">${node}</span>${idx < arr.length - 1 ? '<span class="arch-line"></span>' : ''}`
+              `<span class="arch-node">${node}</span>${idx < arr.length - 1 ? '<span class="arch-line"></span>' : ''}`
             ).join('');
 
             card.innerHTML = `
@@ -544,13 +534,26 @@
               <p class="work-desc">${proj.description}</p>
               ${tagsHtml ? `<div class="work-tags mono">${tagsHtml}</div>` : ''}
               ${archHtml ? `<div class="work-arch mono">${archHtml}</div>` : ''}
-              ${proj.link_url ? `<span class="work-link mono">${proj.link_label || 'case study / github ↗'}</span>` : ''}
+              <button class="work-link mono" type="button" aria-haspopup="dialog">View details →</button>
             `;
 
+            card.querySelector('.work-link').setAttribute('aria-label', 'View details for ' + proj.title);
+            if (proj.link_url && /^https?:\/\//i.test(proj.link_url)) {
+              const actions = document.createElement('div');
+              actions.className = 'work-actions';
+              const source = document.createElement('a');
+              source.className = 'work-source mono';
+              source.href = proj.link_url;
+              source.target = '_blank';
+              source.rel = 'noopener noreferrer';
+              source.textContent = source.hostname === 'github.com' ? 'GitHub ↗' : (proj.link_label || 'Visit project ↗');
+              source.setAttribute('aria-label', proj.title + ' — ' + source.textContent);
+              actions.append(card.querySelector('.work-link'), source);
+              card.appendChild(actions);
+            }
             card.addEventListener('click', (e) => {
-              if (e.target.tagName !== 'A') {
-                openProjectCaseStudy(proj);
-              }
+              if (e.target.closest('a')) return;
+              openProjectCaseStudy(proj, card);
             });
             grid.appendChild(card);
           });
@@ -686,11 +689,25 @@
           data.skills.forEach(s => {
             const card = document.createElement('div');
             card.className = `skill-card glass-card spotlight reveal ${s.is_wide ? 'wide' : ''}`;
-            const chipsHtml = (s.skills || []).map(chip => `<span>${chip}</span>`).join('');
-            card.innerHTML = `
-              <h3 class="skill-cat">${ICONS[s.icon] ? `<span class="skill-cat-icon">${icon(s.icon)}</span>` : ''} ${s.category}</h3>
-              <div class="skill-chips">${chipsHtml}</div>
-            `;
+            const heading = document.createElement('h3');
+            heading.className = 'skill-cat';
+            const badge = document.createElement('span');
+            badge.className = 'skill-cat-icon';
+            badge.dataset.icon = s.icon || 'code';
+            badge.innerHTML = icon(s.icon) || icon('code');
+            heading.append(badge, s.category);
+
+            const list = document.createElement('div');
+            list.className = 'skill-chips';
+            list.setAttribute('role', 'list');
+            for (const label of s.skills || []) {
+              const chip = document.createElement('span');
+              chip.setAttribute('role', 'listitem');
+              chip.textContent = label;
+              list.appendChild(chip);
+            }
+            card.append(heading, list);
+            addSkillIcons(card);
             skillsGrid.appendChild(card);
           });
           observeNewRevealElements(skillsGrid);
@@ -733,6 +750,24 @@
     })
   }).catch(() => {});
 
+  const copyEmail = document.querySelector('.copy-email');
+  const contactEmail = document.querySelector('.contact-mail');
+  let copyFeedbackTimer;
+  copyEmail.addEventListener('click', async () => {
+    clearTimeout(copyFeedbackTimer);
+    try {
+      await navigator.clipboard.writeText(contactEmail.textContent.trim());
+      copyEmail.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(contactEmail);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      copyEmail.textContent = 'Email selected';
+    }
+    copyFeedbackTimer = setTimeout(() => { copyEmail.textContent = 'Copy email'; }, 2200);
+  });
+
   /* ---------- Visitor Contact Form Submission ---------- */
   const contactForm = document.getElementById('contact-form');
   const cfStatus = document.getElementById('cf-status');
@@ -740,7 +775,7 @@
   if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      cfStatus.style.color = '#a78bfa';
+      cfStatus.style.color = 'var(--cyan)';
       cfStatus.textContent = 'Sending message...';
 
       const payload = {

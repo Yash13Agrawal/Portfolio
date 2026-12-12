@@ -276,7 +276,7 @@
         document.getElementById('proj-arch-nodes').value = (proj.arch_nodes || []).join(', ');
         document.getElementById('proj-link-url').value = proj.link_url || '';
         document.getElementById('proj-link-label').value = proj.link_label || 'github ↗';
-        document.getElementById('proj-gradient').value = proj.card_gradient || 'linear-gradient(135deg, #a78bfa, #22d3ee)';
+        document.getElementById('proj-gradient').value = proj.card_gradient || 'linear-gradient(135deg, #8df5ed, #54d8f4)';
         document.getElementById('proj-glyph').value = ICONS[proj.glyph] ? proj.glyph : 'layout';
         document.getElementById('proj-glyph').dispatchEvent(new Event('change'));
         document.getElementById('proj-is-feature').checked = !!proj.is_feature;
